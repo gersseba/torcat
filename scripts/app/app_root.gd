@@ -204,7 +204,7 @@ func _build_screen(route: String, payload: Variant) -> Node:
 			var screen: Node = GAMEPLAY_SCENE.instantiate()
 			screen.victory_achieved.connect(AppState.complete_chapter)
 			screen.back_to_menu_pressed.connect(func() -> void:
-				AppRouter.navigate(ROUTE_MAIN_MENU)
+				AppRouter.navigate(ROUTE_LEVEL_SELECT)
 			)
 			screen.level_completed.connect(func(level_id: String) -> void:
 				complete_level(level_id)

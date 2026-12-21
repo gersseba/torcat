@@ -20,7 +20,7 @@ const BLOCKERS := {
 }
 
 
-static func make_copy(chapter_id: String, story := false) -> String:
+static func make_copy(chapter_id: String) -> String:
 	var source_path: String = FACTORY.LEVEL_PATHS.get(chapter_id, "")
 	if not chapter_id.begins_with("chapter_") or source_path.is_empty():
 		push_error("Not a Story chapter: %s" % chapter_id)
@@ -29,24 +29,17 @@ static func make_copy(chapter_id: String, story := false) -> String:
 	if not source is Dictionary:
 		push_error("Could not read Story layout: %s" % source_path)
 		return ""
-	if not story:
-		source = FACTORY.apply_story_board(chapter_id, source)
-	var scene := build_scene(FACTORY.expand_ascii_map(source) if source.has("map") else source, story)
+	var definition := FACTORY.apply_story_board(chapter_id, source)
+	var scene := build_scene(definition)
 	if scene == null:
 		return ""
-	var directory := "res://scenes/story/" if story else CATALOG.DIRECTORY
-	var base := directory + chapter_id + ("" if story else "_copy")
+	var base := CATALOG.DIRECTORY + chapter_id + "_copy"
 	var path := base + ".tscn"
-	if story and FileAccess.file_exists(path):
-		push_error("Refusing to overwrite Story board: %s" % path)
-		return ""
 	var suffix := 2
 	while FileAccess.file_exists(path):
 		path = "%s_%d.tscn" % [base, suffix]
 		suffix += 1
-	var error := DirAccess.make_dir_recursive_absolute(directory)
-	if error == OK:
-		error = ResourceSaver.save(scene, path)
+	var error := ResourceSaver.save(scene, path)
 	if error != OK:
 		push_error("Could not save %s: %s" % [path, error_string(error)])
 		return ""

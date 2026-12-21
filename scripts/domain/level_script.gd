@@ -33,6 +33,11 @@ const CUTSCENE_KINDS := ["intro", "outro"]
 const CUTSCENE_DIR := "res://resources/cutscenes"
 
 
+## Tutorial events are parked: they stay in the level files but are not loaded
+## (and so never trigger) while this is false.
+static var tutorials_enabled := false
+
+
 static func load_events(level_id: String) -> Array:
 	var definition := _load_level_definition(level_id)
 	if definition.is_empty():
@@ -89,6 +94,8 @@ static func parse_events(raw_events: Variant) -> Array:
 		return events
 	var seen_ids: Dictionary = {}
 	for raw in raw_events:
+		if not tutorials_enabled and raw is Dictionary and raw.get("tutorial", false):
+			continue
 		var error := validate_event(raw)
 		if not error.is_empty():
 			push_error("Skipping invalid level event: %s" % error)

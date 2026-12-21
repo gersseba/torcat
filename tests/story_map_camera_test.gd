@@ -120,17 +120,17 @@ func _test_map(state: Node) -> void:
 	_check(started.is_empty() and screen._start_button.disabled, "Selecting a dot must not start a level during travel")
 	await create_timer(0.3).timeout
 	_check(not map._walker.position.is_equal_approx(origin), "The tortoise must visibly move along the map")
-	await create_timer(0.8).timeout
+	await create_timer(1.4).timeout
 	_check(map.can_start() and not screen._start_button.disabled, "Start enables after arrival")
-	_check(map._walker.position.distance_to(map.markers[3].position + map.markers[3].size * 0.5) > 48,
-		"The walker must not cover the selected destination")
+	_check(map._walker.position.distance_to(map.markers[3].position + map.markers[3].size * 0.5) < 4,
+		"The walker stands in the centre of the selected destination")
 	await _tap(screen._start_button.get_global_rect().get_center())
 	_check(started == ["chapter_2_foothills"], "Start launches the chosen unlocked level")
 	map.select_destination(9)
 	screen._start_selected()
 	_check(map.selected_index == 3 and not started.has("chapter_5_summit"), "Locked dots cannot move the tortoise or start a locked chapter")
 	map.select_destination(2)
-	await create_timer(0.3).timeout
+	await create_timer(0.6).timeout
 	screen._start_selected()
 	_check(watched == ["story_2_climb"], "Stars replay their cutscene independently")
 	screen._show_practice(true)

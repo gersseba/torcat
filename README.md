@@ -186,7 +186,8 @@ An event's optional `requires` object (`enemies_alive`, `shell_items`,
 changed, and a trigger's `"interrupt_walk": true` stops a walk crossing the
 area so the tutorial cannot be bypassed. Chapter 2's `shell_charge_tutorial`
 is the reference example; chapter 3 teaches the cat's pounce up a ledge and
-pounce attack, and chapter 4 the free hop down.
+pounce attack, and chapter 4 the free hop down. Tutorials are currently
+parked: set `LevelScript.tutorials_enabled = true` to load them again.
 
 `set_tile` can open blocked tiles. For example, level 1 replaces a wall with
 the walkable `rubble` tile (`resources/assets/tiles/rubble.png`).
@@ -295,24 +296,26 @@ tiles, block movement, or change the camera limits. The exterior palette uses
 the chapter backdrop color and the dominant terrain on the board, including
 in editable Practice scenes.
 
-### Editing the live Story pilot in Godot
+### Editing the live Story boards in Godot
 
-Open [The Woodland Clearings](scenes/story/chapter_3_rocky_pass.tscn) in the
-**2D** editor. **Story > 3. The Woodland Clearings** uses this scene directly.
+Every Story chapter's board is a scene in [scenes/story/](scenes/story/)
+(`chapter_1_meadow.tscn` through `chapter_5_summit.tscn`). Open one in the
+**2D** editor; the Story chapter uses that scene directly.
 Paint the Ground, Blockers, and Decorations layers, or move the actor, loot,
 and crossing markers as described below for Practice. Keep the board origin
 at `(0, 0)` so script coordinates stay aligned.
 
-The [chapter JSON](resources/levels/chapter_3_rocky_pass.json) still owns
+The chapter JSON in [resources/levels/](resources/levels/) still owns
 dialogue, scripted events, cutscenes, the cat's stranded state, and the chapter's
-abilities and starting Pounce charges. Its original layout is retained as a
-parity reference; edits to that layout do not change the live board. Keep
+abilities and starting Pounce charges. It no longer contains any board data
+(tiles, blockers, decorations, enemies, pickups, crossings): the scene is the
+only source, so what you see in Godot is what plays. Keep
 existing **Entity Id** values when moving scripted enemies, give duplicates
 unique IDs, and review tile triggers and coordinate-based camera targets in
-the JSON when reshaping a route. The other four Story chapters still load
-their original layouts.
+the JSON when reshaping a route. `campaign_test` fails if an event refers to an
+enemy or shell charm that is missing from the scene.
 
-The Woodland Clearings uses four transparent, standalone bushes: hazel,
+The Woodland Clearings scene uses four transparent, standalone bushes: hazel,
 berry, sage, and holly. Their mixed clusters are painted into the scene's
 Blockers layer, not selected randomly. They retain the original blocked cells.
 

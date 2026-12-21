@@ -44,6 +44,7 @@ func _ready() -> void:
 	var tabs := HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs.add_theme_constant_override("separation", 12)
+	tabs.visible = false # Practice is hidden for now; only Story is shown.
 	_header.add_child(tabs)
 	_story_tab = _button(LS.localize({"en": "Story", "de": "Geschichte"}))
 	_practice_tab = _button(LS.localize({"en": "Practice", "de": "Übung"}))

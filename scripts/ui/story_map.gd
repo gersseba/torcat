@@ -52,7 +52,8 @@ func _ready() -> void:
 			frames.add_frame(direction, load("res://resources/assets/characters/tortoise/idle/animations/walking/%s/frame_%03d.png" % [direction, frame]))
 	_walker.sprite_frames = frames
 	_walker.animation = "north-east"
-	_walker.scale = Vector2.ONE * 1.25
+	_walker.scale = Vector2.ONE * 1.6
+	_walker.z_index = 10
 	add_child(_walker)
 	resized.connect(_layout_map)
 	_layout_map()
@@ -107,7 +108,7 @@ func select_destination(index: int) -> void:
 	_travel = create_tween()
 	for waypoint in route:
 		_travel.tween_callback(_face_waypoint.bind(waypoint))
-		_travel.tween_method(_place_walker, _walker_point if waypoint == route[0] else ANCHORS[waypoint - direction], ANCHORS[waypoint], 0.20)
+		_travel.tween_method(_place_walker, _walker_point if waypoint == route[0] else ANCHORS[waypoint - direction], ANCHORS[waypoint], 0.32)
 	_travel.finished.connect(_finish_travel)
 
 
@@ -118,7 +119,7 @@ func _face_waypoint(index: int) -> void:
 
 func _place_walker(point: Vector2) -> void:
 	_walker_point = point
-	var position := _image_rect.position + point * _image_rect.size + Vector2(-64, -8)
+	var position := _image_rect.position + point * _image_rect.size 
 	var inset := Vector2(40, 40).min(_image_rect.size * 0.5)
 	_walker.position = position.clamp(_image_rect.position + inset, _image_rect.end - inset)
 

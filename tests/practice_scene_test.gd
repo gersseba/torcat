@@ -38,7 +38,7 @@ func _run() -> void:
 		if not id.begins_with("chapter_"):
 			continue
 		var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FACTORY.LEVEL_PATHS[id]))
-		var packed := CONVERTER.build_scene(FACTORY.expand_ascii_map(source))
+		var packed := CONVERTER.build_scene(FACTORY.apply_story_board(id, source))
 		_check(packed != null, "%s can be converted" % id)
 		if packed == null:
 			continue

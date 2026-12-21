@@ -798,21 +798,21 @@ power = 5
 [node name="ring_west" type="Sprite2D" parent="Markers" unique_id=839005111]
 position = Vector2(288, 288)
 script = ExtResource("34_sikte")
-power = 2
+power = 6
 species = "hedgehog"
 entity_id = "ring_west"
 
 [node name="ring_north" type="Sprite2D" parent="Markers" unique_id=210572093]
 position = Vector2(352, 224)
 script = ExtResource("34_sikte")
-power = 3
+power = 6
 species = "hedgehog"
 entity_id = "ring_north"
 
 [node name="ring_south" type="Sprite2D" parent="Markers" unique_id=1710795996]
 position = Vector2(352, 352)
 script = ExtResource("34_sikte")
-power = 4
+power = 6
 species = "hedgehog"
 entity_id = "ring_south"
 
@@ -847,7 +847,7 @@ entity_id = "clearing_stone"
 [node name="pass_mouse" type="Sprite2D" parent="Markers" unique_id=1005930753]
 position = Vector2(608, 288)
 script = ExtResource("34_sikte")
-power = 27
+power = 36
 entity_id = "pass_mouse"
 
 [node name="pass_snake" type="Sprite2D" parent="Markers" unique_id=768325606]

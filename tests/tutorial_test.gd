@@ -20,6 +20,9 @@ func _check(condition: bool, message: String) -> void:
 
 
 func _run() -> void:
+	_check(not LS.tutorials_enabled and LS.load_events(LEVEL_ID).filter(func(e): return e.get("tutorial", false)).is_empty(),
+		"Tutorials are parked by default")
+	LS.tutorials_enabled = true
 	var app_state: Node = root.get_node("AppState")
 	app_state.language = 0
 	root.size = Vector2i(720, 1280)

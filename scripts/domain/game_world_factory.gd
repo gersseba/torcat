@@ -20,7 +20,11 @@ const LEVEL_PATHS := {
 	"chapter_5_summit": "res://resources/levels/chapter_5_summit.json",
 }
 const STORY_BOARD_PATHS := {
+	"chapter_1_meadow": "res://scenes/story/chapter_1_meadow.tscn",
+	"chapter_2_foothills": "res://scenes/story/chapter_2_foothills.tscn",
 	"chapter_3_rocky_pass": "res://scenes/story/chapter_3_rocky_pass.tscn",
+	"chapter_4_cliffs": "res://scenes/story/chapter_4_cliffs.tscn",
+	"chapter_5_summit": "res://scenes/story/chapter_5_summit.tscn",
 }
 
 
