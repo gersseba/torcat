@@ -65,8 +65,8 @@
       },
       "duration": 8.0,
       "text": {
-        "en": "At the summit, the tortoise laid her eggs in a shallow hole, then covered them with loose soil.",
-        "de": "Auf dem Gipfel legte die Schildkröte ihre Eier in eine flache Mulde und deckte sie mit lockerer Erde zu."
+        "en": "At the summit, the tortoise dug a shallow hollow, laid her eggs in it, then covered them with soil.",
+        "de": "Auf dem Gipfel grub die Schildkröte eine Mulde, legte ihre Eier hinein und deckte sie anschließend mit Erde zu."
       },
       "image": "res://resources/assets/cutscenes/story_eggs_in_hole.png"
     },
@@ -87,8 +87,8 @@
       },
       "duration": 8.0,
       "text": {
-        "en": "Autumn came. The tortoise walked back down the hill to sleep through the winter.",
-        "de": "Der Herbst kam. Die Schildkröte wanderte den Hügel hinab, um den Winter zu verschlafen."
+        "en": "Autumn came. The tortoise walked back down the hill to get ready for hibernation.",
+        "de": "Der Herbst kam. Die Schildkröte wanderte den Hügel hinab, um sich auf den Winterschlaf vorzubereiten."
       },
       "image": "res://resources/assets/cutscenes/story_walk_down.png"
     },
@@ -109,8 +109,8 @@
       },
       "duration": 8.0,
       "text": {
-        "en": "The cat stayed on the summit and guarded the nest, just as it had promised.",
-        "de": "Die Katze blieb auf dem Gipfel und bewachte das Nest, genau wie sie es versprochen hatte."
+        "en": "The cat stayed on the summit and guarded the nest in case a rat showed up or the badger came back.",
+        "de": "Die Katze blieb auf dem Gipfel und bewachte das Nest für den Fall, dass eine Ratte auftauchte oder der Dachs zurückkam."
       },
       "image": "res://resources/assets/cutscenes/story_covered_nest.png"
     },

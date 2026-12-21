@@ -864,6 +864,13 @@ power = 8
 species = "hedgehog"
 entity_id = "pass_hedgehog"
 
+[node name="ledge_hedgehog" type="Sprite2D" parent="Markers" unique_id=1282783170]
+position = Vector2(928, 352)
+script = ExtResource("34_sikte")
+power = 6
+species = "hedgehog"
+entity_id = "ledge_hedgehog"
+
 [node name="mouse_veteran" type="Sprite2D" parent="Markers" unique_id=41182672]
 position = Vector2(1120, 288)
 script = ExtResource("34_sikte")

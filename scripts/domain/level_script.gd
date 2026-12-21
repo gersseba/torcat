@@ -3,6 +3,16 @@ extends RefCounted
 
 ## Parses authored level events and decides which events a state change triggers.
 ## Event shape: {"id", "trigger": {"type", ...}, "once": true, "actions": [{"type", ...}]}
+##
+## Optional event fields:
+## - "tutorial": true plays the event as a guided demonstration. Controls are locked,
+##   a frame marks the screen, dialogue advances on its own and a hold-to-fast-forward
+##   button appears. Tutorial actions use the real game rules and controls.
+## - "requires": {"enemies_alive": [ids], "shell_items": [ids], "events_not_fired": [ids]}
+##   skips the event unless every condition holds. State conditions are only checked
+##   when a state is available.
+## An enter_tile trigger with "interrupt_walk": true also stops a walk that crosses
+## its area, so a scripted moment cannot be skipped by walking straight through it.
 
 const GS = preload("res://scripts/domain/game_state.gd")
 const FACTORY = preload("res://scripts/domain/game_world_factory.gd")
@@ -10,7 +20,12 @@ const TRIGGER_TYPES := ["level_start", "enter_tile", "enemy_defeated", "victory"
 const ACTION_TYPES := [
 	"say", "camera", "camera_reset", "wait", "shake", "move", "face", "animate",
 	"spawn_enemy", "remove_enemy", "set_tile", "message", "join_party",
+	"walk_to", "approach", "press", "attack", "pounce",
 ]
+## Actions that run the real game rules; only valid inside tutorial events.
+const TUTORIAL_ACTION_TYPES := ["walk_to", "approach", "press", "attack", "pounce"]
+const TUTORIAL_BUTTONS := ["shell", "pounce"]
+const REQUIREMENT_KEYS := ["enemies_alive", "shell_items", "events_not_fired"]
 ## Actions that only change the GameState; shared by the gameplay runner and headless solvers.
 const STATE_ACTION_TYPES := ["spawn_enemy", "remove_enemy", "set_tile", "join_party"]
 const ENEMY_SPECIES := ["mouse", "goose", "hedgehog", "badger", "snake"]
@@ -106,13 +121,47 @@ static func validate_event(raw: Variant) -> String:
 			var group: Variant = trigger.get("enemies")
 			if str(trigger.get("enemy", "")).is_empty() and not (group is Array and not group.is_empty()):
 				return "%s enemy_defeated needs enemy id or enemies array" % id
+	var requires: Variant = event.get("requires", {})
+	if not (requires is Dictionary):
+		return "%s requires must be an object" % id
+	for key in requires:
+		if str(key) not in REQUIREMENT_KEYS or not (requires[key] is Array):
+			return "%s has an invalid requirement %s" % [id, str(key)]
 	var actions: Variant = event.get("actions")
 	if not (actions is Array) or actions.is_empty():
 		return "%s has no actions" % id
+	var tutorial := bool(event.get("tutorial", false))
 	for action in actions:
 		if not (action is Dictionary) or str(action.get("type", "")) not in ACTION_TYPES:
 			return "%s has an unknown action %s" % [id, str(action)]
+		var action_type := str(action["type"])
+		if action_type in TUTORIAL_ACTION_TYPES and not tutorial:
+			return "%s uses %s outside a tutorial event" % [id, action_type]
+		match action_type:
+			"press":
+				if str(action.get("button", "")) not in TUTORIAL_BUTTONS:
+					return "%s press needs one of %s" % [id, str(TUTORIAL_BUTTONS)]
+			"walk_to":
+				if not (action.get("position") is Dictionary) or _actor_name_invalid(action):
+					return "%s walk_to needs a character actor and position" % id
+			"approach":
+				if _actor_name_invalid(action) or not str(action.get("target", "")).begins_with("enemy:"):
+					return "%s approach needs a character actor and an enemy:<id> target" % id
+			"attack":
+				var target := str(action.get("target", ""))
+				if _actor_name_invalid(action) or not (target.begins_with("enemy:") or target.begins_with("shell:")):
+					return "%s attack needs a character actor and an enemy:<id> or shell:<id> target" % id
+			"pounce":
+				var pounce_target: Variant = action.get("target")
+				if str(action.get("actor", "")) != "cat" or not (
+					pounce_target is Dictionary or str(pounce_target).begins_with("enemy:")
+				):
+					return "%s pounce needs the cat and a position or enemy:<id> target" % id
 	return ""
+
+
+static func _actor_name_invalid(action: Dictionary) -> bool:
+	return str(action.get("actor", "")) not in ["tortoise", "cat"]
 
 
 static func cutscene_path(cutscene_id: String) -> String:
@@ -136,12 +185,49 @@ static func load_cutscene(cutscene_id: String) -> Dictionary:
 
 
 ## Returns events for a trigger type that does not depend on a state diff (e.g. level_start).
-static func events_for(events: Array, fired: Dictionary, trigger_type: String) -> Array:
+static func events_for(events: Array, fired: Dictionary, trigger_type: String, state = null) -> Array:
 	var result: Array = []
 	for event in events:
-		if str(event["trigger"]["type"]) == trigger_type and _can_fire(event, fired):
+		if str(event["trigger"]["type"]) == trigger_type and _can_fire(event, fired) and requirements_met(event, fired, state):
 			result.append(event)
 	return result
+
+
+## Returns the board areas of events that should halt a walk crossing them.
+static func walk_interrupt_areas(events: Array, fired: Dictionary, state, character_id: int) -> Array[Rect2i]:
+	var areas: Array[Rect2i] = []
+	for event in events:
+		var trigger: Dictionary = event["trigger"]
+		if str(trigger["type"]) != "enter_tile" or not bool(trigger.get("interrupt_walk", false)):
+			continue
+		if not _can_fire(event, fired) or not requirements_met(event, fired, state):
+			continue
+		if not _trigger_accepts_character(trigger, character_id):
+			continue
+		areas.append(_trigger_area(trigger))
+	return areas
+
+
+static func requirements_met(event: Dictionary, fired: Dictionary, state) -> bool:
+	var requires: Dictionary = event.get("requires", {})
+	for event_id in requires.get("events_not_fired", []):
+		if fired.has(str(event_id)):
+			return false
+	if state == null:
+		return true
+	var enemy_ids: Dictionary = {}
+	for enemy in state.enemies_by_pos.values():
+		enemy_ids[enemy.id] = true
+	for enemy_id in requires.get("enemies_alive", []):
+		if not enemy_ids.has(str(enemy_id)):
+			return false
+	var shell_ids: Dictionary = {}
+	for shell in state.shell_items_by_pos.values():
+		shell_ids[shell.id] = true
+	for shell_id in requires.get("shell_items", []):
+		if not shell_ids.has(str(shell_id)):
+			return false
+	return true
 
 
 ## arrived_by_character maps GS.CharacterId -> Vector2i of the tile where that
@@ -156,7 +242,7 @@ static func triggered_events(
 	var defeated_ids := _defeated_enemy_ids(previous_state, next_state)
 	var result: Array = []
 	for event in events:
-		if not _can_fire(event, fired):
+		if not _can_fire(event, fired) or not requirements_met(event, fired, next_state):
 			continue
 		var trigger: Dictionary = event["trigger"]
 		match str(trigger["type"]):
@@ -196,19 +282,27 @@ static func _can_fire(event: Dictionary, fired: Dictionary) -> bool:
 
 
 static func _arrived_on_trigger_tile(trigger: Dictionary, arrived_by_character: Dictionary) -> bool:
-	var character := str(trigger.get("character", "any"))
-	var area := Rect2i(read_pos(trigger.get("position")), Vector2i.ONE)
-	if trigger.get("area") is Dictionary:
-		var raw: Dictionary = trigger["area"]
-		area = Rect2i(int(raw.get("x", 0)), int(raw.get("y", 0)), int(raw.get("w", 1)), int(raw.get("h", 1)))
+	var area := _trigger_area(trigger)
 	for character_id in arrived_by_character:
-		if character == "tortoise" and character_id != GS.CharacterId.TORTOISE:
-			continue
-		if character == "cat" and character_id != GS.CharacterId.CAT:
-			continue
-		if area.has_point(arrived_by_character[character_id]):
+		if _trigger_accepts_character(trigger, character_id) and area.has_point(arrived_by_character[character_id]):
 			return true
 	return false
+
+
+static func _trigger_area(trigger: Dictionary) -> Rect2i:
+	if trigger.get("area") is Dictionary:
+		var raw: Dictionary = trigger["area"]
+		return Rect2i(int(raw.get("x", 0)), int(raw.get("y", 0)), int(raw.get("w", 1)), int(raw.get("h", 1)))
+	return Rect2i(read_pos(trigger.get("position")), Vector2i.ONE)
+
+
+static func _trigger_accepts_character(trigger: Dictionary, character_id: int) -> bool:
+	var character := str(trigger.get("character", "any"))
+	if character == "tortoise":
+		return character_id == GS.CharacterId.TORTOISE
+	if character == "cat":
+		return character_id == GS.CharacterId.CAT
+	return true
 
 
 ## Applies a state-only script action to `state` in place. Returns false and

@@ -258,6 +258,7 @@ func _test_solvability() -> void:
 			continue
 		var result := _solve(level_id, {})
 		_check(result["won"], "%s must be winnable (searched %d nodes)" % [level_id, result["nodes"]])
+	_test_post_tutorial_solvability()
 	_test_terrace_routes()
 	var required := [
 		["chapter_2_foothills", {"shell_charge_enabled": false}, "Shell Charge"],
@@ -268,6 +269,27 @@ func _test_solvability() -> void:
 	for entry in required:
 		var result := _solve(entry[0], entry[1], false)
 		_check(not result["won"] and result["exhausted"], "%s must require %s (won=%s, nodes=%d)" % [entry[0], entry[2], str(result["won"]), result["nodes"]])
+
+
+# Tutorials spend resources on the player's behalf, so each chapter must stay winnable after one.
+func _test_post_tutorial_solvability() -> void:
+	var shell_tutorial := func(state) -> void:
+		state.enemies_by_pos.erase(_find_enemy(state, "field_hedgehog"))
+		state.shell_items_by_pos.erase(_find_shell(state, "first_shell"))
+		state.player.set_world_position(Vector2(2.5, 6.5))
+		state.player.power += 4
+	var result := _solve("chapter_2_foothills", {}, true, shell_tutorial)
+	_check(result["won"], "chapter_2_foothills must stay winnable after the shell tutorial (nodes %d)" % result["nodes"])
+	var pounce_tutorial := func(state) -> void:
+		for id in ["ring_west", "ring_north", "ring_south", "ring_east"]:
+			state.enemies_by_pos.erase(_find_enemy(state, id))
+		state.player.power += 15
+		LS.apply_state_action(state, {"type": "join_party", "character": "cat"})
+		state.enemies_by_pos.erase(_find_enemy(state, "ledge_hedgehog"))
+		state.cat.power += 1
+		state.cat.set_world_position(Vector2(14.5, 4.5))
+	result = _solve("chapter_3_rocky_pass", {}, true, pounce_tutorial)
+	_check(result["won"], "chapter_3_rocky_pass must stay winnable after the pounce tutorials (nodes %d)" % result["nodes"])
 
 
 func _test_terrace_routes() -> void:
@@ -486,12 +508,14 @@ func _find_shell(state, shell_id: String) -> Vector2i:
 
 ## greedy=true proves a chapter is winnable quickly. greedy=false explores every
 ## macro action for both characters and is used to prove a mechanic is required.
-func _solve(level_id: String, overrides: Dictionary, greedy := true) -> Dictionary:
+func _solve(level_id: String, overrides: Dictionary, greedy := true, prepare := Callable()) -> Dictionary:
 	_greedy = greedy
 	_budget = SOLVER_BUDGET if greedy else EXHAUSTIVE_BUDGET
 	var state = _factory.create_world(level_id)
 	for key in overrides:
 		state.set(key, overrides[key])
+	if prepare.is_valid():
+		prepare.call(state)
 	_events = LS.load_events(level_id)
 	_memo = {}
 	_plan = []

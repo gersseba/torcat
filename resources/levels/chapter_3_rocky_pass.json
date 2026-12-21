@@ -224,6 +224,16 @@
     },
     {
       "type": "ENEMY",
+      "id": "ledge_hedgehog",
+      "species": "hedgehog",
+      "position": {
+        "x": 14,
+        "y": 5
+      },
+      "power": 6
+    },
+    {
+      "type": "ENEMY",
       "id": "mouse_veteran",
       "species": "mouse",
       "position": {
@@ -354,6 +364,189 @@
           "text": {
             "en": "Tap the cat to select it. Pounce weakens tough enemies, but doesn't make the cat stronger. Attack hollow stumps or cracked stones to find food.",
             "de": "Tippe die Katze an, um sie zu wählen. Ein Sprung schwächt starke Gegner, macht die Katze aber nicht stärker. Greife hohle Stümpfe oder rissige Steine an, um Futter zu finden."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
+      "id": "pounce_up_tutorial",
+      "tutorial": true,
+      "trigger": {
+        "type": "enter_tile",
+        "character": "cat",
+        "interrupt_walk": true,
+        "area": {
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 3
+        }
+      },
+      "requires": {
+        "enemies_alive": [
+          "ledge_hedgehog"
+        ]
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.5,
+          "duration": 1.0,
+          "position": {
+            "x": 9,
+            "y": 5
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "That ledge is too steep to climb. Time for a Pounce!",
+            "de": "Diese Kante ist zu steil zum Klettern. Zeit für einen Sprung!"
+          }
+        },
+        {
+          "type": "camera",
+          "zoom": 1.7,
+          "duration": 0.6,
+          "actor": "cat"
+        },
+        {
+          "type": "walk_to",
+          "actor": "cat",
+          "position": {
+            "x": 8,
+            "y": 6
+          }
+        },
+        {
+          "type": "press",
+          "button": "pounce"
+        },
+        {
+          "type": "pounce",
+          "actor": "cat",
+          "target": {
+            "x": 10,
+            "y": 6
+          }
+        },
+        {
+          "type": "wait",
+          "duration": 0.4
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "Made it! A Pounce leaps up to two tiles, even up a ledge.",
+            "de": "Geschafft! Ein Sprung reicht bis zu zwei Felder weit, sogar eine Kante hinauf."
+          }
+        },
+        {
+          "type": "message",
+          "text": {
+            "en": "Tap Pounce, then tap a highlighted tile twice to leap. Pounces refill every level.",
+            "de": "Tippe auf Sprung und dann zweimal auf ein markiertes Feld, um zu springen. Sprünge füllen sich in jedem Level wieder auf."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
+      "id": "pounce_attack_tutorial",
+      "tutorial": true,
+      "trigger": {
+        "type": "enter_tile",
+        "character": "cat",
+        "interrupt_walk": true,
+        "area": {
+          "x": 9,
+          "y": 3,
+          "w": 7,
+          "h": 5
+        }
+      },
+      "requires": {
+        "enemies_alive": [
+          "ledge_hedgehog"
+        ]
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.7,
+          "duration": 0.9,
+          "actor": "enemy:ledge_hedgehog"
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "That hedgehog is stronger than me. I can't beat it head-on...",
+            "de": "Dieser Igel ist stärker als ich. Im direkten Kampf schaffe ich ihn nicht ..."
+          }
+        },
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.6,
+          "actor": "cat"
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "But a Pounce weakens it first!",
+            "de": "Aber ein Sprung schwächt ihn zuerst!"
+          }
+        },
+        {
+          "type": "walk_to",
+          "actor": "cat",
+          "position": {
+            "x": 14,
+            "y": 3
+          }
+        },
+        {
+          "type": "press",
+          "button": "pounce"
+        },
+        {
+          "type": "pounce",
+          "actor": "cat",
+          "target": "enemy:ledge_hedgehog"
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "Now it's weak enough. Let me finish it!",
+            "de": "Jetzt ist er schwach genug. Den erledige ich!"
+          }
+        },
+        {
+          "type": "attack",
+          "actor": "cat",
+          "target": "enemy:ledge_hedgehog"
+        },
+        {
+          "type": "wait",
+          "duration": 0.4
+        },
+        {
+          "type": "message",
+          "text": {
+            "en": "Pounce on a strong enemy to cut its power by the cat's power, then attack to finish it.",
+            "de": "Springe einen starken Gegner an, um seine Kraft um die Kraft der Katze zu senken, und greife dann an, um ihn zu besiegen."
           }
         },
         {

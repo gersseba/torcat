@@ -20,6 +20,7 @@ const ITEM_POWER_TEXTURE := preload("res://resources/assets/ui/power/item.png")
 const ENEMY_POWER_TEXTURE := preload("res://resources/assets/ui/power/enemy.png")
 const LEVEL_SCRIPT := preload("res://scripts/domain/level_script.gd")
 const SPEECH_BUBBLE_SCRIPT := preload("res://scripts/ui/speech_bubble.gd")
+const TUTORIAL_OVERLAY := preload("res://scripts/ui/tutorial_overlay.gd")
 const CAMERA := preload("res://scripts/rendering/gameplay_camera.gd")
 const WOODLAND_UI := preload("res://scripts/ui/woodland_ui.gd")
 const CAMPAIGN := preload("res://scripts/domain/campaign.gd")
@@ -32,6 +33,9 @@ static var _enemy_frames_cache: Dictionary = {}
 @export_group("")
 
 const TILE_SIZE := 64.0
+const FAST_FORWARD_SCALE := 3.0
+const TUTORIAL_LINE_MIN_SECONDS := 1.6
+const TUTORIAL_LINE_SECONDS_PER_CHARACTER := 0.05
 const POWER_TEXT_COLOR := Color("f7e8c1")
 const WALK_FRAME_COUNT := 8
 const WALK_FRAME_DURATION := 0.11
@@ -180,6 +184,9 @@ var _script_camera_tween: Tween
 var _speech_bubble: SpeechBubble
 var _speech_speaker := ""
 var _script_input_catcher: Control
+var _tutorial_active := false
+var _tutorial_overlay: TutorialOverlay
+var _fast_forward_button: Button
 var _level_id := ""
 var _backdrop_layer: CanvasLayer
 var _backdrop_rect: BOARD_EXTERIOR.Valley
@@ -250,7 +257,7 @@ func _ready() -> void:
 	for button in [_back_stay_button, _back_leave_button, _pounce_button, _shell_button]:
 		WOODLAND_UI.button(button)
 	_pounce_button.pressed.connect(_toggle_pounce_mode)
-	_shell_button.pressed.connect(_toggle_shell_mode)
+	_shell_button.pressed.connect(func() -> void: _toggle_shell_mode())
 	_setup_mobile_controls()
 	_pan_hint_timer = Timer.new()
 	_pan_hint_timer.one_shot = true
@@ -284,8 +291,64 @@ func _ready() -> void:
 	_script_input_catcher.visible = false
 	_script_input_catcher.gui_input.connect(_on_script_input)
 	ui_layer.add_child(_script_input_catcher)
+	_tutorial_overlay = TUTORIAL_OVERLAY.new()
+	ui_layer.add_child(_tutorial_overlay)
+	_setup_fast_forward_button(ui_layer)
 	resized.connect(_on_view_resized)
 	_on_view_resized()
+
+
+func _setup_fast_forward_button(parent: Node) -> void:
+	_fast_forward_button = Button.new()
+	_fast_forward_button.name = "FastForwardButton"
+	_fast_forward_button.visible = false
+	_fast_forward_button.focus_mode = Control.FOCUS_NONE
+	_fast_forward_button.set_meta(&"no_tap_sfx", true)
+	WOODLAND_UI.button(_fast_forward_button)
+	_fast_forward_button.custom_minimum_size = Vector2(200.0, 104.0)
+	_fast_forward_button.button_down.connect(_set_fast_forward.bind(true))
+	_fast_forward_button.button_up.connect(_set_fast_forward.bind(false))
+	_fast_forward_button.visibility_changed.connect(func() -> void:
+		if not _fast_forward_button.is_visible_in_tree():
+			_set_fast_forward(false)
+	)
+	_refresh_fast_forward_text()
+	parent.add_child(_fast_forward_button)
+
+
+func _refresh_fast_forward_text() -> void:
+	_fast_forward_button.text = LEVEL_SCRIPT.localize(
+		{"en": "»» Faster", "de": "»» Schneller"} if Engine.time_scale > 1.0
+		else {"en": "Hold »", "de": "Halten »"}
+	)
+
+
+## Holding the button speeds up the whole tutorial. Rules still resolve once, so a
+## sped-up demonstration ends in the same state as a normal one.
+func _set_fast_forward(held: bool) -> void:
+	Engine.time_scale = FAST_FORWARD_SCALE if held else 1.0
+	if _fast_forward_button != null:
+		_refresh_fast_forward_text()
+
+
+func _layout_fast_forward_button() -> void:
+	var margins := WOODLAND_UI.safe_margins(size)
+	var button_size := _fast_forward_button.get_combined_minimum_size()
+	_fast_forward_button.size = button_size
+	# Sits above the bottom action row, clear of the joystick and special buttons.
+	_fast_forward_button.position = Vector2(
+		size.x - margins.z - button_size.x,
+		size.y - margins.w - 104.0 - 16.0 - button_size.y
+	)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		_set_fast_forward(false)
 
 
 func _setup_mobile_controls() -> void:
@@ -762,6 +825,8 @@ func _on_view_resized() -> void:
 		control.offset_bottom = -margins.w
 		control.offset_top = -margins.w - control.custom_minimum_size.y
 	_layout_mobile_controls()
+	if _fast_forward_button != null:
+		_layout_fast_forward_button()
 	if _state != null:
 		if _overview_running:
 			return
@@ -977,7 +1042,7 @@ func _touch_distance() -> float:
 
 
 func _handle_board_click(screen_pos: Vector2) -> void:
-	if _overview_running:
+	if _overview_running or _tutorial_active:
 		return
 	if _free_walking:
 		_stop_walk_requested = true
@@ -1095,6 +1160,9 @@ func _walk_freely(character_id: int, path: PackedVector2Array, interaction_targe
 	if _camera_tween != null:
 		_camera_tween.kill()
 		_camera_tween = null
+	var interrupt_areas: Array[Rect2i] = []
+	if _scripts_enabled and not _script_running:
+		interrupt_areas = LEVEL_SCRIPT.walk_interrupt_areas(_level_events, _fired_events, _state, character_id)
 	for index in range(1, path.size()):
 		var start: Vector2 = next_state.character_state(character_id).world_position
 		var destination := path[index]
@@ -1144,6 +1212,9 @@ func _walk_freely(character_id: int, path: PackedVector2Array, interaction_targe
 						camera_target,
 						1.0 - exp(-8.0 * get_process_delta_time())
 					)
+					if _walk_entered_area(interrupt_areas, sprite.position / TILE_SIZE, origin):
+						_stop_walk_requested = true
+						_free_walk_tween.kill()
 				_free_walk_tween = null
 				sprite.speed_scale = 1.0
 			segment_start = segment_end
@@ -1176,6 +1247,16 @@ func _walk_freely(character_id: int, path: PackedVector2Array, interaction_targe
 	_moving_character_id = -1
 	_reset_character_animation_timer(character_id)
 	await _commit_state(next_state, character_id, [origin, next_state.character_state(character_id).position], true, picked_shell)
+
+
+func _walk_entered_area(areas: Array[Rect2i], point: Vector2, origin: Vector2i) -> bool:
+	var cell: Vector2i = GAME_ENGINE_SCRIPT.NAV.cell_at(point)
+	if cell == origin:
+		return false
+	for area in areas:
+		if area.has_point(cell):
+			return true
+	return false
 
 
 func _travel_pace(start: Vector2, destination: Vector2, character_id: int) -> float:
@@ -1290,8 +1371,8 @@ func _select_character(character_id) -> void:
 	_render_state()
 
 
-func _toggle_shell_mode() -> void:
-	if _state == null or _state.selected_character_id != GS.CharacterId.TORTOISE or _moving_character_id != -1 or _script_running or _overview_running:
+func _toggle_shell_mode(from_tutorial := false) -> void:
+	if _state == null or _state.selected_character_id != GS.CharacterId.TORTOISE or _moving_character_id != -1 or (_script_running and not from_tutorial) or _overview_running:
 		return
 	if not _shell_mode and (not _state.shell_charge_enabled or _state.shell_power <= 0 or not _state.player.alive or _state.game_over or _state.victory):
 		return
@@ -1701,6 +1782,8 @@ func _render_state() -> void:
 		if not _free_preview.is_empty():
 			_free_destination_marker.position = _free_preview[_free_preview.size() - 1] * TILE_SIZE
 	var script_pending := _overview_running or _script_running or not _script_queue.is_empty()
+	# Tutorials show the real ability buttons so the player sees what is being pressed.
+	var abilities_hidden := script_pending and not _tutorial_active
 	if script_pending or _victory_reveal != null:
 		_result_panel.visible = false
 	elif _state.victory:
@@ -1726,14 +1809,14 @@ func _render_state() -> void:
 		_result_panel.visible = false
 	_continue_button.visible = _state.victory and not _state.game_over and _victory_reveal == null
 	_retry_button.visible = _state.game_over and not script_pending and not _board_load_failed
-	_pounce_button.visible = not _mobile_controls_enabled and _state.pounce_enabled and _state.selected_character_id == GS.CharacterId.CAT and not _state.game_over and not _state.victory and not script_pending
+	_pounce_button.visible = not _mobile_controls_enabled and _state.pounce_enabled and _state.selected_character_id == GS.CharacterId.CAT and not _state.game_over and not _state.victory and not abilities_hidden
 	_pounce_button.disabled = _moving_character_id != -1 or _state.cat_pounces_remaining <= 0 or not _state.cat.alive
 	_pounce_button.text = LEVEL_SCRIPT.localize(
 		{"en": "Cancel pounce", "de": "Sprung abbrechen"}
 	) if _pounce_mode else LEVEL_SCRIPT.localize({
 		"en": "Pounce %d/%d", "de": "Sprung %d/%d",
 	}) % [_state.cat_pounces_remaining, _state.cat_pounces_max]
-	_shell_button.visible = not _mobile_controls_enabled and _state.shell_charge_enabled and _state.selected_character_id == GS.CharacterId.TORTOISE and not _state.game_over and not _state.victory and not script_pending
+	_shell_button.visible = not _mobile_controls_enabled and _state.shell_charge_enabled and _state.selected_character_id == GS.CharacterId.TORTOISE and not _state.game_over and not _state.victory and not abilities_hidden
 	_shell_button.disabled = _moving_character_id != -1 or _state.shell_power <= 0 or not _state.player.alive
 	_shell_button.text = _shell_toggle_text()
 	_update_mobile_action_buttons()
@@ -2543,8 +2626,15 @@ func _run_script_queue() -> void:
 	_render_state()
 	while not _script_queue.is_empty():
 		var event: Dictionary = _script_queue.pop_front()
+		var tutorial := bool(event.get("tutorial", false))
+		if tutorial:
+			await _begin_tutorial()
 		for action in event["actions"]:
 			await _run_script_action(action)
+			if not is_inside_tree():
+				return
+		if tutorial:
+			await _end_tutorial()
 			if not is_inside_tree():
 				return
 	_speech_bubble.hide_bubble()
@@ -2559,8 +2649,41 @@ func _run_script_queue() -> void:
 	_render_state()
 
 
+func _begin_tutorial() -> void:
+	_tutorial_active = true
+	_script_advance_requested = false
+	_fast_forward_button.visible = true
+	_layout_fast_forward_button()
+	_render_state()
+	_play_sfx("tile_select")
+	await _tutorial_overlay.show_frame()
+
+
+func _end_tutorial() -> void:
+	_speech_bubble.hide_bubble()
+	_speech_speaker = ""
+	_shell_mode = false
+	_pounce_mode = false
+	_pounce_targets.clear()
+	_tutorial_active = false
+	_fast_forward_button.visible = false
+	_set_fast_forward(false)
+	await _tutorial_overlay.hide_frame()
+	_render_state()
+
+
 func _run_script_action(action: Dictionary) -> void:
 	match str(action["type"]):
+		"walk_to":
+			await _script_walk_to(action)
+		"approach":
+			await _script_approach(action)
+		"press":
+			await _script_press(action)
+		"attack":
+			await _script_attack(action)
+		"pounce":
+			await _script_pounce(action)
 		"say":
 			await _script_say(action)
 		"camera":
@@ -2602,6 +2725,8 @@ func _on_script_input(event: InputEvent) -> void:
 
 
 func _request_script_advance() -> void:
+	if _tutorial_active:
+		return
 	if _speech_bubble.visible and _speech_bubble.is_typing():
 		_speech_bubble.complete_typing()
 		return
@@ -2618,6 +2743,11 @@ func _script_say(action: Dictionary) -> void:
 	_place_speech_bubble()
 	_script_advance_requested = false
 	var auto_duration := float(action.get("duration", 0.0))
+	if _tutorial_active and auto_duration <= 0.0:
+		auto_duration = maxf(
+			TUTORIAL_LINE_MIN_SECONDS,
+			LEVEL_SCRIPT.localize(action.get("text")).length() * TUTORIAL_LINE_SECONDS_PER_CHARACTER
+		)
 	var shown_for := 0.0
 	while is_inside_tree():
 		await get_tree().process_frame
@@ -2911,6 +3041,131 @@ func _script_join_party(action: Dictionary) -> void:
 	tween.tween_property(sprite, "offset:y", -14.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "offset:y", 0.0, 0.18).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tween.finished
+
+
+func _script_walk_to(action: Dictionary) -> void:
+	var character_id := _actor_character_id(str(action["actor"]))
+	_tutorial_select(character_id)
+	var point := Vector2(LEVEL_SCRIPT.read_pos(action["position"])) + Vector2(0.5, 0.5)
+	var path: PackedVector2Array = _engine.find_free_path(_state, point, character_id)
+	if path.is_empty():
+		push_error("Tutorial walk_to has no route to %s" % str(action["position"]))
+		return
+	await _walk_freely(character_id, path)
+
+
+func _script_approach(action: Dictionary) -> void:
+	var character_id := _actor_character_id(str(action["actor"]))
+	_tutorial_select(character_id)
+	var enemy_position := _find_enemy_position(str(action["target"]).substr(6))
+	var path: PackedVector2Array = _engine.find_attack_path(_state, enemy_position, character_id)
+	if enemy_position == Vector2i(-1, -1) or path.is_empty():
+		push_error("Tutorial approach has no route to %s" % str(action["target"]))
+		return
+	await _walk_freely(character_id, path)
+	var stand: Vector2i = _state.character_state(character_id).position
+	_script_face(str(action["actor"]), _direction_name_from_positions(stand, enemy_position))
+	_render_state()
+
+
+## Highlights the real ability button, presses it with the touch pointer, then
+## runs the same toggle a player tap would.
+func _script_press(action: Dictionary) -> void:
+	var button_name := str(action["button"])
+	_tutorial_select(GS.CharacterId.CAT if button_name == "pounce" else GS.CharacterId.TORTOISE)
+	var button := _tutorial_button(button_name)
+	if button == null or not button.is_visible_in_tree():
+		push_error("Tutorial button %s is not on screen" % button_name)
+		return
+	_tutorial_overlay.highlight(button)
+	await get_tree().create_timer(0.7).timeout
+	await _tutorial_overlay.tap(button.get_global_rect().get_center(), button)
+	_play_sfx("tile_select")
+	match button_name:
+		"shell":
+			_toggle_shell_mode(true)
+		"pounce":
+			# The joystick's Special button pounces at once; the tap UI first shows targets.
+			if not _mobile_controls_enabled:
+				_toggle_pounce_mode()
+	await get_tree().create_timer(0.5).timeout
+	_tutorial_overlay.clear_highlight()
+
+
+func _tutorial_button(name: String) -> Button:
+	match name:
+		"shell":
+			return _mobile_special_button if _mobile_controls_enabled else _shell_button
+		"pounce":
+			return _mobile_special_button if _mobile_controls_enabled else _pounce_button
+	return null
+
+
+func _tutorial_select(character_id: int) -> void:
+	_select_character(character_id)
+	_render_state()
+
+
+## Resolves "enemy:<id>", "shell:<id>" or a {x, y} position to a board tile.
+func _tutorial_target_tile(target: Variant) -> Vector2i:
+	if target is Dictionary:
+		return LEVEL_SCRIPT.read_pos(target)
+	var text := str(target)
+	if text.begins_with("enemy:"):
+		return _find_enemy_position(text.substr(6))
+	if text.begins_with("shell:"):
+		for position in _state.shell_items_by_pos:
+			if _state.shell_items_by_pos[position].id == text.substr(6):
+				return position
+	return Vector2i(-1, -1)
+
+
+func _tutorial_tile_screen_point(tile: Vector2i) -> Vector2:
+	return _board_root.get_global_transform_with_canvas() * _tile_center_world(tile)
+
+
+## Pounces like the player would. The pounce is free: it does not use up a charge.
+func _script_pounce(action: Dictionary) -> void:
+	_tutorial_select(GS.CharacterId.CAT)
+	var target := _tutorial_target_tile(action["target"])
+	if target == Vector2i(-1, -1) or not _engine.can_pounce(_state, target):
+		push_error("Tutorial pounce cannot reach %s" % str(action["target"]))
+		return
+	var charges: int = _state.cat_pounces_remaining
+	if not _mobile_controls_enabled:
+		for _tap in 2:
+			await _tutorial_overlay.tap(_tutorial_tile_screen_point(target))
+			if _tap == 0:
+				_handle_pounce_target(target)
+	await _perform_pounce(target)
+	_state.cat_pounces_remaining = charges
+	_render_state()
+
+
+## Attacks like the player would: tap the enemy twice, or press Attack when using
+## the joystick. The attack itself is the normal walk-and-strike flow.
+func _script_attack(action: Dictionary) -> void:
+	var character_id := _actor_character_id(str(action["actor"]))
+	_tutorial_select(character_id)
+	var target := _tutorial_target_tile(action["target"])
+	var picking_up := str(action["target"]).begins_with("shell:")
+	var path: PackedVector2Array = (
+		PackedVector2Array([_state.character_state(character_id).world_position]) if picking_up
+		else _engine.find_attack_path(_state, target, character_id)
+	)
+	if target == Vector2i(-1, -1) or path.is_empty():
+		push_error("Tutorial attack has no route to %s" % str(action["target"]))
+		return
+	if _mobile_controls_enabled and _mobile_attack_button.is_visible_in_tree():
+		_tutorial_overlay.highlight(_mobile_attack_button)
+		await get_tree().create_timer(0.5).timeout
+		await _tutorial_overlay.tap(_mobile_attack_button.get_global_rect().get_center(), _mobile_attack_button)
+		_tutorial_overlay.clear_highlight()
+	else:
+		var screen_point := _tutorial_tile_screen_point(target)
+		await _tutorial_overlay.tap(screen_point)
+		await _tutorial_overlay.tap(screen_point)
+	await _walk_freely(character_id, path, target)
 
 
 func _direction_name(direction) -> String:

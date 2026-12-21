@@ -194,6 +194,15 @@
       "power": 4
     },
     {
+      "type": "SHELL_ITEM",
+      "id": "meadow_shell",
+      "position": {
+        "x": 4,
+        "y": 1
+      },
+      "power": 4
+    },
+    {
       "type": "ENEMY",
       "id": "foothill_snake",
       "species": "snake",
@@ -316,7 +325,119 @@
       ]
     },
     {
+      "id": "shell_charge_tutorial",
+      "tutorial": true,
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "interrupt_walk": true,
+        "area": {
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "h": 4
+        }
+      },
+      "requires": {
+        "enemies_alive": ["field_hedgehog"],
+        "shell_items": ["first_shell"]
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "actor": "enemy:field_hedgehog",
+          "zoom": 1.7,
+          "duration": 0.9
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "That hedgehog is too strong for me. I need to think of something...",
+            "de": "Dieser Igel ist zu stark für mich. Ich muss mir etwas einfallen lassen ..."
+          }
+        },
+        {
+          "type": "camera",
+          "position": { "x": 1, "y": 1 },
+          "zoom": 1.5,
+          "duration": 1.1
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "Ahh, that shell charm could work!",
+            "de": "Aha, dieses Panzer-Amulett könnte helfen!"
+          }
+        },
+        {
+          "type": "walk_to",
+          "actor": "tortoise",
+          "position": { "x": 1, "y": 1 }
+        },
+        {
+          "type": "wait",
+          "duration": 0.4
+        },
+        {
+          "type": "approach",
+          "actor": "tortoise",
+          "target": "enemy:field_hedgehog"
+        },
+        {
+          "type": "camera",
+          "actor": "tortoise",
+          "zoom": 1.7,
+          "duration": 0.6
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "I can use my shell charm to become stronger!",
+            "de": "Mit dem Panzer-Amulett kann ich stärker werden!"
+          }
+        },
+        {
+          "type": "press",
+          "button": "shell"
+        },
+        {
+          "type": "attack",
+          "actor": "tortoise",
+          "target": "enemy:field_hedgehog"
+        },
+        {
+          "type": "wait",
+          "duration": 0.5
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "Oh no, my shell charm broke! But at least I can beat strong enemies like this.",
+            "de": "Oh nein, mein Panzer-Amulett ist zerbrochen! Aber so kann ich wenigstens starke Gegner besiegen."
+          }
+        },
+        {
+          "type": "message",
+          "text": {
+            "en": "Tap Shell, then attack a tough enemy. A Shell Charge spends as much shell power as the enemy has.",
+            "de": "Tippe auf Panzer und greife einen starken Gegner an. Eine Panzerattacke verbraucht so viel Panzerkraft, wie der Gegner Stärke hat."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
       "id": "first_shell_found",
+      "requires": {
+        "events_not_fired": ["shell_charge_tutorial"]
+      },
       "trigger": {
         "type": "enter_tile",
         "character": "tortoise",

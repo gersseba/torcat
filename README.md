@@ -172,6 +172,22 @@ After a victory, the result panel shows a **Continue** button.
 | `message` | `text` for the HUD |
 | `join_party` | `character` (`cat`); makes a stranded cat controllable with a short hop |
 
+**Tutorial events** set `"tutorial": true` and may use the extra actions
+`walk_to` (`actor`, `position`), `approach` (`enemy:<id>`), `attack` (`actor`,
+`enemy:<id>` or, for the cat, `shell:<id>` target), `pounce` (the cat, a
+`position` or `enemy:<id>` target; free of charge) and `press` (`button`:
+`shell` or `pounce`). They run the real game rules: the
+actors walk, pick up items and fight, and the real Shell button (or the
+joystick Special button) is highlighted and "clicked" by a touch pointer.
+A pulsing frame shows that a tutorial is running, taps are ignored, lines
+advance automatically, and a hold-to-fast-forward button (3× speed) appears.
+An event's optional `requires` object (`enemies_alive`, `shell_items`,
+`events_not_fired`; each a list of ids) skips it when the situation has
+changed, and a trigger's `"interrupt_walk": true` stops a walk crossing the
+area so the tutorial cannot be bypassed. Chapter 2's `shell_charge_tutorial`
+is the reference example; chapter 3 teaches the cat's pounce up a ledge and
+pounce attack, and chapter 4 the free hop down.
+
 `set_tile` can open blocked tiles. For example, level 1 replaces a wall with
 the walkable `rubble` tile (`resources/assets/tiles/rubble.png`).
 

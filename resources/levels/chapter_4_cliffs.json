@@ -316,6 +316,107 @@
       ]
     },
     {
+      "id": "ledge_hop_tutorial",
+      "tutorial": true,
+      "trigger": {
+        "type": "enter_tile",
+        "character": "cat",
+        "interrupt_walk": true,
+        "area": {
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "h": 2
+        }
+      },
+      "requires": {
+        "shell_items": [
+          "ledge_shell_low"
+        ]
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 1.0,
+          "position": {
+            "x": 8,
+            "y": 2
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "A shell charm on that ledge. I'll Pounce up and fetch it!",
+            "de": "Ein Panzer-Amulett auf der Kante. Ich springe hinauf und hole es!"
+          }
+        },
+        {
+          "type": "camera",
+          "zoom": 1.7,
+          "duration": 0.6,
+          "actor": "cat"
+        },
+        {
+          "type": "walk_to",
+          "actor": "cat",
+          "position": {
+            "x": 8,
+            "y": 4
+          }
+        },
+        {
+          "type": "press",
+          "button": "pounce"
+        },
+        {
+          "type": "pounce",
+          "actor": "cat",
+          "target": {
+            "x": 8,
+            "y": 3
+          }
+        },
+        {
+          "type": "attack",
+          "actor": "cat",
+          "target": "shell:ledge_shell_low"
+        },
+        {
+          "type": "say",
+          "speaker": "cat",
+          "text": {
+            "en": "Got it! And going back down is free. No Pounce needed!",
+            "de": "Geschafft! Und hinunter geht es umsonst. Kein Sprung nötig!"
+          }
+        },
+        {
+          "type": "walk_to",
+          "actor": "cat",
+          "position": {
+            "x": 8,
+            "y": 4
+          }
+        },
+        {
+          "type": "wait",
+          "duration": 0.4
+        },
+        {
+          "type": "message",
+          "text": {
+            "en": "The cat hops down one level for free. Walk to the tortoise to hand over the charm.",
+            "de": "Die Katze springt eine Ebene kostenlos hinunter. Geh zur Schildkröte, um ihr das Amulett zu übergeben."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
       "id": "stair_snake_seen",
       "trigger": {
         "type": "enter_tile",
