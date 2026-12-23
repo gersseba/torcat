@@ -2488,11 +2488,9 @@ func _render_power_labels() -> void:
 			label.position = _tile_center_world(position) - Vector2(label.size.x * 0.5, 44.0)
 	for position in _state.items_by_pos:
 		var item = _state.items_by_pos[position]
-		var owner: int = GS.FOOD_OWNERS[item.asset_key]
-		var text := LEVEL_SCRIPT.localize({"en": "Cat %+d", "de": "Katze %+d"}) if owner == GS.CharacterId.CAT else LEVEL_SCRIPT.localize({"en": "Tortoise %+d", "de": "Schildkröte %+d"})
-		_add_power_label(position, text % item.power_bonus, "item")
+		_add_power_label(position, "%+d" % item.power_bonus, "item")
 	for position in _state.shell_items_by_pos:
-		_add_power_label(position, LEVEL_SCRIPT.localize({"en": "Shell +%d", "de": "Panzer +%d"}) % _state.shell_items_by_pos[position].power_bonus, "item")
+		_add_power_label(position, "%+d" % _state.shell_items_by_pos[position].power_bonus, "item")
 
 
 func _create_power_label(category: String) -> Label:

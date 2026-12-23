@@ -22,6 +22,8 @@ const FOOD_OWNERS := {
 	"berry_snack": CharacterId.TORTOISE,
 	"fish": CharacterId.CAT,
 	"steak": CharacterId.CAT,
+	"dandelion": CharacterId.TORTOISE,
+	"daisy": CharacterId.TORTOISE,
 }
 
 class PlayerState:

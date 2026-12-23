@@ -95,6 +95,12 @@ const TOKEN_FILES := {
 	"blocker_bush_berry": "res://resources/assets/blockers/bush_berry.png",
 	"blocker_bush_sage": "res://resources/assets/blockers/bush_sage.png",
 	"blocker_bush_holly": "res://resources/assets/blockers/bush_holly.png",
+	"blocker_bush_blossom": "res://resources/assets/blockers/bush_blossom.png",
+	"blocker_bush_fern": "res://resources/assets/blockers/bush_fern.png",
+	"blocker_bramble": "res://resources/assets/blockers/bramble.png",
+	"blocker_cairn": "res://resources/assets/blockers/cairn.png",
+	"blocker_tree_tall_top": "res://resources/assets/blockers/tree_tall_top.png",
+	"blocker_tree_tall_bottom": "res://resources/assets/blockers/tree_tall_bottom.png",
 	"blocker_fence": "res://resources/assets/blockers/wooden_fence.png",
 	"forest_moss": "res://resources/assets/tiles/forest_moss.png",
 	"light_woodland": "res://resources/assets/tiles/light_woodland.png",
@@ -114,6 +120,8 @@ const TOKEN_FILES := {
 	"decor_woodland_ferns": "res://resources/assets/decorations/woodland_ferns.png",
 	"decor_mountain_flowers": "res://resources/assets/decorations/mountain_flowers.png",
 	"decor_scree": "res://resources/assets/decorations/scree.png",
+	"decor_forest_mushrooms": "res://resources/assets/decorations/forest_mushrooms.png",
+	"decor_tall_grass": "res://resources/assets/decorations/tall_grass.png",
 	"decor_summit_succulent": "res://resources/assets/decorations/summit_succulent.png",
 	"decor_summit_lupine": "res://resources/assets/decorations/summit_lupine.png",
 	"decor_summit_buttercup": "res://resources/assets/decorations/summit_buttercup.png",
@@ -127,6 +135,8 @@ const TOKEN_FILES := {
 	"item_berry_snack": "res://resources/assets/items/berry_snack.png",
 	"item_fish": "res://resources/assets/items/fish.png",
 	"item_steak": "res://resources/assets/items/steak.png",
+	"item_dandelion": "res://resources/assets/items/dandelion.png",
+	"item_daisy": "res://resources/assets/items/daisy.png",
 	"loot": "res://resources/assets/items/berries.png",
 	"tortoise": "res://resources/assets/characters/tortoise_idle_south.png",
 	"cat": "res://resources/assets/characters/cat_idle_south.png",
@@ -143,6 +153,12 @@ var _blocker_token_by_asset_key := {
 	"bush_berry": "blocker_bush_berry",
 	"bush_sage": "blocker_bush_sage",
 	"bush_holly": "blocker_bush_holly",
+	"bush_blossom": "blocker_bush_blossom",
+	"bush_fern": "blocker_bush_fern",
+	"bramble": "blocker_bramble",
+	"cairn": "blocker_cairn",
+	"tree_tall_top": "blocker_tree_tall_top",
+	"tree_tall_bottom": "blocker_tree_tall_bottom",
 	"wooden_fence": "blocker_fence",
 }
 const LOOT_TOKENS := {
@@ -156,6 +172,8 @@ const FOOD_TOKENS := {
 	"berry_snack": "item_berry_snack",
 	"fish": "item_fish",
 	"steak": "item_steak",
+	"dandelion": "item_dandelion",
+	"daisy": "item_daisy",
 }
 
 
@@ -257,7 +275,7 @@ func _build_tile_set() -> void:
 	var tokens: Array[String] = [
 		"ground_a", "ground_b", "ground_c", "ground_d", "path", "trail", "wall", "rubble", "resupply",
 		"blocker_tree", "blocker_log", "blocker_bush", "blocker_boulder", "blocker_pine",
-		"tortoise", "cat", "enemy", "item", "item_berry_snack", "item_fish", "item_steak", "shell_item", "loot", "resupply_marker", "preview", "selection",
+		"tortoise", "cat", "enemy", "item", "item_berry_snack", "item_fish", "item_steak", "item_dandelion", "item_daisy", "shell_item", "loot", "resupply_marker", "preview", "selection",
 		"pounce_empty", "pounce_enemy", "pounce_selected"
 	]
 	for direction in EDGE_NAMES:

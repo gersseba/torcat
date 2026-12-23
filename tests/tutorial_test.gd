@@ -89,7 +89,7 @@ func _test_conditions() -> void:
 			without_hedgehog.enemies_by_pos.erase(position)
 	_check(not LS.requirements_met(event, {}, without_hedgehog), "Defeating the hedgehog first skips the tutorial")
 	var areas := LS.walk_interrupt_areas(events, {}, state, GS.CharacterId.TORTOISE)
-	_check(areas.size() == 1 and areas[0].has_point(Vector2i(1, 5)), "The tutorial area interrupts walks")
+	_check(areas.size() == 1 and areas[0].has_point(Vector2i(12, 4)), "The tutorial area interrupts walks")
 	_check(LS.walk_interrupt_areas(events, {SHELL_TUTORIAL: true}, state, GS.CharacterId.TORTOISE).is_empty(), "A played tutorial stops interrupting walks")
 	_check(LS.walk_interrupt_areas(events, {}, without_shell, GS.CharacterId.TORTOISE).is_empty(), "Skipped tutorials do not interrupt walks")
 	_check(LS.walk_interrupt_areas(events, {}, state, GS.CharacterId.CAT).is_empty(), "Only the tortoise triggers the shell tutorial")
@@ -168,7 +168,7 @@ func _test_shell_tutorial_playthrough(mobile_controls: bool) -> void:
 	while not walk["done"]:
 		await process_frame
 	_check(seen.has("started"), "[%s] Walking into the area starts the tutorial" % label)
-	_check(seen.get("start_cell", Vector2i.ZERO).y == 5, "[%s] The walk halts at the edge of the area, got %s" % [label, str(seen.get("start_cell"))])
+	_check(seen.get("start_cell", Vector2i.ZERO).x == 11, "[%s] The walk halts at the edge of the area, got %s" % [label, str(seen.get("start_cell"))])
 	_check(seen.get("hedgehog_alive", false) and seen.get("shell_waiting", false), "[%s] The tutorial starts before anything is fought or collected" % label)
 	_check(seen.get("frame", false) and seen.get("fast_button", false), "[%s] The frame and fast-forward button appear" % label)
 	_check(is_equal_approx(float(seen.get("time_scale", 1.0)), screen.FAST_FORWARD_SCALE), "[%s] Holding fast-forward speeds time up" % label)
@@ -178,8 +178,8 @@ func _test_shell_tutorial_playthrough(mobile_controls: bool) -> void:
 
 	var state = screen._state
 	_check(screen._find_enemy_position("field_hedgehog") == Vector2i(-1, -1), "[%s] The tutorial defeats the hedgehog" % label)
-	_check(not state.shell_items_by_pos.has(Vector2i(1, 1)) and state.shell_power == 0, "[%s] The charm is collected and used up" % label)
-	_check(state.player.power == 7 and state.player.alive and not state.game_over, "[%s] Shell Charge wins and awards the enemy's power" % label)
+	_check(not state.shell_items_by_pos.has(Vector2i(4, 2)) and state.shell_power == 0, "[%s] The charm is collected and used up" % label)
+	_check(state.player.power == 11 and state.player.alive and not state.game_over, "[%s] Shell Charge wins and awards the enemy's power" % label)
 	_check(screen._fired_events.has(SHELL_TUTORIAL) and not screen._fired_events.has("first_shell_found"), "[%s] Only the tutorial explains the charm" % label)
 	_check(not screen._script_running and not screen._tutorial_active and not screen._shell_mode, "[%s] Control returns afterwards" % label)
 	_check(is_equal_approx(Engine.time_scale, 1.0) and not screen._fast_forward_button.visible, "[%s] Fast-forward resets when the tutorial ends" % label)
@@ -203,8 +203,9 @@ func _drive_cat_level(level_id: String, mobile_controls: bool, goal: Vector2i, l
 			screen._fired_events[event["id"]] = true
 	if level_id == "chapter_3_rocky_pass":
 		LS.apply_state_action(screen._state, {"type": "join_party", "character": "cat"})
-		for id in ["ring_west", "ring_north", "ring_south", "ring_east"]:
-			screen._state.enemies_by_pos.erase(screen._find_enemy_position(id))
+	for pos in screen._state.enemies_by_pos.keys():
+		if screen._state.enemies_by_pos[pos].id != "ledge_hedgehog":
+			screen._state.enemies_by_pos.erase(pos)
 	screen.render_prepared_level()
 	await process_frame
 	await process_frame
@@ -248,19 +249,19 @@ func _cat_walk(screen: GameplayScreen, path: PackedVector2Array, walk: Dictionar
 
 func _test_cat_tutorials(mobile_controls: bool) -> void:
 	var label := "joystick" if mobile_controls else "tap"
-	var rocky := await _drive_cat_level("chapter_3_rocky_pass", mobile_controls, Vector2i(8, 5), "ch3 %s" % label)
+	var rocky := await _drive_cat_level("chapter_3_rocky_pass", mobile_controls, Vector2i(31, 10), "ch3 %s" % label)
 	var screen: GameplayScreen = rocky["screen"]
 	_check(screen._fired_events.has("pounce_up_tutorial") and screen._fired_events.has("pounce_attack_tutorial"), "[%s] Pouncing up the ledge leads into the pounce attack lesson" % label)
 	_check(screen._find_enemy_position("ledge_hedgehog") == Vector2i(-1, -1), "[%s] The pounce and follow-up attack defeat the hedgehog" % label)
 	_check(screen._state.cat.power == 5 + 1 and screen._state.cat.alive, "[%s] The cat keeps the defeated enemy's power, got %d" % [label, screen._state.cat.power])
-	_check(screen._state.cat.position.y >= 4 and screen._state.cat.position.x >= 9, "[%s] The cat ends up on the upper ledge" % label)
+	_check(screen._state.cat.position.y >= 13 and screen._state.cat.position.x >= 31, "[%s] The cat ends up on the upper ledge" % label)
 	screen.queue_free()
 	await process_frame
 
-	var cliffs := await _drive_cat_level("chapter_4_cliffs", mobile_controls, Vector2i(8, 5), "ch4 %s" % label)
+	var cliffs := await _drive_cat_level("chapter_4_cliffs", mobile_controls, Vector2i(4, 10), "ch4 %s" % label)
 	screen = cliffs["screen"]
 	_check(screen._fired_events.has("ledge_hop_tutorial"), "[%s] The ledge tutorial plays" % label)
-	_check(not screen._state.shell_items_by_pos.has(Vector2i(8, 2)), "[%s] The cat fetched the ledge charm" % label)
-	_check(screen._state.cat.position == Vector2i(8, 4), "[%s] The cat hopped back down, got %s" % [label, str(screen._state.cat.position)])
+	_check(not screen._state.shell_items_by_pos.has(Vector2i(4, 6)), "[%s] The cat fetched the ledge charm" % label)
+	_check(screen._state.cat.position == Vector2i(4, 10), "[%s] The cat hopped back down, got %s" % [label, str(screen._state.cat.position)])
 	screen.queue_free()
 	await process_frame

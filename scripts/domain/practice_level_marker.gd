@@ -17,7 +17,7 @@ extends Sprite2D
 	set(value):
 		loot_asset = value
 		_refresh_preview()
-@export_enum("salad", "berry_snack", "fish", "steak") var food_asset: String = "salad":
+@export_enum("salad", "berry_snack", "fish", "steak", "dandelion", "daisy") var food_asset: String = "salad":
 	set(value):
 		food_asset = value
 		_refresh_preview()

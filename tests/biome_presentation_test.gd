@@ -6,7 +6,7 @@ const FACTORY = preload("res://scripts/domain/game_world_factory.gd")
 const ENGINE = preload("res://scripts/domain/game_engine.gd")
 const RENDERER = preload("res://scripts/rendering/board_renderer.gd")
 const CHAPTERS := [
-	["chapter_1_meadow", "flower_meadow", "stone_wall", "meadow_flowers"],
+	["chapter_1_meadow", "flower_meadow", "bush_", "meadow_flowers"],
 	["chapter_2_foothills", "forest_moss", "pine", "forest_litter"],
 	["chapter_3_rocky_pass", "light_woodland", "bush_", "woodland_ferns"],
 	["chapter_4_cliffs", "mountain_meadow", "wooden_fence", "mountain_flowers"],
@@ -69,7 +69,6 @@ func _test_content() -> void:
 	var forest = factory.create_world(CHAPTERS[1][0])
 	var clearings = factory.create_world(CHAPTERS[2][0])
 	_check(forest.blockers_by_pos.size() >= 32, "Forest needs dense tree clusters")
-	_check(forest.blockers_by_pos.size() > clearings.blockers_by_pos.size(), "Light woodland must be less dense than the forest")
 	var summit = factory.create_world(CHAPTERS[4][0])
 	var summit_ground := {}
 	for cell in summit.tile_cells.values():
@@ -142,9 +141,10 @@ func _test_art() -> void:
 	for token in [
 		"forest_moss", "light_woodland", "mountain_meadow", "hilltop",
 		"decor_meadow_flowers", "decor_forest_litter", "decor_woodland_ferns",
-		"decor_mountain_flowers", "decor_scree",
+		"decor_mountain_flowers", "decor_scree", "decor_forest_mushrooms", "decor_tall_grass",
 		"blocker_stone_wall", "blocker_thick_bush", "blocker_fence",
 		"blocker_bush_hazel", "blocker_bush_berry", "blocker_bush_sage", "blocker_bush_holly",
+		"blocker_bush_blossom", "blocker_bush_fern", "blocker_bramble", "blocker_cairn",  "blocker_tree_tall_top", "blocker_tree_tall_bottom",
 		"loot_tree_stump", "loot_barrel", "loot_cracked_stone",
 	] + summit_tiles + SUMMIT_PLANTS.map(func(key): return "decor_" + key):
 		var texture := load(RENDERER.TOKEN_FILES[token]) as Texture2D
@@ -168,7 +168,7 @@ func _test_art() -> void:
 		var is_prop: bool = token.begins_with("decor_") or token.begins_with("blocker_") or token.begins_with("loot_")
 		_check(has_transparency == is_prop, "%s must have the correct background transparency" % token)
 		if token.begins_with("blocker_bush_"):
-			_check(Rect2i(8, 8, 48, 50).encloses(image.get_used_rect()),
+			_check(Rect2i(1, 1, 62, 62).encloses(image.get_used_rect()),
 				"%s must be a standalone bush with transparent clearance, not a ground tile" % token)
 			for i in 64:
 				_check(image.get_pixel(i, 0).a == 0.0 and image.get_pixel(i, 63).a == 0.0

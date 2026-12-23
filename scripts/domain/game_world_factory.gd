@@ -7,6 +7,7 @@ const MEADOW_ROOMS := preload("res://scripts/domain/meadow_room_generator.gd")
 const PRACTICE_SCENES := preload("res://scripts/domain/practice_scene_catalog.gd")
 const DECORATION_ASSETS := [
 	"meadow_flowers", "forest_litter", "woodland_ferns", "mountain_flowers", "scree",
+	"forest_mushrooms", "tall_grass",
 	"summit_succulent", "summit_lupine", "summit_buttercup", "summit_pinks", "summit_harebell", "summit_scrub",
 ]
 

@@ -13,7 +13,7 @@
   },
   "initialState": {
     "tortoise": {
-      "x": 1,
+      "x": 2,
       "y": 4
     },
     "tortoisePower": 3,
@@ -62,15 +62,19 @@
         "character": "tortoise",
         "interrupt_walk": true,
         "area": {
-          "x": 0,
-          "y": 5,
-          "w": 6,
-          "h": 4
+          "x": 11,
+          "y": 2,
+          "w": 5,
+          "h": 5
         }
       },
       "requires": {
-        "enemies_alive": ["field_hedgehog"],
-        "shell_items": ["first_shell"]
+        "enemies_alive": [
+          "field_hedgehog"
+        ],
+        "shell_items": [
+          "first_shell"
+        ]
       },
       "actions": [
         {
@@ -89,7 +93,10 @@
         },
         {
           "type": "camera",
-          "position": { "x": 1, "y": 1 },
+          "position": {
+            "x": 4,
+            "y": 2
+          },
           "zoom": 1.5,
           "duration": 1.1
         },
@@ -104,7 +111,10 @@
         {
           "type": "walk_to",
           "actor": "tortoise",
-          "position": { "x": 1, "y": 1 }
+          "position": {
+            "x": 4,
+            "y": 2
+          }
         },
         {
           "type": "wait",
@@ -166,14 +176,16 @@
     {
       "id": "first_shell_found",
       "requires": {
-        "events_not_fired": ["shell_charge_tutorial"]
+        "events_not_fired": [
+          "shell_charge_tutorial"
+        ]
       },
       "trigger": {
         "type": "enter_tile",
         "character": "tortoise",
         "position": {
-          "x": 1,
-          "y": 1
+          "x": 4,
+          "y": 2
         }
       },
       "actions": [
@@ -200,9 +212,9 @@
         "type": "enter_tile",
         "character": "tortoise",
         "area": {
-          "x": 10,
-          "y": 3,
-          "w": 3,
+          "x": 11,
+          "y": 14,
+          "w": 4,
           "h": 3
         }
       },

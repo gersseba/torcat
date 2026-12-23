@@ -15,16 +15,16 @@
   },
   "initialState": {
     "tortoise": {
-      "x": 1,
-      "y": 4
+      "x": 18,
+      "y": 30
     },
     "tortoisePower": 4,
     "cat": {
-      "x": 5,
-      "y": 4
+      "x": 8,
+      "y": 8
     },
     "catPower": 5,
-    "catPounces": 3,
+    "catPounces": 4,
     "catStatus": "stranded"
   },
   "events": [
@@ -141,9 +141,9 @@
         "character": "cat",
         "interrupt_walk": true,
         "area": {
-          "x": 7,
-          "y": 5,
-          "w": 2,
+          "x": 30,
+          "y": 9,
+          "w": 5,
           "h": 3
         }
       },
@@ -158,8 +158,8 @@
           "zoom": 1.5,
           "duration": 1.0,
           "position": {
-            "x": 9,
-            "y": 5
+            "x": 32,
+            "y": 13
           }
         },
         {
@@ -180,8 +180,8 @@
           "type": "walk_to",
           "actor": "cat",
           "position": {
-            "x": 8,
-            "y": 6
+            "x": 32,
+            "y": 11
           }
         },
         {
@@ -192,8 +192,8 @@
           "type": "pounce",
           "actor": "cat",
           "target": {
-            "x": 10,
-            "y": 6
+            "x": 32,
+            "y": 13
           }
         },
         {
@@ -229,10 +229,10 @@
         "character": "cat",
         "interrupt_walk": true,
         "area": {
-          "x": 9,
-          "y": 3,
-          "w": 7,
-          "h": 5
+          "x": 31,
+          "y": 13,
+          "w": 4,
+          "h": 2
         }
       },
       "requires": {
@@ -273,8 +273,8 @@
           "type": "walk_to",
           "actor": "cat",
           "position": {
-            "x": 14,
-            "y": 3
+            "x": 32,
+            "y": 13
           }
         },
         {
@@ -322,9 +322,9 @@
         "type": "enter_tile",
         "character": "any",
         "area": {
-          "x": 11,
-          "y": 1,
-          "w": 8,
+          "x": 29,
+          "y": 9,
+          "w": 6,
           "h": 3
         }
       },
@@ -334,8 +334,8 @@
           "zoom": 1.6,
           "duration": 0.8,
           "position": {
-            "x": 15,
-            "y": 0
+            "x": 34,
+            "y": 14
           }
         },
         {

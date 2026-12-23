@@ -1,113 +1,121 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://scripts/domain/level_board_scene.gd" id="1_8u46j"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_0.png" id="2_u2mn1"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_10.png" id="3_5nny4"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_13.png" id="4_r0wgv"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/rubble.png" id="5_70kdf"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/forest_moss.png" id="6_quu55"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/light_woodland.png" id="7_61bc4"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/mountain_meadow.png" id="8_kn806"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/hilltop.png" id="9_f6ojk"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/summit_dirt.png" id="10_km6tg"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_4.png" id="11_ahv7u"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/summit_sand.png" id="12_5edoe"]
-[ext_resource type="Texture2D" path="res://resources/assets/tiles/summit_trail.png" id="13_gqsvx"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/tree_oak_large.png" id="14_r4bwd"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/log_fallen.png" id="15_rum2c"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_dense.png" id="16_heelp"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/boulder.png" id="17_33hmg"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/pine.png" id="18_1mgrc"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/stone_wall.png" id="19_hnkth"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/thick_bush.png" id="20_e82mv"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/wooden_fence.png" id="21_p6hkx"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_hazel.png" id="22_dtfph"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_berry.png" id="23_afpht"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_sage.png" id="24_vfyvu"]
-[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_holly.png" id="25_vqpy5"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/meadow_flowers.png" id="26_adv53"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/forest_litter.png" id="27_s4mux"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/woodland_ferns.png" id="28_gt5x1"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/mountain_flowers.png" id="29_mwut8"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/scree.png" id="30_hub3w"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_succulent.png" id="31_y2efs"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_lupine.png" id="32_ixrfy"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_buttercup.png" id="33_unpgs"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_pinks.png" id="34_65xmd"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_harebell.png" id="35_lkmdl"]
-[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_scrub.png" id="36_utjfh"]
-[ext_resource type="Script" path="res://scripts/domain/practice_level_marker.gd" id="37_k7rle"]
+[ext_resource type="Script" path="res://scripts/domain/level_board_scene.gd" id="1_5nny4"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_0.png" id="2_r0wgv"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_10.png" id="3_70kdf"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_13.png" id="4_quu55"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/rubble.png" id="5_61bc4"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/forest_moss.png" id="6_kn806"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/light_woodland.png" id="7_f6ojk"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/mountain_meadow.png" id="8_km6tg"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/hilltop.png" id="9_ahv7u"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/summit_dirt.png" id="10_5edoe"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/tile_4.png" id="11_gqsvx"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/summit_sand.png" id="12_r4bwd"]
+[ext_resource type="Texture2D" path="res://resources/assets/tiles/summit_trail.png" id="13_rum2c"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/tree_oak_large.png" id="14_heelp"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/log_fallen.png" id="15_33hmg"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_dense.png" id="16_1mgrc"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/boulder.png" id="17_hnkth"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/pine.png" id="18_e82mv"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/stone_wall.png" id="19_p6hkx"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/thick_bush.png" id="20_dtfph"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/wooden_fence.png" id="21_afpht"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_hazel.png" id="22_vfyvu"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_berry.png" id="23_vqpy5"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_sage.png" id="24_adv53"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_holly.png" id="25_s4mux"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_blossom.png" id="26_gt5x1"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bush_fern.png" id="27_mwut8"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/meadow_flowers.png" id="28_hub3w"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/forest_litter.png" id="29_y2efs"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/woodland_ferns.png" id="30_ixrfy"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/mountain_flowers.png" id="31_unpgs"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/scree.png" id="32_65xmd"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_succulent.png" id="33_lkmdl"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_lupine.png" id="34_utjfh"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_buttercup.png" id="35_k7rle"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_pinks.png" id="36_m3cys"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_harebell.png" id="37_3d75w"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/summit_scrub.png" id="38_oawj5"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/bramble.png" id="39_61bc4"]
+[ext_resource type="Script" path="res://scripts/domain/practice_level_marker.gd" id="39_h0ahi"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/cairn.png" id="40_kn806"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/forest_mushrooms.png" id="41_f6ojk"]
+[ext_resource type="Texture2D" path="res://resources/assets/decorations/tall_grass.png" id="42_km6tg"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/tree_tall_top.png" id="43_f6ojk"]
+[ext_resource type="Texture2D" path="res://resources/assets/blockers/tree_tall_bottom.png" id="44_km6tg"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m3cys"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6j68f"]
 resource_name = "meadow (height 0)"
-texture = ExtResource("2_u2mn1")
+texture = ExtResource("2_r0wgv")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "meadow"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_3 = "md0"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3d75w"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r0g8r"]
 resource_name = "meadow (height 1)"
-texture = ExtResource("2_u2mn1")
+texture = ExtResource("2_r0wgv")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
 0:0/0/custom_data_0 = "meadow"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 1
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oawj5"]
-resource_name = "path (height 2)"
-texture = ExtResource("3_5nny4")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
-0:0/0/custom_data_0 = "path"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 2
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h0ahi"]
-resource_name = "path (height 3)"
-texture = ExtResource("3_5nny4")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
-0:0/0/custom_data_0 = "path"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 3
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6j68f"]
-resource_name = "trail (height 0)"
-texture = ExtResource("4_r0wgv")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/custom_data_0 = "trail"
-0:0/0/custom_data_1 = "ground"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r0g8r"]
-resource_name = "trail (height 1)"
-texture = ExtResource("4_r0wgv")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
-0:0/0/custom_data_0 = "trail"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6opbs"]
-resource_name = "trail (height 2)"
-texture = ExtResource("4_r0wgv")
+resource_name = "path (height 2)"
+texture = ExtResource("3_70kdf")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
-0:0/0/custom_data_0 = "trail"
+0:0/0/custom_data_0 = "path"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6n3a6"]
+resource_name = "path (height 3)"
+texture = ExtResource("3_70kdf")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
+0:0/0/custom_data_0 = "path"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 3
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_teukk"]
+resource_name = "trail (height 0)"
+texture = ExtResource("4_quu55")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "trail"
+0:0/0/custom_data_1 = "ground"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o2epp"]
+resource_name = "trail (height 1)"
+texture = ExtResource("4_quu55")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
+0:0/0/custom_data_0 = "trail"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pwebs"]
+resource_name = "trail (height 2)"
+texture = ExtResource("4_quu55")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
+0:0/0/custom_data_0 = "trail"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 2
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbmtd"]
 resource_name = "trail (height 3)"
-texture = ExtResource("4_r0wgv")
+texture = ExtResource("4_quu55")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -115,18 +123,17 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_teukk"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7pu2d"]
 resource_name = "rubble (height 0)"
-texture = ExtResource("5_70kdf")
+texture = ExtResource("5_61bc4")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "rubble"
 0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_3 = "rubble"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o2epp"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nubk5"]
 resource_name = "rubble (height 1)"
-texture = ExtResource("5_70kdf")
+texture = ExtResource("5_61bc4")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
@@ -134,9 +141,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pwebs"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_up03a"]
 resource_name = "rubble (height 2)"
-texture = ExtResource("5_70kdf")
+texture = ExtResource("5_61bc4")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
@@ -144,9 +151,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbmtd"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wu56j"]
 resource_name = "rubble (height 3)"
-texture = ExtResource("5_70kdf")
+texture = ExtResource("5_61bc4")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -154,9 +161,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7pu2d"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xytoj"]
 resource_name = "meadow (height 2)"
-texture = ExtResource("2_u2mn1")
+texture = ExtResource("2_r0wgv")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
@@ -164,65 +171,65 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nubk5"]
-resource_name = "forest_moss (height 0)"
-texture = ExtResource("6_quu55")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/custom_data_0 = "forest_moss"
-0:0/0/custom_data_1 = "ground"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_up03a"]
-resource_name = "forest_moss (height 1)"
-texture = ExtResource("6_quu55")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
-0:0/0/custom_data_0 = "forest_moss"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 1
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wu56j"]
-resource_name = "forest_moss (height 2)"
-texture = ExtResource("6_quu55")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
-0:0/0/custom_data_0 = "forest_moss"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 2
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xytoj"]
-resource_name = "forest_moss (height 3)"
-texture = ExtResource("6_quu55")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
-0:0/0/custom_data_0 = "forest_moss"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 3
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nuxf0"]
-resource_name = "light_woodland (height 0)"
-texture = ExtResource("7_61bc4")
+resource_name = "forest_moss (height 0)"
+texture = ExtResource("6_kn806")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-0:0/0/custom_data_0 = "light_woodland"
+0:0/0/custom_data_0 = "forest_moss"
 0:0/0/custom_data_1 = "ground"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sbeyd"]
-resource_name = "light_woodland (height 1)"
-texture = ExtResource("7_61bc4")
+resource_name = "forest_moss (height 1)"
+texture = ExtResource("6_kn806")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
-0:0/0/custom_data_0 = "light_woodland"
+0:0/0/custom_data_0 = "forest_moss"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m0cwn"]
+resource_name = "forest_moss (height 2)"
+texture = ExtResource("6_kn806")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
+0:0/0/custom_data_0 = "forest_moss"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 2
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hxq2y"]
+resource_name = "forest_moss (height 3)"
+texture = ExtResource("6_kn806")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
+0:0/0/custom_data_0 = "forest_moss"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 3
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7uig2"]
+resource_name = "light_woodland (height 0)"
+texture = ExtResource("7_f6ojk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "light_woodland"
+0:0/0/custom_data_1 = "ground"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xgm21"]
+resource_name = "light_woodland (height 1)"
+texture = ExtResource("7_f6ojk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
+0:0/0/custom_data_0 = "light_woodland"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tiy0u"]
 resource_name = "light_woodland (height 2)"
-texture = ExtResource("7_61bc4")
+texture = ExtResource("7_f6ojk")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
@@ -230,9 +237,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hxq2y"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k2hwn"]
 resource_name = "light_woodland (height 3)"
-texture = ExtResource("7_61bc4")
+texture = ExtResource("7_f6ojk")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -240,17 +247,17 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7uig2"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wedxf"]
 resource_name = "mountain_meadow (height 0)"
-texture = ExtResource("8_kn806")
+texture = ExtResource("8_km6tg")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "mountain_meadow"
 0:0/0/custom_data_1 = "ground"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xgm21"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wjlte"]
 resource_name = "mountain_meadow (height 1)"
-texture = ExtResource("8_kn806")
+texture = ExtResource("8_km6tg")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
@@ -258,9 +265,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tiy0u"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u2bmg"]
 resource_name = "meadow (height 3)"
-texture = ExtResource("2_u2mn1")
+texture = ExtResource("2_r0wgv")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -268,57 +275,57 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k2hwn"]
-resource_name = "mountain_meadow (height 2)"
-texture = ExtResource("8_kn806")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
-0:0/0/custom_data_0 = "mountain_meadow"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 2
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wedxf"]
-resource_name = "mountain_meadow (height 3)"
-texture = ExtResource("8_kn806")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
-0:0/0/custom_data_0 = "mountain_meadow"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 3
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wjlte"]
-resource_name = "hilltop (height 0)"
-texture = ExtResource("9_f6ojk")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/custom_data_0 = "hilltop"
-0:0/0/custom_data_1 = "ground"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u2bmg"]
-resource_name = "hilltop (height 1)"
-texture = ExtResource("9_f6ojk")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
-0:0/0/custom_data_0 = "hilltop"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 1
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_htx8k"]
-resource_name = "hilltop (height 2)"
-texture = ExtResource("9_f6ojk")
+resource_name = "mountain_meadow (height 2)"
+texture = ExtResource("8_km6tg")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
-0:0/0/custom_data_0 = "hilltop"
+0:0/0/custom_data_0 = "mountain_meadow"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_72ou0"]
+resource_name = "mountain_meadow (height 3)"
+texture = ExtResource("8_km6tg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
+0:0/0/custom_data_0 = "mountain_meadow"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 3
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wltcg"]
+resource_name = "hilltop (height 0)"
+texture = ExtResource("9_ahv7u")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "hilltop"
+0:0/0/custom_data_1 = "ground"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4t5h"]
+resource_name = "hilltop (height 1)"
+texture = ExtResource("9_ahv7u")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
+0:0/0/custom_data_0 = "hilltop"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tya0w"]
+resource_name = "hilltop (height 2)"
+texture = ExtResource("9_ahv7u")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
+0:0/0/custom_data_0 = "hilltop"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 2
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1k0bk"]
 resource_name = "hilltop (height 3)"
-texture = ExtResource("9_f6ojk")
+texture = ExtResource("9_ahv7u")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -326,17 +333,17 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wltcg"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qypdq"]
 resource_name = "summit_dirt (height 0)"
-texture = ExtResource("10_km6tg")
+texture = ExtResource("10_5edoe")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "summit_dirt"
 0:0/0/custom_data_1 = "ground"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i4t5h"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ydc34"]
 resource_name = "summit_dirt (height 1)"
-texture = ExtResource("10_km6tg")
+texture = ExtResource("10_5edoe")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
@@ -344,9 +351,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tya0w"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k3ar7"]
 resource_name = "summit_dirt (height 2)"
-texture = ExtResource("10_km6tg")
+texture = ExtResource("10_5edoe")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
@@ -354,9 +361,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1k0bk"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0kndi"]
 resource_name = "summit_dirt (height 3)"
-texture = ExtResource("10_km6tg")
+texture = ExtResource("10_5edoe")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -364,74 +371,74 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qypdq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_38vfp"]
 resource_name = "flower_meadow (height 0)"
-texture = ExtResource("11_ahv7u")
+texture = ExtResource("11_gqsvx")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "flower_meadow"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_3 = "fm0"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ydc34"]
-resource_name = "summit_sand (height 0)"
-texture = ExtResource("12_5edoe")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/custom_data_0 = "summit_sand"
-0:0/0/custom_data_1 = "ground"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k3ar7"]
-resource_name = "summit_sand (height 1)"
-texture = ExtResource("12_5edoe")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
-0:0/0/custom_data_0 = "summit_sand"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 1
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0kndi"]
-resource_name = "summit_sand (height 2)"
-texture = ExtResource("12_5edoe")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
-0:0/0/custom_data_0 = "summit_sand"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 2
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_38vfp"]
-resource_name = "summit_sand (height 3)"
-texture = ExtResource("12_5edoe")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
-0:0/0/custom_data_0 = "summit_sand"
-0:0/0/custom_data_1 = "ground"
-0:0/0/custom_data_2 = 3
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wxja0"]
-resource_name = "summit_trail (height 0)"
-texture = ExtResource("13_gqsvx")
+resource_name = "summit_sand (height 0)"
+texture = ExtResource("12_r4bwd")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-0:0/0/custom_data_0 = "summit_trail"
+0:0/0/custom_data_0 = "summit_sand"
 0:0/0/custom_data_1 = "ground"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ovyhp"]
-resource_name = "summit_trail (height 1)"
-texture = ExtResource("13_gqsvx")
+resource_name = "summit_sand (height 1)"
+texture = ExtResource("12_r4bwd")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
-0:0/0/custom_data_0 = "summit_trail"
+0:0/0/custom_data_0 = "summit_sand"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dl1ge"]
+resource_name = "summit_sand (height 2)"
+texture = ExtResource("12_r4bwd")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
+0:0/0/custom_data_0 = "summit_sand"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 2
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1yqqq"]
+resource_name = "summit_sand (height 3)"
+texture = ExtResource("12_r4bwd")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
+0:0/0/custom_data_0 = "summit_sand"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 3
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nl3pb"]
+resource_name = "summit_trail (height 0)"
+texture = ExtResource("13_rum2c")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "summit_trail"
+0:0/0/custom_data_1 = "ground"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vn3dv"]
+resource_name = "summit_trail (height 1)"
+texture = ExtResource("13_rum2c")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
+0:0/0/custom_data_0 = "summit_trail"
+0:0/0/custom_data_1 = "ground"
+0:0/0/custom_data_2 = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ybimv"]
 resource_name = "summit_trail (height 2)"
-texture = ExtResource("13_gqsvx")
+texture = ExtResource("13_rum2c")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
@@ -439,9 +446,9 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1yqqq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8cpar"]
 resource_name = "summit_trail (height 3)"
-texture = ExtResource("13_gqsvx")
+texture = ExtResource("13_rum2c")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -449,25 +456,25 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nl3pb"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e7uv0"]
 resource_name = "tree_oak_large"
-texture = ExtResource("14_r4bwd")
-texture_region_size = Vector2i(128, 128)
+texture = ExtResource("14_heelp")
+texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "tree_oak_large"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vn3dv"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t3k8k"]
 resource_name = "log_fallen"
-texture = ExtResource("15_rum2c")
-texture_region_size = Vector2i(96, 96)
+texture = ExtResource("15_33hmg")
+texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "log_fallen"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ybimv"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0cksk"]
 resource_name = "flower_meadow (height 1)"
-texture = ExtResource("11_ahv7u")
+texture = ExtResource("11_gqsvx")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
@@ -476,89 +483,89 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_2 = 1
 0:0/0/custom_data_3 = "fh1"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8cpar"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wtjs"]
 resource_name = "bush_dense"
-texture = ExtResource("16_heelp")
-texture_region_size = Vector2i(96, 96)
+texture = ExtResource("16_1mgrc")
+texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "bush_dense"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e7uv0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_76g3h"]
 resource_name = "boulder"
-texture = ExtResource("17_33hmg")
+texture = ExtResource("17_hnkth")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "boulder"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t3k8k"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yb7hd"]
 resource_name = "pine"
-texture = ExtResource("18_1mgrc")
+texture = ExtResource("18_e82mv")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "pine"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0cksk"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xycwv"]
 resource_name = "stone_wall"
-texture = ExtResource("19_hnkth")
+texture = ExtResource("19_p6hkx")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "stone_wall"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wtjs"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tpw6s"]
 resource_name = "thick_bush"
-texture = ExtResource("20_e82mv")
+texture = ExtResource("20_dtfph")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "thick_bush"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_76g3h"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sneup"]
 resource_name = "wooden_fence"
-texture = ExtResource("21_p6hkx")
+texture = ExtResource("21_afpht")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "wooden_fence"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yb7hd"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fnc8y"]
 resource_name = "bush_hazel"
-texture = ExtResource("22_dtfph")
+texture = ExtResource("22_vfyvu")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "bush_hazel"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xycwv"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y7pt6"]
 resource_name = "bush_berry"
-texture = ExtResource("23_afpht")
+texture = ExtResource("23_vqpy5")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "bush_berry"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tpw6s"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kaeh"]
 resource_name = "bush_sage"
-texture = ExtResource("24_vfyvu")
+texture = ExtResource("24_adv53")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "bush_sage"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sneup"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nwg2u"]
 resource_name = "bush_holly"
-texture = ExtResource("25_vqpy5")
+texture = ExtResource("25_s4mux")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "bush_holly"
 0:0/0/custom_data_1 = "blocker"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fnc8y"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gm5b3"]
 resource_name = "flower_meadow (height 2)"
-texture = ExtResource("11_ahv7u")
+texture = ExtResource("11_gqsvx")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9592157, 0.86337256, 1)
@@ -566,89 +573,89 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 2
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y7pt6"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ngwlb"]
+resource_name = "bush_blossom"
+texture = ExtResource("26_gt5x1")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "bush_blossom"
+0:0/0/custom_data_1 = "blocker"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qfrjx"]
+resource_name = "bush_fern"
+texture = ExtResource("27_mwut8")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "bush_fern"
+0:0/0/custom_data_1 = "blocker"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_edees"]
 resource_name = "meadow_flowers"
-texture = ExtResource("26_adv53")
+texture = ExtResource("28_hub3w")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "meadow_flowers"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3kaeh"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rhgot"]
 resource_name = "forest_litter"
-texture = ExtResource("27_s4mux")
+texture = ExtResource("29_y2efs")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "forest_litter"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nwg2u"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o0dyw"]
 resource_name = "woodland_ferns"
-texture = ExtResource("28_gt5x1")
+texture = ExtResource("30_ixrfy")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "woodland_ferns"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gm5b3"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s0wi8"]
 resource_name = "mountain_flowers"
-texture = ExtResource("29_mwut8")
+texture = ExtResource("31_unpgs")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "mountain_flowers"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ngwlb"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nbldy"]
 resource_name = "scree"
-texture = ExtResource("30_hub3w")
+texture = ExtResource("32_65xmd")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "scree"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qfrjx"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8a1l4"]
 resource_name = "summit_succulent"
-texture = ExtResource("31_y2efs")
+texture = ExtResource("33_lkmdl")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "summit_succulent"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_edees"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gqpkb"]
 resource_name = "summit_lupine"
-texture = ExtResource("32_ixrfy")
+texture = ExtResource("34_utjfh")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "summit_lupine"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rhgot"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ecltb"]
 resource_name = "summit_buttercup"
-texture = ExtResource("33_unpgs")
+texture = ExtResource("35_k7rle")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "summit_buttercup"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o0dyw"]
-resource_name = "summit_pinks"
-texture = ExtResource("34_65xmd")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/custom_data_0 = "summit_pinks"
-0:0/0/custom_data_1 = "decoration"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s0wi8"]
-resource_name = "summit_harebell"
-texture = ExtResource("35_lkmdl")
-texture_region_size = Vector2i(64, 64)
-0:0/0 = 0
-0:0/0/custom_data_0 = "summit_harebell"
-0:0/0/custom_data_1 = "decoration"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nbldy"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tg8xw"]
 resource_name = "flower_meadow (height 3)"
-texture = ExtResource("11_ahv7u")
+texture = ExtResource("11_gqsvx")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9388235, 0.79505885, 1)
@@ -656,26 +663,90 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 3
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8a1l4"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_um32e"]
+resource_name = "summit_pinks"
+texture = ExtResource("36_m3cys")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "summit_pinks"
+0:0/0/custom_data_1 = "decoration"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jfmm1"]
+resource_name = "summit_harebell"
+texture = ExtResource("37_3d75w")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "summit_harebell"
+0:0/0/custom_data_1 = "decoration"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b10y8"]
 resource_name = "summit_scrub"
-texture = ExtResource("36_utjfh")
+texture = ExtResource("38_oawj5")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "summit_scrub"
 0:0/0/custom_data_1 = "decoration"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gqpkb"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ahv7u"]
+resource_name = "bramble"
+texture = ExtResource("39_61bc4")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "bramble"
+0:0/0/custom_data_1 = "blocker"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5edoe"]
+resource_name = "cairn"
+texture = ExtResource("40_kn806")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "cairn"
+0:0/0/custom_data_1 = "blocker"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gqsvx"]
+resource_name = "forest_mushrooms"
+texture = ExtResource("41_f6ojk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "forest_mushrooms"
+0:0/0/custom_data_1 = "decoration"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r4bwd"]
+resource_name = "tall_grass"
+texture = ExtResource("42_km6tg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "tall_grass"
+0:0/0/custom_data_1 = "decoration"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rum2c"]
+resource_name = "tree_tall_top"
+texture = ExtResource("43_f6ojk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "tree_tall_top"
+0:0/0/custom_data_1 = "blocker"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_heelp"]
+resource_name = "tree_tall_bottom"
+texture = ExtResource("44_km6tg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/custom_data_0 = "tree_tall_bottom"
+0:0/0/custom_data_1 = "blocker"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ltwp7"]
 resource_name = "path (height 0)"
-texture = ExtResource("3_5nny4")
+texture = ExtResource("3_70kdf")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/custom_data_0 = "path"
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_3 = "tr0"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ecltb"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ryr34"]
 resource_name = "path (height 1)"
-texture = ExtResource("3_5nny4")
+texture = ExtResource("3_70kdf")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/modulate = Color(1, 0.9796078, 0.9316863, 1)
@@ -683,7 +754,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/0/custom_data_1 = "ground"
 0:0/0/custom_data_2 = 1
 
-[sub_resource type="TileSet" id="TileSet_tg8xw"]
+[sub_resource type="TileSet" id="TileSet_3i2u0"]
 tile_size = Vector2i(64, 64)
 custom_data_layer_0/name = "asset_key"
 custom_data_layer_0/type = 4
@@ -693,157 +764,402 @@ custom_data_layer_2/name = "height"
 custom_data_layer_2/type = 2
 custom_data_layer_3/name = "tile_id"
 custom_data_layer_3/type = 4
-sources/0 = SubResource("TileSetAtlasSource_m3cys")
-sources/1 = SubResource("TileSetAtlasSource_3d75w")
-sources/2 = SubResource("TileSetAtlasSource_7pu2d")
-sources/3 = SubResource("TileSetAtlasSource_tiy0u")
-sources/4 = SubResource("TileSetAtlasSource_qypdq")
-sources/5 = SubResource("TileSetAtlasSource_ybimv")
-sources/6 = SubResource("TileSetAtlasSource_fnc8y")
-sources/7 = SubResource("TileSetAtlasSource_nbldy")
-sources/8 = SubResource("TileSetAtlasSource_gqpkb")
-sources/9 = SubResource("TileSetAtlasSource_ecltb")
-sources/10 = SubResource("TileSetAtlasSource_oawj5")
-sources/11 = SubResource("TileSetAtlasSource_h0ahi")
-sources/12 = SubResource("TileSetAtlasSource_6j68f")
-sources/13 = SubResource("TileSetAtlasSource_r0g8r")
-sources/14 = SubResource("TileSetAtlasSource_6opbs")
-sources/15 = SubResource("TileSetAtlasSource_6n3a6")
-sources/16 = SubResource("TileSetAtlasSource_teukk")
-sources/17 = SubResource("TileSetAtlasSource_o2epp")
-sources/18 = SubResource("TileSetAtlasSource_pwebs")
-sources/19 = SubResource("TileSetAtlasSource_lbmtd")
-sources/20 = SubResource("TileSetAtlasSource_nubk5")
-sources/21 = SubResource("TileSetAtlasSource_up03a")
-sources/22 = SubResource("TileSetAtlasSource_wu56j")
-sources/23 = SubResource("TileSetAtlasSource_xytoj")
-sources/24 = SubResource("TileSetAtlasSource_nuxf0")
-sources/25 = SubResource("TileSetAtlasSource_sbeyd")
-sources/26 = SubResource("TileSetAtlasSource_m0cwn")
-sources/27 = SubResource("TileSetAtlasSource_hxq2y")
-sources/28 = SubResource("TileSetAtlasSource_7uig2")
-sources/29 = SubResource("TileSetAtlasSource_xgm21")
-sources/30 = SubResource("TileSetAtlasSource_k2hwn")
-sources/31 = SubResource("TileSetAtlasSource_wedxf")
-sources/32 = SubResource("TileSetAtlasSource_wjlte")
-sources/33 = SubResource("TileSetAtlasSource_u2bmg")
-sources/34 = SubResource("TileSetAtlasSource_htx8k")
-sources/35 = SubResource("TileSetAtlasSource_72ou0")
-sources/36 = SubResource("TileSetAtlasSource_wltcg")
-sources/37 = SubResource("TileSetAtlasSource_i4t5h")
-sources/38 = SubResource("TileSetAtlasSource_tya0w")
-sources/39 = SubResource("TileSetAtlasSource_1k0bk")
-sources/40 = SubResource("TileSetAtlasSource_ydc34")
-sources/41 = SubResource("TileSetAtlasSource_k3ar7")
-sources/42 = SubResource("TileSetAtlasSource_0kndi")
-sources/43 = SubResource("TileSetAtlasSource_38vfp")
-sources/44 = SubResource("TileSetAtlasSource_wxja0")
-sources/45 = SubResource("TileSetAtlasSource_ovyhp")
-sources/46 = SubResource("TileSetAtlasSource_dl1ge")
-sources/47 = SubResource("TileSetAtlasSource_1yqqq")
-sources/48 = SubResource("TileSetAtlasSource_nl3pb")
-sources/49 = SubResource("TileSetAtlasSource_vn3dv")
-sources/50 = SubResource("TileSetAtlasSource_8cpar")
-sources/51 = SubResource("TileSetAtlasSource_e7uv0")
-sources/52 = SubResource("TileSetAtlasSource_t3k8k")
-sources/53 = SubResource("TileSetAtlasSource_0cksk")
-sources/54 = SubResource("TileSetAtlasSource_0wtjs")
-sources/55 = SubResource("TileSetAtlasSource_76g3h")
-sources/56 = SubResource("TileSetAtlasSource_yb7hd")
-sources/57 = SubResource("TileSetAtlasSource_xycwv")
-sources/58 = SubResource("TileSetAtlasSource_tpw6s")
-sources/59 = SubResource("TileSetAtlasSource_sneup")
-sources/60 = SubResource("TileSetAtlasSource_y7pt6")
-sources/61 = SubResource("TileSetAtlasSource_3kaeh")
-sources/62 = SubResource("TileSetAtlasSource_nwg2u")
-sources/63 = SubResource("TileSetAtlasSource_gm5b3")
-sources/64 = SubResource("TileSetAtlasSource_ngwlb")
-sources/65 = SubResource("TileSetAtlasSource_qfrjx")
-sources/66 = SubResource("TileSetAtlasSource_edees")
-sources/67 = SubResource("TileSetAtlasSource_rhgot")
-sources/68 = SubResource("TileSetAtlasSource_o0dyw")
-sources/69 = SubResource("TileSetAtlasSource_s0wi8")
-sources/70 = SubResource("TileSetAtlasSource_8a1l4")
+sources/0 = SubResource("TileSetAtlasSource_6j68f")
+sources/1 = SubResource("TileSetAtlasSource_r0g8r")
+sources/2 = SubResource("TileSetAtlasSource_xytoj")
+sources/3 = SubResource("TileSetAtlasSource_u2bmg")
+sources/4 = SubResource("TileSetAtlasSource_38vfp")
+sources/5 = SubResource("TileSetAtlasSource_0cksk")
+sources/6 = SubResource("TileSetAtlasSource_gm5b3")
+sources/7 = SubResource("TileSetAtlasSource_tg8xw")
+sources/8 = SubResource("TileSetAtlasSource_ltwp7")
+sources/9 = SubResource("TileSetAtlasSource_ryr34")
+sources/10 = SubResource("TileSetAtlasSource_6opbs")
+sources/11 = SubResource("TileSetAtlasSource_6n3a6")
+sources/12 = SubResource("TileSetAtlasSource_teukk")
+sources/13 = SubResource("TileSetAtlasSource_o2epp")
+sources/14 = SubResource("TileSetAtlasSource_pwebs")
+sources/15 = SubResource("TileSetAtlasSource_lbmtd")
+sources/16 = SubResource("TileSetAtlasSource_7pu2d")
+sources/17 = SubResource("TileSetAtlasSource_nubk5")
+sources/18 = SubResource("TileSetAtlasSource_up03a")
+sources/19 = SubResource("TileSetAtlasSource_wu56j")
+sources/20 = SubResource("TileSetAtlasSource_nuxf0")
+sources/21 = SubResource("TileSetAtlasSource_sbeyd")
+sources/22 = SubResource("TileSetAtlasSource_m0cwn")
+sources/23 = SubResource("TileSetAtlasSource_hxq2y")
+sources/24 = SubResource("TileSetAtlasSource_7uig2")
+sources/25 = SubResource("TileSetAtlasSource_xgm21")
+sources/26 = SubResource("TileSetAtlasSource_tiy0u")
+sources/27 = SubResource("TileSetAtlasSource_k2hwn")
+sources/28 = SubResource("TileSetAtlasSource_wedxf")
+sources/29 = SubResource("TileSetAtlasSource_wjlte")
+sources/30 = SubResource("TileSetAtlasSource_htx8k")
+sources/31 = SubResource("TileSetAtlasSource_72ou0")
+sources/32 = SubResource("TileSetAtlasSource_wltcg")
+sources/33 = SubResource("TileSetAtlasSource_i4t5h")
+sources/34 = SubResource("TileSetAtlasSource_tya0w")
+sources/35 = SubResource("TileSetAtlasSource_1k0bk")
+sources/36 = SubResource("TileSetAtlasSource_qypdq")
+sources/37 = SubResource("TileSetAtlasSource_ydc34")
+sources/38 = SubResource("TileSetAtlasSource_k3ar7")
+sources/39 = SubResource("TileSetAtlasSource_0kndi")
+sources/40 = SubResource("TileSetAtlasSource_wxja0")
+sources/41 = SubResource("TileSetAtlasSource_ovyhp")
+sources/42 = SubResource("TileSetAtlasSource_dl1ge")
+sources/43 = SubResource("TileSetAtlasSource_1yqqq")
+sources/44 = SubResource("TileSetAtlasSource_nl3pb")
+sources/45 = SubResource("TileSetAtlasSource_vn3dv")
+sources/46 = SubResource("TileSetAtlasSource_ybimv")
+sources/47 = SubResource("TileSetAtlasSource_8cpar")
+sources/48 = SubResource("TileSetAtlasSource_e7uv0")
+sources/49 = SubResource("TileSetAtlasSource_t3k8k")
+sources/50 = SubResource("TileSetAtlasSource_0wtjs")
+sources/51 = SubResource("TileSetAtlasSource_76g3h")
+sources/52 = SubResource("TileSetAtlasSource_yb7hd")
+sources/53 = SubResource("TileSetAtlasSource_xycwv")
+sources/54 = SubResource("TileSetAtlasSource_tpw6s")
+sources/55 = SubResource("TileSetAtlasSource_sneup")
+sources/56 = SubResource("TileSetAtlasSource_fnc8y")
+sources/57 = SubResource("TileSetAtlasSource_y7pt6")
+sources/58 = SubResource("TileSetAtlasSource_3kaeh")
+sources/59 = SubResource("TileSetAtlasSource_nwg2u")
+sources/60 = SubResource("TileSetAtlasSource_ngwlb")
+sources/61 = SubResource("TileSetAtlasSource_qfrjx")
+sources/62 = SubResource("TileSetAtlasSource_edees")
+sources/63 = SubResource("TileSetAtlasSource_rhgot")
+sources/64 = SubResource("TileSetAtlasSource_o0dyw")
+sources/65 = SubResource("TileSetAtlasSource_s0wi8")
+sources/66 = SubResource("TileSetAtlasSource_nbldy")
+sources/67 = SubResource("TileSetAtlasSource_8a1l4")
+sources/68 = SubResource("TileSetAtlasSource_gqpkb")
+sources/69 = SubResource("TileSetAtlasSource_ecltb")
+sources/70 = SubResource("TileSetAtlasSource_um32e")
+sources/71 = SubResource("TileSetAtlasSource_jfmm1")
+sources/72 = SubResource("TileSetAtlasSource_b10y8")
+sources/73 = SubResource("TileSetAtlasSource_ahv7u")
+sources/74 = SubResource("TileSetAtlasSource_5edoe")
+sources/75 = SubResource("TileSetAtlasSource_gqsvx")
+sources/76 = SubResource("TileSetAtlasSource_r4bwd")
+sources/77 = SubResource("TileSetAtlasSource_rum2c")
+sources/78 = SubResource("TileSetAtlasSource_heelp")
 
-[node name="StoryBoard" type="Node2D" unique_id=528645068]
+[node name="StoryBoard" type="Node2D" unique_id=1152901878]
 texture_filter = 1
-script = ExtResource("1_8u46j")
+script = ExtResource("1_5nny4")
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=2072104687]
-tile_map_data = PackedByteArray("AAAAAAAABAAAAAAAAAABAAAABAAAAAAAAAACAAAABAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAABAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAABAAAAAAAAAAIAAAABAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAABAAAAAAAAAAMAAAABAAAAAAAAAANAAAABAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAABQAAAAAAAAAQAAAABQAAAAAAAAARAAAABQAAAAAAAAAAAAEABAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEABAAAAAAAAAAFAAEABAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEABAAAAAAAAAAKAAEABAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEABAAAAAAAAAAOAAEABAAAAAAAAAAPAAEABQAAAAAAAAAQAAEABQAAAAAAAAARAAEABQAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIABAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIABAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIABAAAAAAAAAALAAIABAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIABAAAAAAAAAAPAAIABQAAAAAAAAAQAAIABQAAAAAAAAARAAIABQAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMABAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMABAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMABAAAAAAAAAAJAAMABAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMABAAAAAAAAAANAAMABAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMABQAAAAAAAAAQAAMABQAAAAAAAAARAAMABQAAAAAAAAAAAAQACAAAAAAAAAABAAQACAAAAAAAAAACAAQACAAAAAAAAAADAAQACAAAAAAAAAAEAAQACAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQACAAAAAAAAAAHAAQACAAAAAAAAAAIAAQACAAAAAAAAAAJAAQACAAAAAAAAAAKAAQACAAAAAAAAAALAAQACAAAAAAAAAAMAAQACAAAAAAAAAANAAQACAAAAAAAAAAOAAQACAAAAAAAAAAPAAQABQAAAAAAAAAQAAQABQAAAAAAAAARAAQABQAAAAAAAAAAAAUAAAAAAAAAAAABAAUABAAAAAAAAAACAAUABAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUABAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUABAAAAAAAAAANAAUABAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUABQAAAAAAAAAQAAUABQAAAAAAAAARAAUABQAAAAAAAAAAAAYABAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYABAAAAAAAAAAEAAYABAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYABAAAAAAAAAAIAAYABAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYABAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYABAAAAAAAAAAPAAYABQAAAAAAAAAQAAYABQAAAAAAAAARAAYABQAAAAAAAAAAAAcABAAAAAAAAAABAAcABAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcABAAAAAAAAAAFAAcABAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcABAAAAAAAAAAJAAcABAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcABAAAAAAAAAANAAcABAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcABQAAAAAAAAAQAAcABQAAAAAAAAARAAcABQAAAAAAAAAAAAgABAAAAAAAAAABAAgABAAAAAAAAAACAAgABAAAAAAAAAADAAgABAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgABAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgABAAAAAAAAAAIAAgABAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgABAAAAAAAAAAMAAgABAAAAAAAAAANAAgABAAAAAAAAAAOAAgABAAAAAAAAAAPAAgABQAAAAAAAAAQAAgABQAAAAAAAAARAAgABQAAAAAAAAA=")
-tile_set = SubResource("TileSet_tg8xw")
+[node name="Ground" type="TileMapLayer" parent="." unique_id=265291137]
+tile_map_data = PackedByteArray("AAAWAAAABAAAAAAAAAAXAAAAAAAAAAAAAAAYAAAABAAAAAAAAAAZAAAABAAAAAAAAAAaAAAAAAAAAAAAAAAbAAAABAAAAAAAAAAcAAAABAAAAAAAAAAdAAAABAAAAAAAAAAeAAAABAAAAAAAAAAfAAAABQAAAAAAAAAgAAAABQAAAAAAAAAhAAAABQAAAAAAAAAiAAAABQAAAAAAAAAjAAAABQAAAAAAAAAkAAAABQAAAAAAAAAlAAAABQAAAAAAAAARAAEABAAAAAAAAAATAAEAAAAAAAAAAAAUAAEABAAAAAAAAAAVAAEABAAAAAAAAAAWAAEABAAAAAAAAAAXAAEABAAAAAAAAAAYAAEABAAAAAAAAAAZAAEAAAAAAAAAAAAaAAEABAAAAAAAAAAbAAEABAAAAAAAAAAcAAEABAAAAAAAAAAdAAEAAAAAAAAAAAAeAAEABAAAAAAAAAAfAAEABQAAAAAAAAAgAAEABQAAAAAAAAAhAAEABQAAAAAAAAAiAAEABQAAAAAAAAAjAAEABQAAAAAAAAAkAAEABQAAAAAAAAAlAAEABQAAAAAAAAAMAAIAAAAAAAAAAAAPAAIABAAAAAAAAAAQAAIABAAAAAAAAAARAAIABAAAAAAAAAASAAIABAAAAAAAAAATAAIABAAAAAAAAAAUAAIABAAAAAAAAAAVAAIABAAAAAAAAAAWAAIABAAAAAAAAAAXAAIABAAAAAAAAAAYAAIABAAAAAAAAAAZAAIABAAAAAAAAAAaAAIAAAAAAAAAAAAbAAIABAAAAAAAAAAcAAIABAAAAAAAAAAdAAIABAAAAAAAAAAeAAIABAAAAAAAAAAfAAIABQAAAAAAAAAgAAIABQAAAAAAAAAhAAIABQAAAAAAAAAiAAIABQAAAAAAAAAjAAIABQAAAAAAAAAkAAIABQAAAAAAAAAlAAIABQAAAAAAAAAMAAMABAAAAAAAAAANAAMABAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMABAAAAAAAAAAQAAMABAAAAAAAAAARAAMABAAAAAAAAAASAAMABAAAAAAAAAATAAMABAAAAAAAAAAUAAMABAAAAAAAAAAVAAMABAAAAAAAAAAWAAMABAAAAAAAAAAXAAMABAAAAAAAAAAYAAMABAAAAAAAAAAZAAMABAAAAAAAAAAaAAMAAAAAAAAAAAAbAAMAAAAAAAAAAAAcAAMABAAAAAAAAAAdAAMABAAAAAAAAAAeAAMABAAAAAAAAAAfAAMABQAAAAAAAAAgAAMABQAAAAAAAAAhAAMABQAAAAAAAAAiAAMABQAAAAAAAAAjAAMABQAAAAAAAAAkAAMABQAAAAAAAAAlAAMABQAAAAAAAAAHAAQABAAAAAAAAAAJAAQABAAAAAAAAAAKAAQABAAAAAAAAAALAAQABAAAAAAAAAAMAAQABAAAAAAAAAANAAQABAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQABAAAAAAAAAAQAAQABAAAAAAAAAARAAQAAAAAAAAAAAASAAQABAAAAAAAAAATAAQABAAAAAAAAAAUAAQABAAAAAAAAAAVAAQAAAAAAAAAAAAWAAQABAAAAAAAAAAXAAQABAAAAAAAAAAYAAQABAAAAAAAAAAZAAQABAAAAAAAAAAaAAQABAAAAAAAAAAbAAQABAAAAAAAAAAcAAQAAAAAAAAAAAAdAAQAAAAAAAAAAAAeAAQAAAAAAAAAAAAfAAQABQAAAAAAAAAgAAQABQAAAAAAAAAhAAQABQAAAAAAAAAiAAQABQAAAAAAAAAjAAQABQAAAAAAAAAkAAQABQAAAAAAAAAlAAQABQAAAAAAAAACAAUABAAAAAAAAAAGAAUABAAAAAAAAAAHAAUABAAAAAAAAAAIAAUABAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUABAAAAAAAAAALAAUABAAAAAAAAAAMAAUABAAAAAAAAAANAAUABAAAAAAAAAAOAAUABAAAAAAAAAAPAAUABAAAAAAAAAAQAAUABAAAAAAAAAARAAUABAAAAAAAAAASAAUABAAAAAAAAAATAAUABAAAAAAAAAAUAAUABAAAAAAAAAAVAAUABAAAAAAAAAAWAAUABAAAAAAAAAAXAAUABAAAAAAAAAAYAAUABAAAAAAAAAAZAAUABAAAAAAAAAAaAAUABAAAAAAAAAAbAAUABAAAAAAAAAAcAAUABAAAAAAAAAAdAAUAAAAAAAAAAAAeAAUABAAAAAAAAAAfAAUABQAAAAAAAAAgAAUABQAAAAAAAAAhAAUABQAAAAAAAAAiAAUABQAAAAAAAAAjAAUABQAAAAAAAAAkAAUABQAAAAAAAAAlAAUABQAAAAAAAAACAAYABAAAAAAAAAADAAYABAAAAAAAAAAEAAYABAAAAAAAAAAFAAYABAAAAAAAAAAGAAYABAAAAAAAAAAHAAYABAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYABAAAAAAAAAAKAAYAAAAAAAAAAAALAAYABAAAAAAAAAAMAAYABAAAAAAAAAANAAYABAAAAAAAAAAOAAYABAAAAAAAAAAPAAYABAAAAAAAAAAQAAYABAAAAAAAAAARAAYABAAAAAAAAAASAAYABAAAAAAAAAATAAYAAAAAAAAAAAAUAAYABAAAAAAAAAAVAAYABAAAAAAAAAAWAAYABAAAAAAAAAAXAAYABAAAAAAAAAAYAAYABAAAAAAAAAAZAAYABAAAAAAAAAAaAAYABAAAAAAAAAAbAAYABAAAAAAAAAAcAAYABAAAAAAAAAAdAAYABAAAAAAAAAAeAAYABAAAAAAAAAAfAAYABQAAAAAAAAAgAAYABQAAAAAAAAAhAAYABQAAAAAAAAAiAAYABQAAAAAAAAAjAAYABQAAAAAAAAAkAAYABQAAAAAAAAAlAAYABQAAAAAAAAAAAAcABAAAAAAAAAABAAcABAAAAAAAAAACAAcABAAAAAAAAAADAAcABAAAAAAAAAAEAAcABAAAAAAAAAAFAAcABAAAAAAAAAAGAAcABAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcABAAAAAAAAAAJAAcABAAAAAAAAAAKAAcABAAAAAAAAAALAAcABAAAAAAAAAAMAAcABAAAAAAAAAANAAcABAAAAAAAAAAOAAcABAAAAAAAAAAPAAcABAAAAAAAAAAQAAcABAAAAAAAAAARAAcABAAAAAAAAAASAAcABAAAAAAAAAATAAcABAAAAAAAAAAUAAcABAAAAAAAAAAVAAcABAAAAAAAAAAWAAcABAAAAAAAAAAXAAcABAAAAAAAAAAYAAcABAAAAAAAAAAZAAcAAAAAAAAAAAAaAAcAAAAAAAAAAAAbAAcABAAAAAAAAAAcAAcAAAAAAAAAAAAdAAcABAAAAAAAAAAeAAcABAAAAAAAAAAfAAcABQAAAAAAAAAgAAcABQAAAAAAAAAhAAcABQAAAAAAAAAiAAcABQAAAAAAAAAjAAcABQAAAAAAAAAkAAcABQAAAAAAAAAlAAcABQAAAAAAAAAAAAgABAAAAAAAAAABAAgABAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgABAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgABAAAAAAAAAAHAAgABAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgABAAAAAAAAAALAAgABAAAAAAAAAAMAAgABAAAAAAAAAANAAgABAAAAAAAAAAOAAgABAAAAAAAAAAPAAgABAAAAAAAAAAQAAgABAAAAAAAAAARAAgABAAAAAAAAAASAAgABAAAAAAAAAATAAgABAAAAAAAAAAUAAgAAAAAAAAAAAAVAAgABAAAAAAAAAAWAAgABAAAAAAAAAAXAAgABAAAAAAAAAAYAAgABAAAAAAAAAAZAAgABAAAAAAAAAAaAAgABAAAAAAAAAAbAAgABAAAAAAAAAAcAAgABAAAAAAAAAAdAAgABAAAAAAAAAAeAAgABAAAAAAAAAAfAAgABQAAAAAAAAAgAAgABQAAAAAAAAAhAAgABQAAAAAAAAAiAAgABQAAAAAAAAAjAAgABQAAAAAAAAAkAAgABQAAAAAAAAAlAAgABQAAAAAAAAAAAAkABAAAAAAAAAABAAkABAAAAAAAAAACAAkAAAAAAAAAAAADAAkABAAAAAAAAAAEAAkABAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkABAAAAAAAAAAHAAkABAAAAAAAAAAIAAkABAAAAAAAAAAJAAkABAAAAAAAAAAKAAkABAAAAAAAAAALAAkABAAAAAAAAAAMAAkABAAAAAAAAAANAAkABAAAAAAAAAAOAAkABAAAAAAAAAAPAAkABAAAAAAAAAAQAAkABAAAAAAAAAARAAkABAAAAAAAAAASAAkABAAAAAAAAAATAAkABAAAAAAAAAAUAAkABAAAAAAAAAAVAAkABAAAAAAAAAAWAAkABAAAAAAAAAAXAAkABAAAAAAAAAAYAAkABAAAAAAAAAAZAAkABAAAAAAAAAAaAAkABAAAAAAAAAAbAAkABAAAAAAAAAAcAAkABAAAAAAAAAAdAAkABAAAAAAAAAAeAAkABAAAAAAAAAAfAAkABQAAAAAAAAAgAAkABQAAAAAAAAAhAAkABQAAAAAAAAAiAAkABQAAAAAAAAAjAAkABQAAAAAAAAAkAAkABQAAAAAAAAAlAAkABQAAAAAAAAAAAAoACAAAAAAAAAABAAoACAAAAAAAAAACAAoACAAAAAAAAAADAAoACAAAAAAAAAAEAAoACAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoACAAAAAAAAAAHAAoACAAAAAAAAAAIAAoABAAAAAAAAAAJAAoACAAAAAAAAAAKAAoACAAAAAAAAAALAAoACAAAAAAAAAAMAAoACAAAAAAAAAANAAoACAAAAAAAAAAOAAoACAAAAAAAAAAPAAoACAAAAAAAAAAQAAoACAAAAAAAAAARAAoACAAAAAAAAAASAAoACAAAAAAAAAATAAoACAAAAAAAAAAUAAoACAAAAAAAAAAVAAoACAAAAAAAAAAWAAoACAAAAAAAAAAXAAoACAAAAAAAAAAYAAoACAAAAAAAAAAZAAoACAAAAAAAAAAaAAoACAAAAAAAAAAbAAoACAAAAAAAAAAcAAoACAAAAAAAAAAdAAoACAAAAAAAAAAeAAoACAAAAAAAAAAfAAoABQAAAAAAAAAgAAoABQAAAAAAAAAhAAoABQAAAAAAAAAiAAoABQAAAAAAAAAjAAoABQAAAAAAAAAkAAoABQAAAAAAAAAlAAoABQAAAAAAAAAAAAsABAAAAAAAAAABAAsABAAAAAAAAAACAAsABAAAAAAAAAADAAsAAAAAAAAAAAAEAAsABAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsABAAAAAAAAAAHAAsABAAAAAAAAAAIAAsABAAAAAAAAAAJAAsABAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsABAAAAAAAAAANAAsABAAAAAAAAAAOAAsABAAAAAAAAAAPAAsABAAAAAAAAAAQAAsABAAAAAAAAAARAAsABAAAAAAAAAASAAsABAAAAAAAAAATAAsAAAAAAAAAAAAUAAsABAAAAAAAAAAVAAsABAAAAAAAAAAWAAsABAAAAAAAAAAXAAsABAAAAAAAAAAYAAsABAAAAAAAAAAZAAsABAAAAAAAAAAaAAsABAAAAAAAAAAbAAsABAAAAAAAAAAcAAsABAAAAAAAAAAdAAsABAAAAAAAAAAeAAsABAAAAAAAAAAfAAsABQAAAAAAAAAgAAsABQAAAAAAAAAhAAsABQAAAAAAAAAiAAsABQAAAAAAAAAjAAsABQAAAAAAAAAkAAsABQAAAAAAAAAlAAsABQAAAAAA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AAANABAABAAAAAAAAAAOABAABAAAAAAAAAAPABAABAAAAAAAAAAQABAABAAAAAAAAAARABAABAAAAAAAAAASABAABAAAAAAAAAATABAABAAAAAAAAAAUABAABAAAAAAAAAAVABAABAAAAAAAAAAWABAABAAAAAAAAAAXABAABAAAAAAAAAAYABAABAAAAAAAAAAZABAABAAAAAAAAAAaABAAAAAAAAAAAAAbABAABAAAAAAAAAAcABAABAAAAAAAAAAdABAAAAAAAAAAAAAeABAABAAAAAAAAAAfABAABQAAAAAAAAAgABAABQAAAAAAAAAhABAABQAAAAAAAAAiABAABQAAAAAAAAAjABAABQAAAAAAAAAkABAABQAAAAAAAAAlABAABQAAAAAAAAAMABEABAAAAAAAAAANABEABAAAAAAAAAAOABEABAAAAAAAAAAPABEAAAAAAAAAAAAQABEABAAAAAAAAAARABEABAAAAAAAAAASABEABAAAAAAAAAATABEABAAAAAAAAAAUABEAAAAAAAAAAAAVABEABAAAAAAAAAAWABEABAAAAAAAAAAXABEAAAAAAAAAAAAYABEABAAAAAAAAAAZABEABAAAAAAAAAAaABEABAAAAAAAAAAbABEABAAAAAAAAAAcABEABAAAAAAAAAAdABEABAAAAAAAAAAeABEABAAAAAAAAAAfABEABQAAAAAAAAAgABEABQAAAAAAAAAhABEABQAAAAAAAAAiABEABQAAAAAAAAAjABEABQAAAAAAAAAkABEABQAAAAAAAAAlABEABQAAAAAAAAAMABIAAAAAAAAAAAAPABIABAAAAAAAAAAQABIABAAAAAAAAAARABIABAAAAAAAAAASABIABAAAAAAAAAATABIABAAAAAAAAAAUABIABAAAAAAAAAAVABIABAAAAAAAAAAWABIABAAAAAAAAAAXABIABAAAAAAAAAAYABIAAAAAAAAAAAAZABIABAAAAAAAAAAaABIAAAAAAAAAAAAbABIAAAAAAAAAAAAcABIABAAAAAAAAAAdABIABAAAAAAAAAAeABIABAAAAAAAAAAfABIABQAAAAAAAAAgABIABQAAAAAAAAAhABIABQAAAAAAAAAiABIABQAAAAAAAAAjABIABQAAAAAAAAAkABIABQAAAAAAAAAlABIABQAAAAAAAAARABMAAAAAAAAAAAATABMABAAAAAAAAAAUABMABAAAAAAAAAAVABMAAAAAAAAAAAAWABMABAAAAAAAAAAXABMAAAAAAAAAAAAYABMABAAAAAAAAAAZABMABAAAAAAAAAAaABMABAAAAAAAAAAbABMABAAAAAAAAAAcABMABAAAAAAAAAAdABMABAAAAAAAAAAeABMABAAAAAAAAAAfABMABQAAAAAAAAAgABMABQAAAAAAAAAhABMABQAAAAAAAAAiABMABQAAAAAAAAAjABMABQAAAAAAAAAkABMABQAAAAAAAAAlABMABQAAAAAAAAAWABQAAAAAAAAAAAAXABQABAAAAAAAAAAYABQABAAAAAAAAAAZABQABAAAAAAAAAAaABQAAAAAAAAAAAAbABQABAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQABAAAAAAAAAAfABQABQAAAAAAAAAgABQABQAAAAAAAAAhABQABQAAAAAAAAAiABQABQAAAAAAAAAjABQABQAAAAAAAAAkABQABQAAAAAAAAAlABQABQAAAAAAAAA=")
+tile_set = SubResource("TileSet_3i2u0")
 
-[node name="Decorations" type="TileMapLayer" parent="." unique_id=929651141]
-tile_map_data = PackedByteArray("AAABAAAAPAAAAAAAAAAEAAAAPAAAAAAAAAAIAAAAPAAAAAAAAAAKAAAAPAAAAAAAAAAEAAEAPAAAAAAAAAAIAAEAPAAAAAAAAAANAAEAPAAAAAAAAAABAAMAPAAAAAAAAAAEAAMAPAAAAAAAAAALAAMAPAAAAAAAAAAOAAMAPAAAAAAAAAACAAUAPAAAAAAAAAAFAAUAPAAAAAAAAAAMAAUAPAAAAAAAAAABAAYAPAAAAAAAAAAHAAYAPAAAAAAAAAADAAgAPAAAAAAAAAAIAAgAPAAAAAAAAAAKAAgAPAAAAAAAAAAQAAIAPAAAAAAAAAARAAYAPAAAAAAAAAA=")
-tile_set = SubResource("TileSet_tg8xw")
+[node name="Decorations" type="TileMapLayer" parent="." unique_id=2112336805]
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_3i2u0")
 
-[node name="Blockers" type="TileMapLayer" parent="." unique_id=527039546]
-tile_map_data = PackedByteArray("AAAAAAAANQAAAAAAAAAGAAAANQAAAAAAAAANAAAANQAAAAAAAAAQAAAANQAAAAAAAAARAAAANQAAAAAAAAAGAAEANQAAAAAAAAAGAAIANQAAAAAAAAANAAIANQAAAAAAAAAGAAMANQAAAAAAAAAGAAUANQAAAAAAAAAGAAYANQAAAAAAAAAMAAYANQAAAAAAAAAGAAcANQAAAAAAAAAAAAgANQAAAAAAAAABAAgANQAAAAAAAAAGAAgANQAAAAAAAAAMAAgANQAAAAAAAAANAAgANQAAAAAAAAAQAAgANQAAAAAAAAARAAgANQAAAAAAAAA=")
-tile_set = SubResource("TileSet_tg8xw")
+[node name="Blockers" type="TileMapLayer" parent="." unique_id=884366099]
+tile_map_data = PackedByteArray("AAACAAUAPAAAAAAAAAACAAYANgAAAAAAAAACAAcAMgAAAAAAAAACAAgAMgAAAAAAAAACAAkAMQAAAAAAAAACAAwAMQAAAAAAAAADAAkANgAAAAAAAAADAAwAMwAAAAAAAAAEAAsAPQAAAAAAAAAEAAwAPQAAAAAAAAAFAAoA//////////8FAA0APQAAAAAAAAAGAAUAMQAAAAAAAAAGAAkAPQAAAAAAAAAGAA8AMgAAAAAAAAAHAAUAMQAAAAAAAAAHAAkAMgAAAAAAAAAHAAwANgAAAAAAAAAHAA0APQAAAAAAAAAIAAUAPQAAAAAAAAAIAAYAMQAAAAAAAAAIAAcAMQAAAAAAAAAIAAgAMgAAAAAAAAAIAAkAMgAAAAAAAAAIAAoA//////////8IAAsAMwAAAAAAAAAJAAsAPAAAAAAAAAAJAA0ANgAAAAAAAAAJAA4APQAAAAAAAAAJAA8ANgAAAAAAAAAJABAAMgAAAAAAAAAKAAQAMgAAAAAAAAAKAAUAMQAAAAAAAAAKAAYAMgAAAAAAAAAKAAcAPQAAAAAAAAAKAAkAMgAAAAAAAAAKAA0APQAAAAAAAAALAAcAMgAAAAAAAAALAA0APAAAAAAAAAAMAAIAPAAAAAAAAAAMAAcAMQAAAAAAAAAMAAsAMQAAAAAAAAAMAA0AMQAAAAAAAAANAA0APAAAAAAAAAAOAAkANgAAAAAAAAAPAAIAMQAAAAAAAAAPAAcAPAAAAAAAAAAPAAkAPAAAAAAAAAAQAAIAMQAAAAAAAAAQAAcAPAAAAAAAAAAQAAkANgAAAAAAAAAQAAwAMwAAAAAAAAAQAA0APAAAAAAAAAARAAIAPAAAAAAAAAARAAMAMQAAAAAAAAARAAQAMgAAAAAAAAARAAUAMQAAAAAAAAARAAYANgAAAAAAAAARAAcAPAAAAAAAAAARAA0ANgAAAAAAAAARABMAPAAAAAAAAAASAAcAMgAAAAAAAAASAAgAPAAAAAAAAAASAAwAMQAAAAAAAAASAA0ANgAAAAAAAAATAAEAMAAAAAAAAAATAAIAMAAAAAAAAAATAAMAMAAAAAAAAAATAAQAMAAAAAAAAAATAAYAMQAAAAAAAAATAAcAMAAAAAAAAAATAAgAPQAAAAAAAAATAAsAMAAAAAAAAAATAA0APAAAAAAAAAATAA4AMAAAAAAAAAATAA8AMAAAAAAAAAATABAAMAAAAAAAAAATABMAMgAAAAAAAAAUAAYAMAAAAAAAAAAUAAcAMAAAAAAAAAAUAAgAMAAAAAAAAAAUAAkAMwAAAAAAAAAUAAsAMAAAAAAAAAAUAAwAMAAAAAAAAAAUAA0ANgAAAAAAAAAUAA4APQAAAAAAAAAUAA8AMQAAAAAAAAAUABAAPAAAAAAAAAAUABEAPQAAAAAAAAAUABIAMgAAAAAAAAAUABMAMQAAAAAAAAAVAAEAPAAAAAAAAAAVAAIANgAAAAAAAAAVAAQAPAAAAAAAAAAVAAYAMAAAAAAAAAAVAAkAMAAAAAAAAAAVAAsAMAAAAAAAAAAWAAAAPAAAAAAAAAAWAAQAPAAAAAAAAAAWAAYAMAAAAAAAAAAWAAgAMAAAAAAAAAAXAAAAPAAAAAAAAAAXAAQAPAAAAAAAAAAXAAYAMAAAAAAAAAAXAAcAMAAAAAAAAAAXAAgAMAAAAAAAAAAXAA0ANgAAAAAAAAAXAA4APAAAAAAAAAAXAA8AMgAAAAAAAAAXABAAMgAAAAAAAAAXABEAPQAAAAAAAAAXABIAMQAAAAAAAAAYAAAANgAAAAAAAAAYAAQAPAAAAAAAAAAYAAYAMAAAAAAAAAAYAAcAMAAAAAAAAAAYAAgAMAAAAAAAAAAYAA0AMgAAAAAAAAAYABIAMQAAAAAAAAAZAAAAPAAAAAAAAAAZAAQAPAAAAAAAAAAZAAYAMAAAAAAAAAAZAAcAMAAAAAAAAAAZAAgAMAAAAAAAAAAZABIAMgAAAAAAAAAaAAAAPAAAAAAAAAAaAAIAMAAAAAAAAAAaAAQAPQAAAAAAAAAaAAYAMAAAAAAAAAAaAAcAMAAAAAAAAAAaAAkAMAAAAAAAAAAaAAsAMAAAAAAAAAAaABIAMgAAAAAAAAAaABMAMAAAAAAAAAAaABQAMAAAAAAAAAAbAAAAMgAAAAAAAAAbAAEAPQAAAAAAAAAbAAIAPAAAAAAAAAAbAAMAMgAAAAAAAAAbAAQAMQAAAAAAAAAbAA0APQAAAAAAAAAbABIAPAAAAAAAAAAbABQAMAAAAAAAAAAcAAAAMAAAAAAAAAAcAAEAMAAAAAAAAAAcAAIAMAAAAAAAAAAcAA0APAAAAAAAAAAcABIAMgAAAAAAAAAcABMAMAAAAAAAAAAcABQAMAAAAAAAAAAdAAAAMAAAAAAAAAAdAAEAMAAAAAAAAAAdAAIAMAAAAAAAAAAdAA0AMQAAAAAAAAAdAA4AMgAAAAAAAAAdAA8APQAAAAAAAAAdABAAMgAAAAAAAAAdABEAMQAAAAAAAAAdABIAPAAAAAAAAAAdABMAMAAAAAAAAAAdABQAMAAAAAAAAAAeAAAAMwAAAAAAAAAeAAEAMwAAAAAAAAAeAAIAMwAAAAAAAAAeAAMAMwAAAAAAAAAeAAQAMwAAAAAAAAAeAAUAMwAAAAAAAAAeAAYAMwAAAAAAAAAeAAcAMwAAAAAAAAAeAAgAMwAAAAAAAAAeAAkAMwAAAAAAAAAeAAsAMwAAAAAAAAAeAAwAMwAAAAAAAAAeAA0AMwAAAAAAAAAeAA4AMwAAAAAAAAAeAA8AMwAAAAAAAAAeABAAMwAAAAAAAAAeABEAMwAAAAAAAAAeABIAMwAAAAAAAAAeABMAMwAAAAAAAAAeABQAMwAAAAAAAAAfAAAANQAAAAAAAAAfAAEANQAAAAAAAAAfABMANQAAAAAAAAAfABQANQAAAAAAAAAgAAAANQAAAAAAAAAgAAEANQAAAAAAAAAgABMANQAAAAAAAAAgABQANQAAAAAAAAAhAAAANQAAAAAAAAAhAAEANQAAAAAAAAAhABMANQAAAAAAAAAhABQANQAAAAAAAAAiAAAANQAAAAAAAAAiABQANQAAAAAAAAAjAAAANQAAAAAAAAAjABQANQAAAAAAAAAkAAAANQAAAAAAAAAkABQANQAAAAAAAAAlAAAANQAAAAAAAAAlABQANQAAAAAAAAAAABQATgAAAAAAAAAAABMATQAAAAAAAAAAABIATQAAAAAAAAAAABEATQAAAAAAAAAAABAATQAAAAAAAAAAAA8ATQAAAAAAAAAAAA4ATQAAAAAAAAAAAAYATgAAAAAAAAAAAAUATQAAAAAAAAAAAAQATQAAAAAAAAAAAAMATQAAAAAAAAAAAAIATQAAAAAAAAAAAAEATQAAAAAAAAAAAAAATQAAAAAAAAABABQATgAAAAAAAAABABMATQAAAAAAAAABABIATQAAAAAAAAABABEATQAAAAAAAAABABAATQAAAAAAAAABAA8ATQAAAAAAAAABAA4ATQAAAAAAAAABAAYATgAAAAAAAAABAAUATQAAAAAAAAABAAQATQAAAAAAAAABAAMATQAAAAAAAAABAAIATQAAAAAAAAABAAEATQAAAAAAAAABAAAATQAAAAAAAAACABQATgAAAAAAAAACABMATQAAAAAAAAACABIATQAAAAAAAAACABEATQAAAAAAAAACABAATQAAAAAAAAACAAQATgAAAAAAAAACAAMATQAAAAAAAAACAAIATQAAAAAAAAACAAEATQAAAAAAAAACAAAATQAAAAAAAAADABQATgAAAAAAAAADABMATQAAAAAAAAADABIATQAAAAAAAAADABEATQAAAAAAAAADABAATQAAAAAAAAADAA8ATQAAAAAAAAADAAUATgAAAAAAAAADAAQATQAAAAAAAAADAAMATQAAAAAAAAADAAIATQAAAAAAAAADAAEATQAAAAAAAAADAAAATQAAAAAAAAAEABQATgAAAAAAAAAEABMATQAAAAAAAAAEABIATQAAAAAAAAAEABEATQAAAAAAAAAEABAATQAAAAAAAAAEAA8ATQAAAAAAAAAEAAUATgAAAAAAAAAEAAQATQAAAAAAAAAEAAMATQAAAAAAAAAEAAIATQAAAAAAAAAEAAEATQAAAAAAAAAEAAAATQAAAAAAAAAFABQATgAAAAAAAAAFABMATQAAAAAAAAAFABIATQAAAAAAAAAFABEATQAAAAAAAAAFABAATQAAAAAAAAAFAA8ATQAAAAAAAAAFAAUATgAAAAAAAAAFAAQATQAAAAAAAAAFAAMATQAAAAAAAAAFAAIATQAAAAAAAAAFAAEATQAAAAAAAAAFAAAATQAAAAAAAAAGABQATgAAAAAAAAAGABMATQAAAAAAAAAGABIATQAAAAAAAAAGABEATQAAAAAAAAAGABAATQAAAAAAAAAGAAQATgAAAAAAAAAGAAMATQAAAAAAAAAGAAIATQAAAAAAAAAGAAEATQAAAAAAAAAGAAAATQAAAAAAAAAHABQATgAAAAAAAAAHABMATQAAAAAAAAAHABIATQAAAAAAAAAHABEATQAAAAAAAAAHAAMATgAAAAAAAAAHAAIATQAAAAAAAAAHAAEATQAAAAAAAAAHAAAATQAAAAAAAAAIABQATgAAAAAAAAAIABMATQAAAAAAAAAIABIATQAAAAAAAAAIABEATQAAAAAAAAAIABAATQAAAAAAAAAIAAQATgAAAAAAAAAIAAMATQAAAAAAAAAIAAIATQAAAAAAAAAIAAEATQAAAAAAAAAIAAAATQAAAAAAAAAJABQATgAAAAAAAAAJABMATQAAAAAAAAAJABIATQAAAAAAAAAJABEATQAAAAAAAAAJAAMATgAAAAAAAAAJAAIATQAAAAAAAAAJAAEATQAAAAAAAAAJAAAATQAAAAAAAAAKABQATgAAAAAAAAAKABMATQAAAAAAAAAKABIATQAAAAAAAAAKABEATQAAAAAAAAAKAAMATgAAAAAAAAAKAAIATQAAAAAAAAAKAAEATQAAAAAAAAAKAAAATQAAAAAAAAALABQATgAAAAAAAAALABMATQAAAAAAAAALABIATQAAAAAAAAALABEATQAAAAAAAAALAAMATgAAAAAAAAALAAIATQAAAAAAAAALAAEATQAAAAAAAAALAAAATQAAAAAAAAAMABQATgAAAAAAAAAMABMATQAAAAAAAAAMAAEATgAAAAAAAAAMAAAATQAAAAAAAAANABQATgAAAAAAAAANABMATQAAAAAAAAANABIATQAAAAAAAAANAAIATgAAAAAAAAANAAEATQAAAAAAAAANAAAATQAAAAAAAAAOABQATgAAAAAAAAAOABMATQAAAAAAAAAOABIATQAAAAAAAAAOAAIATgAAAAAAAAAOAAEATQAAAAAAAAAOAAAATQAAAAAAAAAPABQATgAAAAAAAAAPABMATQAAAAAAAAAPAAEATgAAAAAAAAAPAAAATQAAAAAAAAAQABQATgAAAAAAAAAQABMATQAAAAAAAAAQAAEATgAAAAAAAAAQAAAATQAAAAAAAAARABQAMAAAAAAAAAARAAAAMAAAAAAAAAASABQATgAAAAAAAAASABMATQAAAAAAAAASAAEATgAAAAAAAAASAAAATQAAAAAAAAATABQAMAAAAAAAAAATAAAAMAAAAAAAAAAUABQAMAAAAAAAAAAUAAAAMAAAAAAAAAAVABQAMAAAAAAAAAAVAAAAMAAAAAAAAAATAAUAMgAAAAAAAAA=")
+tile_set = SubResource("TileSet_3i2u0")
 
-[node name="Markers" type="Node2D" parent="." unique_id=149790790]
+[node name="Markers" type="Node2D" parent="." unique_id=412268136]
 
-[node name="Tortoise" type="Sprite2D" parent="Markers" unique_id=1696904843]
-position = Vector2(96, 288)
-script = ExtResource("37_k7rle")
+[node name="Tortoise" type="Sprite2D" parent="Markers" unique_id=895653501]
+position = Vector2(96, 672)
+script = ExtResource("39_h0ahi")
 kind = "TORTOISE"
 power = 2
 
-[node name="meadow_goose" type="Sprite2D" parent="Markers" unique_id=1344434778]
-position = Vector2(224, 160)
-script = ExtResource("37_k7rle")
+[node name="nursery_0" type="Sprite2D" parent="Markers" unique_id=545980812]
+position = Vector2(288, 480)
+script = ExtResource("39_h0ahi")
 species = "goose"
-entity_id = "meadow_goose"
+entity_id = "nursery_0"
 
-[node name="meadow_hedgehog" type="Sprite2D" parent="Markers" unique_id=1240511746]
-position = Vector2(288, 416)
-script = ExtResource("37_k7rle")
+[node name="nursery_1" type="Sprite2D" parent="Markers" unique_id=78821696]
+position = Vector2(416, 480)
+script = ExtResource("39_h0ahi")
+species = "goose"
+entity_id = "nursery_1"
+
+[node name="nursery_2" type="Sprite2D" parent="Markers" unique_id=1397385630]
+position = Vector2(352, 416)
+script = ExtResource("39_h0ahi")
+species = "goose"
+entity_id = "nursery_2"
+
+[node name="nursery_3" type="Sprite2D" parent="Markers" unique_id=496220333]
+position = Vector2(480, 544)
+script = ExtResource("39_h0ahi")
+power = 2
+species = "goose"
+entity_id = "nursery_3"
+
+[node name="nursery_stump" type="Sprite2D" parent="Markers" unique_id=896988768]
+position = Vector2(224, 480)
+script = ExtResource("39_h0ahi")
+kind = "LOOT"
+loot_asset = "tree_stump"
+entity_id = "nursery_stump"
+
+[node name="den_0" type="Sprite2D" parent="Markers" unique_id=784343501]
+position = Vector2(800, 288)
+script = ExtResource("39_h0ahi")
+species = "hedgehog"
+entity_id = "den_0"
+
+[node name="den_1" type="Sprite2D" parent="Markers" unique_id=189926920]
+position = Vector2(928, 288)
+script = ExtResource("39_h0ahi")
+species = "hedgehog"
+entity_id = "den_1"
+
+[node name="den_2" type="Sprite2D" parent="Markers" unique_id=546123625]
+position = Vector2(992, 352)
+script = ExtResource("39_h0ahi")
 power = 2
 species = "hedgehog"
-entity_id = "meadow_hedgehog"
+entity_id = "den_2"
 
-[node name="salad_small" type="Sprite2D" parent="Markers" unique_id=1351655142]
-position = Vector2(160, 480)
-script = ExtResource("37_k7rle")
-kind = "ITEM"
-entity_id = "salad_small"
-
-[node name="oak_goose" type="Sprite2D" parent="Markers" unique_id=652363284]
-position = Vector2(416, 288)
-script = ExtResource("37_k7rle")
-power = 6
-species = "goose"
-entity_id = "oak_goose"
-
-[node name="clover_hedgehog" type="Sprite2D" parent="Markers" unique_id=867035506]
-position = Vector2(608, 160)
-script = ExtResource("37_k7rle")
-power = 4
-species = "hedgehog"
-entity_id = "clover_hedgehog"
-
-[node name="pond_goose" type="Sprite2D" parent="Markers" unique_id=1895035572]
-position = Vector2(672, 416)
-script = ExtResource("37_k7rle")
+[node name="den_3" type="Sprite2D" parent="Markers" unique_id=825343809]
+position = Vector2(864, 224)
+script = ExtResource("39_h0ahi")
 power = 3
-species = "goose"
-entity_id = "pond_goose"
+species = "hedgehog"
+entity_id = "den_3"
 
-[node name="salad_big" type="Sprite2D" parent="Markers" unique_id=1482842174]
-position = Vector2(800, 96)
-script = ExtResource("37_k7rle")
+[node name="den_barrel" type="Sprite2D" parent="Markers" unique_id=848754049]
+position = Vector2(1056, 224)
+script = ExtResource("39_h0ahi")
 kind = "LOOT"
 power = 2
 loot_asset = "barrel"
-entity_id = "salad_big"
+entity_id = "den_barrel"
 
-[node name="hill_mouse" type="Sprite2D" parent="Markers" unique_id=1401460294]
-position = Vector2(992, 288)
-script = ExtResource("37_k7rle")
-power = 20
+[node name="field_gander" type="Sprite2D" parent="Markers" unique_id=689670608]
+position = Vector2(928, 928)
+script = ExtResource("39_h0ahi")
+power = 3
+species = "goose"
+entity_id = "field_gander"
+
+[node name="dandelion_11_15" type="Sprite2D" parent="Markers" unique_id=479785534]
+position = Vector2(736, 992)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_11_15"
+
+[node name="dandelion_13_16" type="Sprite2D" parent="Markers" unique_id=1069510505]
+position = Vector2(864, 1056)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_13_16"
+
+[node name="dandelion_15_15" type="Sprite2D" parent="Markers" unique_id=1722223367]
+position = Vector2(992, 992)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_15_15"
+
+[node name="dandelion_17_16" type="Sprite2D" parent="Markers" unique_id=1754482178]
+position = Vector2(1120, 1056)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_17_16"
+
+[node name="dandelion_18_14" type="Sprite2D" parent="Markers" unique_id=1444107437]
+position = Vector2(1184, 928)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_18_14"
+
+[node name="dandelion_12_18" type="Sprite2D" parent="Markers" unique_id=2058420202]
+position = Vector2(800, 1184)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_12_18"
+
+[node name="dandelion_14_17" type="Sprite2D" parent="Markers" unique_id=1153908516]
+position = Vector2(928, 1120)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_14_17"
+
+[node name="dandelion_16_18" type="Sprite2D" parent="Markers" unique_id=2123989097]
+position = Vector2(1056, 1184)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_16_18"
+
+[node name="dandelion_19_17" type="Sprite2D" parent="Markers" unique_id=1711792296]
+position = Vector2(1248, 1120)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_19_17"
+
+[node name="dandelion_17_18" type="Sprite2D" parent="Markers" unique_id=1032713132]
+position = Vector2(1120, 1184)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_17_18"
+
+[node name="dandelion_11_14" type="Sprite2D" parent="Markers" unique_id=592545347]
+position = Vector2(736, 928)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+food_asset = "dandelion"
+entity_id = "dandelion_11_14"
+
+[node name="berry_warden" type="Sprite2D" parent="Markers" unique_id=1803334837]
+position = Vector2(1632, 992)
+script = ExtResource("39_h0ahi")
+power = 90
+species = "hedgehog"
+entity_id = "berry_warden"
+
+[node name="hollow_berries" type="Sprite2D" parent="Markers" unique_id=611667998]
+position = Vector2(1568, 1056)
+script = ExtResource("39_h0ahi")
+kind = "LOOT"
+power = 2
+entity_id = "hollow_berries"
+
+[node name="hollow_barrel" type="Sprite2D" parent="Markers" unique_id=1110647048]
+position = Vector2(1760, 1056)
+script = ExtResource("39_h0ahi")
+kind = "LOOT"
+power = 3
+loot_asset = "barrel"
+entity_id = "hollow_barrel"
+
+[node name="nook_guard" type="Sprite2D" parent="Markers" unique_id=1874450216]
+position = Vector2(1440, 160)
+script = ExtResource("39_h0ahi")
+power = 100
+species = "hedgehog"
+entity_id = "nook_guard"
+
+[node name="daisy_24_1" type="Sprite2D" parent="Markers" unique_id=339280309]
+position = Vector2(1568, 96)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+power = 2
+food_asset = "daisy"
+entity_id = "daisy_24_1"
+
+[node name="daisy_25_2" type="Sprite2D" parent="Markers" unique_id=1312053319]
+position = Vector2(1632, 160)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+power = 2
+food_asset = "daisy"
+entity_id = "daisy_25_2"
+
+[node name="daisy_26_3" type="Sprite2D" parent="Markers" unique_id=49090533]
+position = Vector2(1696, 224)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+power = 2
+food_asset = "daisy"
+entity_id = "daisy_26_3"
+
+[node name="daisy_24_3" type="Sprite2D" parent="Markers" unique_id=1016165613]
+position = Vector2(1568, 224)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+power = 2
+food_asset = "daisy"
+entity_id = "daisy_24_3"
+
+[node name="path_goose" type="Sprite2D" parent="Markers" unique_id=2144464199]
+position = Vector2(416, 736)
+script = ExtResource("39_h0ahi")
+species = "goose"
+entity_id = "path_goose"
+
+[node name="path_hedgehog" type="Sprite2D" parent="Markers" unique_id=1665796234]
+position = Vector2(672, 736)
+script = ExtResource("39_h0ahi")
+power = 2
+species = "hedgehog"
+entity_id = "path_hedgehog"
+
+[node name="salad_small" type="Sprite2D" parent="Markers" unique_id=1129107488]
+position = Vector2(160, 864)
+script = ExtResource("39_h0ahi")
+kind = "ITEM"
+entity_id = "salad_small"
+
+[node name="crossing_hedgehog" type="Sprite2D" parent="Markers" unique_id=1277966344]
+position = Vector2(800, 672)
+script = ExtResource("39_h0ahi")
+power = 26
+species = "hedgehog"
+entity_id = "crossing_hedgehog"
+
+[node name="crossing_goose" type="Sprite2D" parent="Markers" unique_id=717414671]
+position = Vector2(1312, 672)
+script = ExtResource("39_h0ahi")
+power = 40
+species = "goose"
+entity_id = "crossing_goose"
+
+[node name="trail_hedgehog" type="Sprite2D" parent="Markers" unique_id=1549054732]
+position = Vector2(1312, 352)
+script = ExtResource("39_h0ahi")
+power = 70
+species = "hedgehog"
+entity_id = "trail_hedgehog"
+
+[node name="south_goose" type="Sprite2D" parent="Markers" unique_id=411487079]
+position = Vector2(1376, 1056)
+script = ExtResource("39_h0ahi")
+power = 50
+species = "goose"
+entity_id = "south_goose"
+
+[node name="south_berries" type="Sprite2D" parent="Markers" unique_id=1976050913]
+position = Vector2(1440, 1056)
+script = ExtResource("39_h0ahi")
+kind = "LOOT"
+entity_id = "south_berries"
+
+[node name="honor_guard_n" type="Sprite2D" parent="Markers" unique_id=1471562785]
+position = Vector2(1888, 544)
+script = ExtResource("39_h0ahi")
+power = 110
+species = "goose"
+entity_id = "honor_guard_n"
+
+[node name="honor_guard_s" type="Sprite2D" parent="Markers" unique_id=753940742]
+position = Vector2(1888, 800)
+script = ExtResource("39_h0ahi")
+power = 110
+species = "goose"
+entity_id = "honor_guard_s"
+
+[node name="oak_goose" type="Sprite2D" parent="Markers" unique_id=1472810064]
+position = Vector2(1888, 672)
+script = ExtResource("39_h0ahi")
+power = 220
+species = "goose"
+entity_id = "oak_goose"
+
+[node name="hill_mouse" type="Sprite2D" parent="Markers" unique_id=1111422162]
+position = Vector2(2336, 672)
+script = ExtResource("39_h0ahi")
+power = 450
 entity_id = "hill_mouse"
 
-[node name="Stairs" type="Sprite2D" parent="Markers" unique_id=1060979262]
-position = Vector2(960, 288)
-script = ExtResource("37_k7rle")
+[node name="Stairs" type="Sprite2D" parent="Markers" unique_id=97769376]
+position = Vector2(1984, 672)
+script = ExtResource("39_h0ahi")
 kind = "STAIRS"

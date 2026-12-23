@@ -45,15 +45,147 @@
       ]
     },
     {
+      "id": "hedgehog_too_strong",
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "area": {
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "h": 5
+        }
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.8,
+          "actor": "enemy:crossing_hedgehog"
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "That hedgehog is far too strong for me. Not yet...",
+            "de": "Dieser Igel ist viel zu stark für mich. Noch nicht ..."
+          }
+        },
+        {
+          "type": "camera",
+          "position": {
+            "x": 15,
+            "y": 16
+          },
+          "zoom": 1.0,
+          "duration": 1.2
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "But a field of dandelions! Every flower I nibble makes me stronger.",
+            "de": "Aber ein Löwenzahnfeld! Jede Blume, die ich knabbere, macht mich stärker."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
+      "id": "den_seen",
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "area": {
+          "x": 12,
+          "y": 8,
+          "w": 4,
+          "h": 2
+        }
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.8,
+          "actor": "enemy:den_3"
+        },
+        {
+          "type": "say",
+          "speaker": "enemy:den_3",
+          "text": {
+            "en": "Grrr! Stay away from our barrel of apples!",
+            "de": "Grrr! Finger weg von unserem Apfelfass!"
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "A hedgehog family. Small ones first, then the barrel.",
+            "de": "Eine Igelfamilie. Erst die Kleinen, dann das Fass."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
+      "id": "warden_seen",
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "area": {
+          "x": 24,
+          "y": 11,
+          "w": 4,
+          "h": 2
+        }
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.8,
+          "actor": "enemy:berry_warden"
+        },
+        {
+          "type": "say",
+          "speaker": "enemy:berry_warden",
+          "text": {
+            "en": "Grrr! This barrel is mine. Only a strong shell gets past me!",
+            "de": "Grrr! Dieses Fass gehört mir. Nur ein starker Panzer kommt an mir vorbei!"
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "Not yet. I'll come back when I'm stronger.",
+            "de": "Noch nicht. Ich komme wieder, wenn ich stärker bin."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
       "id": "oak_goose_seen",
       "trigger": {
         "type": "enter_tile",
         "character": "tortoise",
         "area": {
-          "x": 3,
-          "y": 3,
+          "x": 26,
+          "y": 7,
           "w": 3,
-          "h": 3
+          "h": 7
         }
       },
       "actions": [
@@ -67,16 +199,16 @@
           "type": "say",
           "speaker": "enemy:oak_goose",
           "text": {
-            "en": "Honk! Nobody passes this old wall without going through me!",
-            "de": "Schnatter! An dieser alten Mauer kommt keiner an mir vorbei!"
+            "en": "Honk! Captain of the badger's guard! These stairs are closed to bare shells!",
+            "de": "Schnatter! Hauptmann der Dachs-Wache! Diese Treppe ist für nackte Panzer gesperrt!"
           }
         },
         {
           "type": "say",
           "speaker": "tortoise",
           "text": {
-            "en": "That goose looks strong... I'll need some salad and a few smaller victories first.",
-            "de": "Diese Gans sieht stark aus ... da brauche ich erst Salat und ein paar kleinere Siege."
+            "en": "A whole guard post... I need to grow stronger first. There must be other paths through the meadow.",
+            "de": "Ein ganzer Wachposten ... ich muss erst stärker werden. Es gibt bestimmt andere Wege über die Wiese."
           }
         },
         {
@@ -91,9 +223,9 @@
         "type": "enter_tile",
         "character": "tortoise",
         "area": {
-          "x": 11,
-          "y": 2,
-          "w": 4,
+          "x": 31,
+          "y": 8,
+          "w": 2,
           "h": 5
         }
       },

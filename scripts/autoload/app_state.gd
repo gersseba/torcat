@@ -17,6 +17,8 @@ var reduced_motion: bool = false
 ## Number of campaign chapters the player may start (chapter 1 is always open).
 var unlocked_chapters: int = 1
 var completed_levels: Array[String] = []
+## The dedication screen plays once per fresh save and again after a reset.
+var intro_seen: bool = false
 ## Overridable so tests never touch the player's real save file.
 var progress_path: String = DEFAULT_PROGRESS_PATH
 ## Overridable so tests never touch the player's real settings file.
@@ -122,9 +124,25 @@ func unlock_chapter(chapter_index: int) -> void:
 	save_progress()
 
 
+func mark_intro_seen() -> void:
+	if intro_seen:
+		return
+	intro_seen = true
+	save_progress()
+
+
+## Wipes all campaign progress so the game starts over from the dedication.
+func reset_progress() -> void:
+	unlocked_chapters = 1
+	completed_levels.clear()
+	intro_seen = false
+	save_progress()
+
+
 func load_progress() -> void:
 	unlocked_chapters = 1
 	completed_levels.clear()
+	intro_seen = false
 	var config := ConfigFile.new()
 	var error := config.load(progress_path)
 	if error == ERR_FILE_NOT_FOUND:
@@ -133,6 +151,8 @@ func load_progress() -> void:
 		push_error("Failed to load progress from %s (error %d)" % [progress_path, error])
 		return
 	unlocked_chapters = clampi(int(config.get_value("campaign", "unlocked_chapters", 1)), 1, CAMPAIGN.chapters().size())
+	# Saves from before the intro existed belong to players who are already underway.
+	intro_seen = bool(config.get_value("campaign", "intro_seen", unlocked_chapters > 1))
 	if config.has_section_key("campaign", "completed_levels"):
 		var saved: Variant = config.get_value("campaign", "completed_levels")
 		if not (saved is Array):
@@ -154,6 +174,7 @@ func save_progress() -> void:
 	var config := ConfigFile.new()
 	config.set_value("campaign", "unlocked_chapters", unlocked_chapters)
 	config.set_value("campaign", "completed_levels", completed_levels)
+	config.set_value("campaign", "intro_seen", intro_seen)
 	var error := config.save(progress_path)
 	if error != OK:
 		push_error("Failed to save progress to %s (error %d)" % [progress_path, error])

@@ -17,6 +17,9 @@ const BLOCKERS := {
 	"thick_bush": "blocker_thick_bush", "wooden_fence": "blocker_fence",
 	"bush_hazel": "blocker_bush_hazel", "bush_berry": "blocker_bush_berry",
 	"bush_sage": "blocker_bush_sage", "bush_holly": "blocker_bush_holly",
+	"bush_blossom": "blocker_bush_blossom", "bush_fern": "blocker_bush_fern",
+	"bramble": "blocker_bramble", "cairn": "blocker_cairn",
+	"tree_tall_top": "blocker_tree_tall_top", "tree_tall_bottom": "blocker_tree_tall_bottom",
 }
 
 

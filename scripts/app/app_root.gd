@@ -1,11 +1,13 @@
 extends Control
 
+const ROUTE_INTRO := "intro"
 const ROUTE_MAIN_MENU := "main_menu"
 const ROUTE_LEVEL_SELECT := "level_select"
 const ROUTE_SETTINGS := "settings"
 const ROUTE_GAMEPLAY := "gameplay"
 const ROUTE_CUTSCENE := "cutscene"
 
+const INTRO_SCREEN_SCRIPT := preload("res://scripts/screens/intro_screen.gd")
 const MAIN_MENU_SCENE := preload("res://scenes/screens/main_menu.tscn")
 const LEVEL_SELECT_SCENE := preload("res://scenes/screens/level_select.tscn")
 const SETTINGS_SCENE := preload("res://scenes/screens/settings.tscn")
@@ -23,7 +25,7 @@ var _transition_generation := 0
 func _ready() -> void:
 	AppRouter.route_changed.connect(_on_route_changed)
 	if AppRouter.current_route.is_empty():
-		AppRouter.navigate(ROUTE_MAIN_MENU)
+		AppRouter.navigate(ROUTE_MAIN_MENU if AppState.intro_seen else ROUTE_INTRO)
 	else:
 		_on_route_changed(AppRouter.current_route, AppRouter.current_payload)
 
@@ -167,6 +169,13 @@ static func complete_level(level_id: String) -> void:
 
 func _build_screen(route: String, payload: Variant) -> Node:
 	match route:
+		ROUTE_INTRO:
+			var screen: Node = INTRO_SCREEN_SCRIPT.new()
+			screen.finished.connect(func() -> void:
+				AppState.mark_intro_seen()
+				AppRouter.navigate(ROUTE_MAIN_MENU)
+			)
+			return screen
 		ROUTE_MAIN_MENU:
 			var screen: Node = MAIN_MENU_SCENE.instantiate()
 			screen.start_pressed.connect(func() -> void:
@@ -174,6 +183,10 @@ func _build_screen(route: String, payload: Variant) -> Node:
 			)
 			screen.settings_pressed.connect(func() -> void:
 				AppRouter.navigate(ROUTE_SETTINGS)
+			)
+			screen.reset_confirmed.connect(func() -> void:
+				AppState.reset_progress()
+				AppRouter.navigate(ROUTE_INTRO)
 			)
 			return screen
 		ROUTE_LEVEL_SELECT:

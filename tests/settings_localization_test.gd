@@ -82,7 +82,7 @@ func _run() -> void:
 		_check(screen._mobile_attack_button.text == "Angriff", "Touch attack control must be localized")
 		screen._state.shell_items_by_pos[Vector2i(0, 0)] = GS.Item.new("shell", Vector2i(0, 0), 6)
 		screen._render_power_labels()
-		_check(screen._marker_layer.get_children().any(func(child): return child is Label and child.text == "Panzer +6"),
+		_check(screen._marker_layer.get_children().any(func(child): return child is Label and child.text == "+6"),
 			"Shell pickups must show a German power label")
 		screen._select_character(GS.CharacterId.CAT)
 		_check(screen._selected_character_name() == "Katze", "Character names must be localized")
