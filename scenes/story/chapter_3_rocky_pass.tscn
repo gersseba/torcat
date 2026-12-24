@@ -898,9 +898,10 @@ food_asset = "berry_snack"
 entity_id = "start_berries"
 
 [node name="start_mouse" type="Sprite2D" parent="Markers" unique_id=1552761440]
-position = Vector2(352, 1120)
+position = Vector2(992, 1184)
 texture = ExtResource("49_y2u4b")
 script = ExtResource("45_wojql")
+power = 75
 entity_id = "start_mouse"
 
 [node name="start_stump" type="Sprite2D" parent="Markers" unique_id=979325541]
@@ -912,22 +913,18 @@ power = 3
 loot_asset = "tree_stump"
 entity_id = "start_stump"
 
-[node name="nursery_mouse_a" type="Sprite2D" parent="Markers" unique_id=355498891]
-position = Vector2(416, 992)
-texture = ExtResource("49_y2u4b")
-script = ExtResource("45_wojql")
-entity_id = "nursery_mouse_a"
-
 [node name="nursery_mouse_b" type="Sprite2D" parent="Markers" unique_id=504162274]
 position = Vector2(480, 1120)
 texture = ExtResource("49_y2u4b")
 script = ExtResource("45_wojql")
+power = 2
 entity_id = "nursery_mouse_b"
 
 [node name="nursery_mouse_c" type="Sprite2D" parent="Markers" unique_id=2048941297]
 position = Vector2(544, 992)
 texture = ExtResource("49_y2u4b")
 script = ExtResource("45_wojql")
+power = 2
 entity_id = "nursery_mouse_c"
 
 [node name="nursery_berries" type="Sprite2D" parent="Markers" unique_id=87431866]
@@ -1074,7 +1071,7 @@ entity_id = "nook_stone"
 position = Vector2(1760, 672)
 texture = ExtResource("53_c40y1")
 script = ExtResource("45_wojql")
-power = 220
+power = 280
 species = "goose"
 entity_id = "east_goose"
 

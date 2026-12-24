@@ -359,69 +359,6 @@
       ]
     },
     {
-      "id": "east_goose_too_strong",
-      "trigger": {
-        "type": "enter_tile",
-        "character": "any",
-        "interrupt_walk": true,
-        "area": {
-          "x": 22,
-          "y": 9,
-          "w": 3,
-          "h": 3
-        }
-      },
-      "requires": {
-        "enemies_alive": [
-          "east_goose"
-        ]
-      },
-      "actions": [
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.8,
-          "position": {
-            "x": 27,
-            "y": 10
-          }
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "Way too strong for me alone!",
-            "de": "Allein viel zu stark für mich!"
-          }
-        },
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.6,
-          "actor": "cat"
-        },
-        {
-          "type": "say",
-          "speaker": "cat",
-          "text": {
-            "en": "Each Pounce chips away at its strength, so level up first! Then Pounce it until you can win.",
-            "de": "Jeder Angriffssprung schwächt sie, also werde erst stärker! Dann spring sie an, bis du gewinnen kannst."
-          }
-        },
-        {
-          "type": "message",
-          "text": {
-            "en": "Pounce the goose with the cat (3 uses), then attack it with the tortoise. Collect every power-up first.",
-            "de": "Greife die Gans mit der Katze an (3 Mal) und dann mit der Schildkröte. Sammle vorher alle Power-ups."
-          }
-        },
-        {
-          "type": "camera_reset",
-          "duration": 0.6
-        }
-      ]
-    },
-    {
       "id": "pass_victory",
       "trigger": {
         "type": "victory"

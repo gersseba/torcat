@@ -24,7 +24,7 @@
       "y": 14
     },
     "catPower": 3,
-    "catPounces": 6,
+    "catPounces": 3,
     "catStatus": "party"
   },
   "events": [
@@ -204,8 +204,8 @@
           "type": "say",
           "speaker": "enemy:stair_snake",
           "text": {
-            "en": "Far too ssstrong for you, little ssshell. Bring your whole family.",
-            "de": "Viel zu ssstark für dich, kleiner Panzer. Bring ruhig deine ganze Familie mit."
+            "en": "I'm far too ssstrong for you, little tortoise. Bring your whole family.",
+            "de": "Ich bin viel zu ssstark für dich, kleine Schildkröte. Bring ruhig deine ganze Familie mit."
           }
         },
         {

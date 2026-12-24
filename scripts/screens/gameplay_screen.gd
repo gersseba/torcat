@@ -1364,6 +1364,9 @@ func _select_character(character_id) -> void:
 	_pounce_mode = false
 	_pounce_targets.clear()
 	_state.selected_character_id = character_id
+	# A manual pan or leftover look-ahead is relative to the previous character.
+	_camera_manual_offset = Vector2.ZERO
+	_camera_look_ahead = Vector2.ZERO
 	_set_character_mode(character_id, "selected")
 	var other_character_id := (
 		GS.CharacterId.CAT if character_id == GS.CharacterId.TORTOISE else GS.CharacterId.TORTOISE

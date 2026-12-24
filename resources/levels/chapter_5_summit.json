@@ -17,15 +17,15 @@
   "initialState": {
     "tortoise": {
       "x": 10,
-      "y": 29
+      "y": 21
     },
     "tortoisePower": 8,
     "cat": {
       "x": 11,
-      "y": 29
+      "y": 21
     },
     "catPower": 6,
-    "catPounces": 5,
+    "catPounces": 3,
     "catStatus": "party"
   },
   "events": [
@@ -50,8 +50,8 @@
           "type": "say",
           "speaker": "enemy:badger",
           "text": {
-            "en": "So. The slow one and the stray. This hill is MINE—every last blade of grass!",
-            "de": "So. Die Langsame und die Streunerin. Dieser Hügel gehört MIR – jeder einzelne Grashalm!"
+            "en": "What do you two want here? This hill is MINE—every last blade of grass!",
+            "de": "Was wollt ihr denn hier? Dieser Hügel gehört MIR – jeder einzelne Grashalm!"
           }
         },
         {
@@ -63,16 +63,16 @@
           "type": "say",
           "speaker": "tortoise",
           "text": {
-            "en": "I only need one little spot at the very top.",
-            "de": "Ich brauche nur ein kleines Plätzchen ganz oben."
+            "en": "I only need one little spot for my eggs.",
+            "de": "Ich brauche nur ein kleines Plätzchen für meine Eier."
           }
         },
         {
           "type": "say",
           "speaker": "enemy:badger",
           "text": {
-            "en": "NO!",
-            "de": "NEIN!"
+            "en": "NO! Go away!",
+            "de": "NEIN! Verschwindet!"
           }
         },
         {
@@ -148,8 +148,8 @@
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "And the badger ran off squealing!",
-            "de": "Und der Dachs ist quiekend davongelaufen!"
+            "en": "And the badger ran off!",
+            "de": "Und der Dachs ist davongelaufen!"
           }
         }
       ]
