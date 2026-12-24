@@ -67,6 +67,14 @@ func _ready() -> void:
 	refresh_settings()
 
 
+## Silences the master bus while the tab or window is in the background (web keeps playing otherwise).
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		AudioServer.set_bus_mute(0, true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+		AudioServer.set_bus_mute(0, false)
+
+
 ## Applies AppState.music_enabled / sfx_enabled to the buses.
 func refresh_settings() -> void:
 	var app_state := get_node_or_null("/root/AppState")

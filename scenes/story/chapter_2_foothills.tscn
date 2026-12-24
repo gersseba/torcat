@@ -1007,15 +1007,3 @@ entity_id = "goal"
 position = Vector2(1344, 544)
 script = ExtResource("45_36yc0")
 kind = "STAIRS"
-
-[node name="goal_2" type="Sprite2D" parent="Markers" unique_id=1591343291]
-position = Vector2(1440, 608)
-script = ExtResource("45_36yc0")
-kind = "GOAL"
-entity_id = "goal_2"
-
-[node name="goal_3" type="Sprite2D" parent="Markers" unique_id=1290300494]
-position = Vector2(1504, 544)
-script = ExtResource("45_36yc0")
-kind = "GOAL"
-entity_id = "goal_3"

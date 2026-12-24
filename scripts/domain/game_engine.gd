@@ -45,7 +45,6 @@ func can_pounce(state, target: Vector2i) -> bool:
 		and state.pounce_enabled and state.is_character_controllable(GS.CharacterId.CAT)
 		and state.cat_pounces_remaining > 0
 		and _is_within_bounds(target, state.width, state.height)
-		and (delta.x == 0 or delta.y == 0 or absi(delta.x) == absi(delta.y))
 		and distance >= 1 and distance <= POUNCE_RANGE
 		and target != state.player.position and not state.is_blocked(target)
 		and not state.lootables_by_pos.has(target) and not state.shell_items_by_pos.has(target)

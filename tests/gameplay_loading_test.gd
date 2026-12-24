@@ -47,20 +47,20 @@ func _run() -> void:
 	_check(gameplay != null and gameplay.visible, "Gameplay should appear after setup completes")
 	if gameplay != null:
 		_check(gameplay._level_id == "chapter_5_summit", "The requested level should be the one rendered")
-		_check(gameplay._meadow_goal.text.contains("Defeat all enemies") and gameplay._pan_hint_visible,
-			"Gameplay must show its objective and a temporary camera gesture hint")
+		_check(not gameplay._meadow_goal.text.contains("Defeat all enemies") and gameplay._pan_hint_visible,
+			"Gameplay must show only a temporary camera gesture hint, no objective")
 		_check(is_equal_approx(gameplay._pan_hint_timer.wait_time, 8.0) and not gameplay._pan_hint_timer.is_stopped(),
 			"The camera hint must initially remain visible for eight seconds")
 		gameplay._pan_hint_timer.start(0.02)
 		await create_timer(0.05).timeout
-		_check(not gameplay._pan_hint_visible and gameplay._meadow_goal.text == "Defeat all enemies",
-			"The camera hint must expire without removing the objective")
+		_check(not gameplay._pan_hint_visible and gameplay._meadow_goal.text.is_empty(),
+			"The camera hint must expire")
 		gameplay.prepare_level({"level_id": "chapter_5_summit", "scripts": false, "overview": false})
 		gameplay.render_prepared_level()
 		_check(gameplay._pan_hint_visible, "A new level must restart its camera gesture hint")
 		gameplay._pan_camera(Vector2(1, 0))
-		_check(not gameplay._pan_hint_visible and gameplay._meadow_goal.text == "Defeat all enemies",
-			"Panning must dismiss the gesture hint while retaining the objective")
+		_check(not gameplay._pan_hint_visible and gameplay._meadow_goal.text.is_empty(),
+			"Panning must dismiss the gesture hint")
 		var enemies: Dictionary = gameplay._state.enemies_by_pos
 		gameplay._state.enemies_by_pos = {}
 		gameplay._update_objective()

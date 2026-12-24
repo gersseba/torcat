@@ -75,65 +75,6 @@
       ]
     },
     {
-      "id": "stem_goose_too_strong",
-      "trigger": {
-        "type": "enter_tile",
-        "character": "tortoise",
-        "interrupt_walk": true,
-        "area": {
-          "x": 14,
-          "y": 16,
-          "w": 2,
-          "h": 1
-        }
-      },
-      "requires": {
-        "enemies_alive": [
-          "stem_goose"
-        ]
-      },
-      "actions": [
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.8,
-          "position": {
-            "x": 15,
-            "y": 16
-          }
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "That goose is still too tough for me. I need to get stronger first.",
-            "de": "Diese Gans ist mir noch zu stark. Ich muss erst stärker werden."
-          }
-        },
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.8,
-          "position": {
-            "x": 13,
-            "y": 18
-          }
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "Those hedgehogs in the yard look weaker. Let me start there.",
-            "de": "Die Igel im Hof sehen schwächer aus. Ich fange dort an."
-          }
-        },
-        {
-          "type": "camera_reset",
-          "duration": 0.6
-        }
-      ]
-    },
-    {
       "id": "cat_rescued",
       "trigger": {
         "type": "enemy_defeated",
@@ -192,8 +133,8 @@
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "But I can! Those hedgehogs up there look weak enough for me to beat.",
-            "de": "Aber ich schon! Die Igel dort oben sehen schwach genug für mich aus."
+            "en": "But I can! Those mice up there look weak enough for me to beat.",
+            "de": "Aber ich schon! Die Mäuse dort oben sehen schwach genug für mich aus."
           }
         },
         {
@@ -250,7 +191,7 @@
       },
       "requires": {
         "enemies_alive": [
-          "ledge_hedgehog"
+          "ledge_mouse"
         ]
       },
       "actions": [
@@ -338,7 +279,7 @@
       },
       "requires": {
         "enemies_alive": [
-          "ledge_hedgehog"
+          "ledge_mouse"
         ]
       },
       "actions": [
@@ -346,14 +287,14 @@
           "type": "camera",
           "zoom": 1.7,
           "duration": 0.9,
-          "actor": "enemy:ledge_hedgehog"
+          "actor": "enemy:ledge_mouse"
         },
         {
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "That hedgehog is stronger than me. I can't beat it head-on...",
-            "de": "Dieser Igel ist stärker als ich. Im direkten Kampf schaffe ich ihn nicht ..."
+            "en": "That mouse is stronger than me. I can't beat it head-on...",
+            "de": "Diese Maus ist stärker als ich. Im direkten Kampf schaffe ich ihn nicht ..."
           }
         },
         {
@@ -385,7 +326,7 @@
         {
           "type": "pounce",
           "actor": "cat",
-          "target": "enemy:ledge_hedgehog"
+          "target": "enemy:ledge_mouse"
         },
         {
           "type": "say",
@@ -398,7 +339,7 @@
         {
           "type": "attack",
           "actor": "cat",
-          "target": "enemy:ledge_hedgehog"
+          "target": "enemy:ledge_mouse"
         },
         {
           "type": "wait",

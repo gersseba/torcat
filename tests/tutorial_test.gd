@@ -209,7 +209,7 @@ func _drive_cat_level(level_id: String, mobile_controls: bool, goal: Vector2i, l
 	if level_id == "chapter_3_rocky_pass":
 		LS.apply_state_action(screen._state, {"type": "join_party", "character": "cat"})
 	for pos in screen._state.enemies_by_pos.keys():
-		if screen._state.enemies_by_pos[pos].id != "ledge_hedgehog":
+		if screen._state.enemies_by_pos[pos].id != "ledge_mouse":
 			screen._state.enemies_by_pos.erase(pos)
 	screen.render_prepared_level()
 	await process_frame
@@ -254,12 +254,12 @@ func _cat_walk(screen: GameplayScreen, path: PackedVector2Array, walk: Dictionar
 
 func _test_cat_tutorials(mobile_controls: bool) -> void:
 	var label := "joystick" if mobile_controls else "tap"
-	var rocky := await _drive_cat_level("chapter_3_rocky_pass", mobile_controls, Vector2i(32, 12), "ch3 %s" % label)
+	var rocky := await _drive_cat_level("chapter_3_rocky_pass", mobile_controls, Vector2i(17, 8), "ch3 %s" % label)
 	var screen: GameplayScreen = rocky["screen"]
 	_check(screen._fired_events.has("pounce_up_tutorial") and screen._fired_events.has("pounce_attack_tutorial"), "[%s] Pouncing up the ledge leads into the pounce attack lesson" % label)
-	_check(screen._find_enemy_position("ledge_hedgehog") == Vector2i(-1, -1), "[%s] The pounce and follow-up attack defeat the hedgehog" % label)
+	_check(screen._find_enemy_position("ledge_mouse") == Vector2i(-1, -1), "[%s] The pounce and follow-up attack defeat the mouse" % label)
 	_check(screen._state.cat.power == 5 + 1 and screen._state.cat.alive, "[%s] The cat keeps the defeated enemy's power, got %d" % [label, screen._state.cat.power])
-	_check(screen._state.cat.position.y >= 14 and screen._state.cat.position.x >= 32, "[%s] The cat ends up on the upper ledge" % label)
+	_check(screen._state.cat.position.y <= 6, "[%s] The cat ends up on the upper ledge" % label)
 	screen.queue_free()
 	await process_frame
 

@@ -1031,29 +1031,26 @@ power = 15
 food_asset = "berry_snack"
 entity_id = "west_berries"
 
-[node name="ledge_hedgehog" type="Sprite2D" parent="Markers" unique_id=373710630]
-position = Vector2(1120, 160)
-texture = ExtResource("52_pa4s4")
+[node name="ledge_mouse" type="Sprite2D" parent="Markers" unique_id=373710630]
+position = Vector2(1120, 224)
+texture = ExtResource("49_y2u4b")
 script = ExtResource("45_wojql")
 power = 6
-species = "hedgehog"
-entity_id = "ledge_hedgehog"
+entity_id = "ledge_mouse"
 
-[node name="nook_hedgehog_b" type="Sprite2D" parent="Markers" unique_id=1573932416]
+[node name="nook_mouse_b" type="Sprite2D" parent="Markers" unique_id=1573932416]
 position = Vector2(1056, 96)
-texture = ExtResource("52_pa4s4")
+texture = ExtResource("49_y2u4b")
 script = ExtResource("45_wojql")
 power = 3
-species = "hedgehog"
-entity_id = "nook_hedgehog_b"
+entity_id = "nook_mouse_b"
 
-[node name="nook_hedgehog_c" type="Sprite2D" parent="Markers" unique_id=188743968]
-position = Vector2(1183, 107)
-texture = ExtResource("52_pa4s4")
+[node name="nook_mouse_c" type="Sprite2D" parent="Markers" unique_id=188743968]
+position = Vector2(1184, 96)
+texture = ExtResource("49_y2u4b")
 script = ExtResource("45_wojql")
 power = 12
-species = "hedgehog"
-entity_id = "nook_hedgehog_c"
+entity_id = "nook_mouse_c"
 
 [node name="nook_fish" type="Sprite2D" parent="Markers" unique_id=328643267]
 position = Vector2(1120, 96)

@@ -199,7 +199,6 @@ var _overview_running := false
 var _victory_reported := false
 var _overview_enabled := true
 var _board_load_failed := false
-var _objective_text := ""
 var _pan_hint_visible := false
 var _pan_hint_started := false
 var _pan_hint_timer: Timer
@@ -755,11 +754,6 @@ func prepare_level(payload: Dictionary) -> void:
 		"en": "Tap a spot to walk there. Tap while walking to stop.",
 		"de": "Tippe auf eine Stelle, um dorthin zu gehen. Tippe unterwegs zum Anhalten.",
 	})
-	_objective_text = LEVEL_SCRIPT.localize({
-		"en": "Reach the flag", "de": "Erreiche die Fahne",
-	}) if _state.has_goal() else LEVEL_SCRIPT.localize({
-		"en": "Defeat all enemies", "de": "Alle Gegner besiegen",
-	})
 	_goal_beacon.visible = _state.has_goal()
 	if _state.has_goal():
 		_goal_beacon.position = _tile_center_world(_state.goal_pos)
@@ -769,14 +763,6 @@ func prepare_level(payload: Dictionary) -> void:
 	_pan_hint_visible = false
 	_pan_hint_started = false
 	_pan_hint_timer.stop()
-	if is_meadow:
-		for enemy in _state.enemies_by_pos.values():
-			if enemy.id == "boss_0":
-				_objective_text = LEVEL_SCRIPT.localize({
-					"en": "Hill mouse: %d\nStart on the side trails",
-					"de": "Hügelmaus: %d\nBeginne auf den Nebenpfaden",
-				}) % enemy.power
-				break
 	_set_character_mode(GS.CharacterId.TORTOISE, "selected")
 	_set_character_mode(GS.CharacterId.CAT, "passive")
 	_result_panel.visible = false
@@ -817,7 +803,7 @@ func _dismiss_pan_hint() -> void:
 
 
 func _update_objective() -> void:
-	_meadow_goal.text = _objective_text if _state.has_goal() or not _state.enemies_by_pos.is_empty() else ""
+	_meadow_goal.text = ""
 	if _pan_hint_visible:
 		var touch := _mobile_controls_enabled or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 		var hint := LEVEL_SCRIPT.localize({
@@ -1373,8 +1359,7 @@ func _toggle_shell_mode(from_tutorial := false) -> void:
 
 
 func _shell_toggle_text() -> String:
-	var state_text := LEVEL_SCRIPT.localize({"en": "On", "de": "An"} if _shell_mode else {"en": "Off", "de": "Aus"})
-	return LEVEL_SCRIPT.localize({"en": "Shell %s (%d)", "de": "Panzer %s (%d)"}) % [state_text, _state.shell_power]
+	return LEVEL_SCRIPT.localize({"en": "Shell (%d)", "de": "Panzer (%d)"}) % _state.shell_power
 
 
 func _toggle_pounce_mode() -> void:
@@ -1389,9 +1374,10 @@ func _toggle_pounce_mode() -> void:
 	elif _state.cat_pounces_remaining > 0 and _state.cat.alive and not _state.game_over and not _state.victory:
 		_pounce_mode = true
 		_pounce_targets.clear()
-		for direction in GAME_ENGINE_SCRIPT.NAV.NEIGHBORS:
-			for distance in range(1, GAME_ENGINE_SCRIPT.POUNCE_RANGE + 1):
-				var target: Vector2i = _state.cat.position + direction * distance
+		var reach: int = GAME_ENGINE_SCRIPT.POUNCE_RANGE
+		for dy in range(-reach, reach + 1):
+			for dx in range(-reach, reach + 1):
+				var target: Vector2i = _state.cat.position + Vector2i(dx, dy)
 				if _engine.can_pounce(_state, target):
 					_pounce_targets[target] = _state.enemies_by_pos.has(target)
 		if _pounce_targets.is_empty():

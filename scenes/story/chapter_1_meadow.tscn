@@ -1092,33 +1092,3 @@ position = Vector2(2016, 608)
 script = ExtResource("39_h0ahi")
 kind = "GOAL"
 entity_id = "goal"
-
-[node name="goal_2" type="Sprite2D" parent="Markers" unique_id=993409780]
-position = Vector2(2016, 672)
-script = ExtResource("39_h0ahi")
-kind = "GOAL"
-entity_id = "goal_2"
-
-[node name="goal_3" type="Sprite2D" parent="Markers" unique_id=1716792913]
-position = Vector2(2016, 736)
-script = ExtResource("39_h0ahi")
-kind = "GOAL"
-entity_id = "goal_3"
-
-[node name="goal_4" type="Sprite2D" parent="Markers" unique_id=1205886814]
-position = Vector2(2080, 608)
-script = ExtResource("39_h0ahi")
-kind = "GOAL"
-entity_id = "goal_4"
-
-[node name="goal_5" type="Sprite2D" parent="Markers" unique_id=24341433]
-position = Vector2(2080, 672)
-script = ExtResource("39_h0ahi")
-kind = "GOAL"
-entity_id = "goal_5"
-
-[node name="goal_6" type="Sprite2D" parent="Markers" unique_id=127037769]
-position = Vector2(2080, 736)
-script = ExtResource("39_h0ahi")
-kind = "GOAL"
-entity_id = "goal_6"

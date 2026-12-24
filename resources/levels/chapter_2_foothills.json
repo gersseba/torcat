@@ -31,7 +31,7 @@
           "speaker": "tortoise",
           "text": {
             "en": "It's dark under these trees. Moss cushions my steps... perhaps those hollow stumps hide some food.",
-            "de": "Unter diesen Bäumen ist es dunkel. Das Moos polstert meine Schritte ... vielleicht steckt Futter in den hohlen Stümpfen."
+            "de": "Unter diesen Bäumen ist es dunkel, hier gibt es nicht so viele Blumen für mich zu essen. Bloß schnell weiter"
           }
         },
         {
@@ -51,64 +51,6 @@
         {
           "type": "camera_reset",
           "duration": 0.6
-        }
-      ]
-    },
-    {
-      "id": "ridge_goose_too_strong",
-      "requires": {
-        "enemies_alive": [
-          "ridge_goose"
-        ],
-        "shell_items": [
-          "first_shell"
-        ]
-      },
-      "trigger": {
-        "type": "enter_tile",
-        "character": "tortoise",
-        "area": {
-          "x": 13,
-          "y": 11,
-          "w": 1,
-          "h": 1
-        }
-      },
-      "actions": [
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.8,
-          "actor": "enemy:ridge_goose"
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "That goose is far too strong for me. Even after the little ones I can't get past it...",
-            "de": "Diese Gans ist viel zu stark für mich. Selbst nach den Kleinen komme ich nicht an ihm vorbei ..."
-          }
-        },
-        {
-          "type": "camera",
-          "zoom": 1.0,
-          "duration": 1.2,
-          "position": {
-            "x": 14,
-            "y": 15
-          }
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "But I saw a shell charm down in the glade. That might be my chance.",
-            "de": "Aber unten auf der Lichtung lag ein Panzer-Amulett. Das könnte meine Chance sein."
-          }
-        },
-        {
-          "type": "camera_reset",
-          "duration": 0.8
         }
       ]
     },
@@ -142,14 +84,6 @@
           "duration": 0.9
         },
         {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "That goose is too strong for me. I need to think of something...",
-            "de": "Diese Gans ist zu stark für mich. Ich muss mir etwas einfallen lassen ..."
-          }
-        },
-        {
           "type": "camera",
           "position": {
             "x": 14,
@@ -157,14 +91,6 @@
           },
           "zoom": 1.5,
           "duration": 1.1
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "Ahh, that shell charm could work!",
-            "de": "Aha, dieses Panzer-Amulett könnte helfen!"
-          }
         },
         {
           "type": "walk_to",
@@ -179,6 +105,14 @@
           "duration": 0.4
         },
         {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "A shell charm! It makes my next attack hit far harder, but it breaks when used. Let's try it on that goose!",
+            "de": "Ein Panzer-Amulett! Es macht meinen nächsten Angriff viel stärker, geht dabei aber kaputt. Probieren wir es an dieser Gans aus!"
+          }
+        },
+        {
           "type": "approach",
           "actor": "tortoise",
           "target": "enemy:ridge_goose"
@@ -188,14 +122,6 @@
           "actor": "tortoise",
           "zoom": 1.7,
           "duration": 0.6
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "I can use my shell charm to become stronger!",
-            "de": "Mit dem Panzer-Amulett kann ich stärker werden!"
-          }
         },
         {
           "type": "press",
@@ -209,14 +135,6 @@
         {
           "type": "wait",
           "duration": 0.5
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "Oh no, my shell charm broke! But at least I can beat strong enemies like this.",
-            "de": "Oh nein, mein Panzer-Amulett ist zerbrochen! Aber so kann ich wenigstens starke Gegner besiegen."
-          }
         },
         {
           "type": "message",
