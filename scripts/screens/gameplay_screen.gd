@@ -136,6 +136,10 @@ var _joystick_touch_index := -1
 var _joystick_mouse_active := false
 var _mobile_controls_enabled := false
 var _pounce_mode := false
+## True while the Jump button is active (empty tiles, unlimited); false for Pounce (enemies only).
+var _jump_mode := false
+var _jump_button: Button
+var _mobile_jump_button: Button
 var _shell_mode := false
 var _pounce_in_progress := false
 var _pounce_targets: Dictionary = {}
@@ -262,7 +266,14 @@ func _ready() -> void:
 	_board_root.add_child(_goal_beacon)
 	for button in [_back_stay_button, _back_leave_button, _pounce_button, _shell_button]:
 		WOODLAND_UI.button(button)
-	_pounce_button.pressed.connect(_toggle_pounce_mode)
+	_pounce_button.pressed.connect(_toggle_pounce_mode.bind(false))
+	_jump_button = _pounce_button.duplicate()
+	_jump_button.unique_name_in_owner = false
+	_jump_button.offset_left = 232.0
+	_jump_button.offset_right = 392.0
+	_pounce_button.get_parent().add_child(_jump_button)
+	WOODLAND_UI.button(_jump_button)
+	_jump_button.pressed.connect(_toggle_pounce_mode.bind(true))
 	_shell_button.pressed.connect(func() -> void: _toggle_shell_mode())
 	_setup_mobile_controls()
 	_pan_hint_timer = Timer.new()
@@ -399,6 +410,15 @@ func _setup_mobile_controls() -> void:
 	_mobile_special_button.minimum_size_changed.connect(_layout_mobile_controls)
 	_mobile_special_button.pressed.connect(_mobile_special_pressed)
 	_mobile_controls_root.add_child(_mobile_special_button)
+
+	_mobile_jump_button = Button.new()
+	_mobile_jump_button.name = "JumpButton"
+	_mobile_jump_button.text = LEVEL_SCRIPT.localize({"en": "Jump", "de": "Sprung"})
+	WOODLAND_UI.button(_mobile_jump_button)
+	_mobile_jump_button.custom_minimum_size.x = 128.0
+	_mobile_jump_button.minimum_size_changed.connect(_layout_mobile_controls)
+	_mobile_jump_button.pressed.connect(_mobile_jump_pressed)
+	_mobile_controls_root.add_child(_mobile_jump_button)
 	_layout_mobile_controls()
 
 
@@ -432,7 +452,7 @@ func _layout_mobile_controls() -> void:
 	_joystick_base.position = Vector2(margins.x + 20.0, size.y - margins.w - _joystick_base.size.y - 20.0)
 	_joystick_knob.position = (_joystick_base.size - _joystick_knob.size) * 0.5
 	var right := size.x - margins.z
-	for button in [_mobile_special_button, _mobile_attack_button]:
+	for button in [_mobile_special_button, _mobile_jump_button, _mobile_attack_button]:
 		button.size = button.get_combined_minimum_size()
 		button.position = Vector2(right - button.size.x, size.y - margins.w - button.size.y)
 		right = button.position.x - 12.0
@@ -651,13 +671,20 @@ func _mobile_special_pressed() -> void:
 			if _state.enemies_by_pos.has(target) and _engine.can_pounce(_state, target):
 				await _perform_pounce(target)
 				return
-		for distance in [2, 1]:
-			var target: Vector2i = _state.cat.position + step * distance
-			if _engine.can_pounce(_state, target):
-				await _perform_pounce(target)
-				return
 	else:
 		_toggle_shell_mode()
+
+
+func _mobile_jump_pressed() -> void:
+	if _state == null or not _mobile_controls_enabled or _state.selected_character_id != GS.CharacterId.CAT:
+		return
+	if _moving_character_id != -1:
+		return
+	for distance in [2, 1]:
+		var target: Vector2i = _state.cat.position + _cat_pounce_heading * distance
+		if not _state.enemies_by_pos.has(target) and _engine.can_pounce(_state, target):
+			await _perform_pounce(target)
+			return
 
 
 func _facing_direction(character_id: int) -> int:
@@ -710,12 +737,15 @@ func _update_mobile_action_buttons() -> void:
 		)
 	)
 	_mobile_special_button.visible = can_special
+	var can_jump: bool = can_special and character_id == GS.CharacterId.CAT
+	_mobile_jump_button.visible = can_jump
+	_mobile_jump_button.disabled = not can_jump or (_moving_character_id != -1 and not _continuous_move_blocked)
 	_mobile_special_button.disabled = not can_special or (
 		character_id == GS.CharacterId.CAT and _state.cat_pounces_remaining <= 0
 	) or (_moving_character_id != -1 and not _continuous_move_blocked)
 	if character_id == GS.CharacterId.CAT:
 		_mobile_special_button.text = LEVEL_SCRIPT.localize({
-			"en": "Pounce %d/%d", "de": "Sprung %d/%d",
+			"en": "Pounce %d/%d", "de": "Angriff %d/%d",
 		}) % [_state.cat_pounces_remaining, _state.cat_pounces_max]
 	else:
 		_mobile_special_button.text = _shell_toggle_text()
@@ -1362,33 +1392,39 @@ func _shell_toggle_text() -> String:
 	return LEVEL_SCRIPT.localize({"en": "Shell (%d)", "de": "Panzer (%d)"}) % _state.shell_power
 
 
-func _toggle_pounce_mode() -> void:
+func _toggle_pounce_mode(jumping := false) -> void:
 	if _state == null or _state.selected_character_id != GS.CharacterId.CAT or _moving_character_id != -1:
 		return
-	if _pounce_mode:
+	if _pounce_mode and _jump_mode == jumping:
 		_pounce_mode = false
 		_pounce_targets.clear()
 		_state.last_event = LEVEL_SCRIPT.localize({
-			"en": "Pounce cancelled.", "de": "Sprung abgebrochen."
+			"en": "Cancelled.", "de": "Abgebrochen."
 		})
-	elif _state.cat_pounces_remaining > 0 and _state.cat.alive and not _state.game_over and not _state.victory:
+	elif _state.cat.alive and not _state.game_over and not _state.victory and (jumping or _state.cat_pounces_remaining > 0):
 		_pounce_mode = true
+		_jump_mode = jumping
 		_pounce_targets.clear()
 		var reach: int = GAME_ENGINE_SCRIPT.POUNCE_RANGE
 		for dy in range(-reach, reach + 1):
 			for dx in range(-reach, reach + 1):
 				var target: Vector2i = _state.cat.position + Vector2i(dx, dy)
-				if _engine.can_pounce(_state, target):
-					_pounce_targets[target] = _state.enemies_by_pos.has(target)
+				if _engine.can_pounce(_state, target) and _state.enemies_by_pos.has(target) != jumping:
+					_pounce_targets[target] = not jumping
 		if _pounce_targets.is_empty():
 			_pounce_mode = false
 			_state.last_event = LEVEL_SCRIPT.localize({
-				"en": "No available pounce targets.", "de": "Keine Sprungziele verfügbar."
+				"en": "No available jump targets.", "de": "Keine Sprungziele verfügbar."
+			} if jumping else {
+				"en": "No enemy in pounce range.", "de": "Kein Gegner in Reichweite."
 			})
 		else:
 			_state.last_event = LEVEL_SCRIPT.localize({
-				"en": "Choose a highlighted tile. Tap again to pounce.",
+				"en": "Choose a highlighted tile. Tap again to jump.",
 				"de": "Wähle ein markiertes Feld. Tippe erneut zum Springen.",
+			} if jumping else {
+				"en": "Choose an enemy. Tap again to pounce.",
+				"de": "Wähle einen Gegner. Tippe erneut zum Angreifen.",
 			})
 	_preview_path.clear()
 	_preview_target = Vector2i(-1, -1)
@@ -1396,7 +1432,7 @@ func _toggle_pounce_mode() -> void:
 
 
 func _handle_pounce_target(target: Vector2i) -> void:
-	if not _engine.can_pounce(_state, target):
+	if not _pounce_targets.has(target) or not _engine.can_pounce(_state, target):
 		_preview_target = Vector2i(-1, -1)
 		_state.last_event = LEVEL_SCRIPT.localize({
 			"en": "Cannot pounce there. Choose a highlighted tile.",
@@ -1411,11 +1447,11 @@ func _handle_pounce_target(target: Vector2i) -> void:
 			var remaining: int = maxi(0, enemy.power - _state.cat.power)
 			_state.last_event = LEVEL_SCRIPT.localize({
 				"en": "Pounce: enemy power %d -> %d. Tap again to confirm.",
-				"de": "Sprung: Gegnerkraft %d -> %d. Erneut tippen zum Bestätigen.",
+				"de": "Angriff: Gegnerkraft %d -> %d. Erneut tippen zum Bestätigen.",
 			}) % [enemy.power, remaining]
 		else:
 			_state.last_event = LEVEL_SCRIPT.localize({
-				"en": "Pounce to (%d, %d). Tap again to confirm.",
+				"en": "Jump to (%d, %d). Tap again to confirm.",
 				"de": "Sprung nach (%d, %d). Erneut tippen zum Bestätigen.",
 			}) % [target.x, target.y]
 		_render_state()
@@ -1786,13 +1822,19 @@ func _render_state() -> void:
 		_result_panel.visible = false
 	_continue_button.visible = _state.victory and not _state.game_over and _victory_reveal == null
 	_retry_button.visible = _state.game_over and not script_pending and not _board_load_failed
-	_pounce_button.visible = not _mobile_controls_enabled and _state.pounce_enabled and _state.selected_character_id == GS.CharacterId.CAT and not _state.game_over and not _state.victory and not abilities_hidden
+	var cat_buttons: bool = not _mobile_controls_enabled and _state.pounce_enabled and _state.selected_character_id == GS.CharacterId.CAT and not _state.game_over and not _state.victory and not abilities_hidden
+	_pounce_button.visible = cat_buttons
+	_jump_button.visible = cat_buttons
 	_pounce_button.disabled = _moving_character_id != -1 or _state.cat_pounces_remaining <= 0 or not _state.cat.alive
+	_jump_button.disabled = _moving_character_id != -1 or not _state.cat.alive
 	_pounce_button.text = LEVEL_SCRIPT.localize(
-		{"en": "Cancel pounce", "de": "Sprung abbrechen"}
-	) if _pounce_mode else LEVEL_SCRIPT.localize({
-		"en": "Pounce %d/%d", "de": "Sprung %d/%d",
+		{"en": "Cancel", "de": "Abbrechen"}
+	) if _pounce_mode and not _jump_mode else LEVEL_SCRIPT.localize({
+		"en": "Pounce %d/%d", "de": "Angriff %d/%d",
 	}) % [_state.cat_pounces_remaining, _state.cat_pounces_max]
+	_jump_button.text = LEVEL_SCRIPT.localize(
+		{"en": "Cancel", "de": "Abbrechen"}
+	) if _pounce_mode and _jump_mode else LEVEL_SCRIPT.localize({"en": "Jump", "de": "Sprung"})
 	_shell_button.visible = not _mobile_controls_enabled and _state.shell_charge_enabled and _state.selected_character_id == GS.CharacterId.TORTOISE and not _state.game_over and not _state.victory and not abilities_hidden
 	_shell_button.disabled = _moving_character_id != -1 or _state.shell_power <= 0 or not _state.player.alive
 	_shell_button.text = _shell_toggle_text()
@@ -3047,7 +3089,7 @@ func _script_approach(action: Dictionary) -> void:
 ## runs the same toggle a player tap would.
 func _script_press(action: Dictionary) -> void:
 	var button_name := str(action["button"])
-	_tutorial_select(GS.CharacterId.CAT if button_name == "pounce" else GS.CharacterId.TORTOISE)
+	_tutorial_select(GS.CharacterId.CAT if button_name in ["pounce", "jump"] else GS.CharacterId.TORTOISE)
 	var button := _tutorial_button(button_name)
 	if button == null or not button.is_visible_in_tree():
 		push_error("Tutorial button %s is not on screen" % button_name)
@@ -3063,6 +3105,9 @@ func _script_press(action: Dictionary) -> void:
 			# The joystick's Special button pounces at once; the tap UI first shows targets.
 			if not _mobile_controls_enabled:
 				_toggle_pounce_mode()
+		"jump":
+			if not _mobile_controls_enabled:
+				_toggle_pounce_mode(true)
 	await get_tree().create_timer(0.5).timeout
 	_tutorial_overlay.clear_highlight()
 
@@ -3073,6 +3118,8 @@ func _tutorial_button(name: String) -> Button:
 			return _mobile_special_button if _mobile_controls_enabled else _shell_button
 		"pounce":
 			return _mobile_special_button if _mobile_controls_enabled else _pounce_button
+		"jump":
+			return _mobile_jump_button if _mobile_controls_enabled else _jump_button
 	return null
 
 

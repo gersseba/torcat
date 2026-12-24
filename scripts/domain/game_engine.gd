@@ -43,7 +43,7 @@ func can_pounce(state, target: Vector2i) -> bool:
 	if not (
 		not state.game_over and not state.victory and state.cat.alive
 		and state.pounce_enabled and state.is_character_controllable(GS.CharacterId.CAT)
-		and state.cat_pounces_remaining > 0
+		and (state.cat_pounces_remaining > 0 or not state.enemies_by_pos.has(target))
 		and _is_within_bounds(target, state.width, state.height)
 		and distance >= 1 and distance <= POUNCE_RANGE
 		and target != state.player.position and not state.is_blocked(target)
@@ -85,8 +85,8 @@ func pounce(state, target: Vector2i):
 		invalid.last_event = "Cannot pounce there."
 		return invalid
 	var next = state.duplicate_state()
-	next.cat_pounces_remaining -= 1
 	if next.enemies_by_pos.has(target):
+		next.cat_pounces_remaining -= 1
 		var delta: Vector2i = target - next.cat.position
 		var direction := Vector2i(signi(delta.x), signi(delta.y))
 		var landing := target - direction

@@ -127,8 +127,6 @@ func _test_chapter_content() -> void:
 	_check(not ch2.cat_present and ch2.shell_charge_enabled and ch2.shell_power == 0, "Chapter 2 introduces shells without the cat")
 	var ch3 = _factory.create_world("chapter_3_rocky_pass")
 	_check(ch3.cat_present and not ch3.cat_in_party and ch3.pounce_enabled and ch3.cat_can_carry, "Chapter 3 strands the cat until it is rescued and lets it carry shells")
-	var ledge_shell := _find_shell(ch3, "nook_shell")
-	_check(ledge_shell != Vector2i(-1, -1) and _engine.find_path(ch3, ch3.player.position, ledge_shell).is_empty(), "Chapter 3 hints at an unreachable shell")
 	var ch4 = _factory.create_world("chapter_4_cliffs")
 	_check(ch4.cat_in_party and ch4.cat_can_climb and ch4.cat_can_carry, "Chapter 4 teaches climbing and carrying")
 	var ch5 = _factory.create_world("chapter_5_summit")

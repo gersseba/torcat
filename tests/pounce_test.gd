@@ -61,14 +61,17 @@ func _run() -> void:
 	_check(not engine.can_pounce(state, origin + Vector2i.RIGHT), "Cannot land on blocker")
 	_check(engine.can_pounce(state, origin + Vector2i.RIGHT * 2), "Can jump across a blocked tile and elevation")
 	var jumped = engine.pounce(state, origin + Vector2i.RIGHT * 2)
-	_check(jumped.cat.position == origin + Vector2i.RIGHT * 2 and jumped.cat_pounces_remaining == 2, "Jump must land and consume one use")
+	_check(jumped.cat.position == origin + Vector2i.RIGHT * 2 and jumped.cat_pounces_remaining == 3, "Jumping to an empty tile is free")
 	var after_move = engine.move(jumped, ENGINE.Direction.DOWN, GS.CharacterId.CAT)
-	_check(after_move.cat_pounces_remaining == 2, "Normal moves must preserve remaining uses")
+	_check(after_move.cat_pounces_remaining == 3, "Normal moves must preserve remaining uses")
 	_check(state.cat.position == origin and state.cat_pounces_remaining == 3, "Pounce must not mutate original state")
 	var invalid = engine.pounce(state, origin + Vector2i(3, 3))
 	_check(invalid.cat_pounces_remaining == 3 and invalid.last_event.contains("Cannot"), "Invalid pounce must not consume use")
 	state.cat_pounces_remaining = 0
-	_check(not engine.can_pounce(state, origin + Vector2i.UP), "Zero uses prevents pouncing")
+	_check(engine.can_pounce(state, origin + Vector2i.UP), "Jumping still works with zero pounces")
+	state.enemies_by_pos[origin + Vector2i.UP] = GS.Enemy.new("guard", origin + Vector2i.UP, 5)
+	_check(not engine.can_pounce(state, origin + Vector2i.UP), "Zero uses prevents pouncing on enemies")
+	state.enemies_by_pos.clear()
 	state.cat_pounces_remaining = 3
 	state.cat.alive = false
 	_check(not engine.can_pounce(state, origin + Vector2i.UP), "Defeated cat cannot pounce")
@@ -107,7 +110,7 @@ func _run() -> void:
 	state.items_by_pos[target] = GS.Item.new("item", target, 2, "fish")
 	var item_result = engine.pounce(state, target)
 	_check(item_result.cat.power == 6 and not item_result.items_by_pos.has(target), "Landing must collect item")
-	_check(item_result.cat_pounces_remaining == state.cat_pounces_remaining - 1, "Cat food must not restore a Pounce")
+	_check(item_result.cat_pounces_remaining == state.cat_pounces_remaining, "Cat food must not restore a Pounce")
 	state.items_by_pos[target] = GS.Item.new("salad", target, 2)
 	item_result = engine.pounce(state, target)
 	_check(item_result.cat.power == 4 and item_result.items_by_pos.has(target), "Pouncing on tortoise food leaves it in place")
@@ -152,17 +155,17 @@ func _run() -> void:
 	for direction in ["north", "east", "south", "west"]:
 		_check(cat.sprite_frames.has_animation("pounce_%s" % direction), "Pounce must have directional animation")
 	_check(screen._pounce_button.visible and screen._pounce_button.text == "Pounce 3/3", "Cat must have visible use count")
-	screen._toggle_pounce_mode()
+	screen._toggle_pounce_mode(true)
 	_check(screen._pounce_targets.size() == 23 and not screen._pounce_targets.has(Vector2i(1, 1))
 		and screen._pounce_targets.has(origin + Vector2i(2, -1))
-		and screen._pounce_button.text == "Cancel pounce", "Pounce mode must highlight the 5x5 destinations but omit occupied tiles")
+		and screen._jump_button.text == "Cancel", "Pounce mode must highlight the 5x5 destinations but omit occupied tiles")
 	screen._handle_board_click(_screen_position(screen, origin + Vector2i(3, 0)))
 	_check(screen._state.cat_pounces_remaining == 3 and screen._pounce_mode, "Invalid target must not spend a use")
 	screen._handle_board_click(_screen_position(screen, target))
 	_check(screen._preview_target == target and screen._state.cat_pounces_remaining == 3, "First tap previews without spending")
-	screen._toggle_pounce_mode()
+	screen._toggle_pounce_mode(true)
 	_check(not screen._pounce_mode and screen._state.cat_pounces_remaining == 3, "Cancelling must not spend a use")
-	screen._toggle_pounce_mode()
+	screen._toggle_pounce_mode(true)
 	screen._select_character(GS.CharacterId.TORTOISE)
 	_check(not screen._pounce_mode and not screen._pounce_button.visible, "Switching characters cancels pounce")
 	screen._select_character(GS.CharacterId.CAT)
@@ -182,7 +185,7 @@ func _run() -> void:
 	_check(cat.position.is_equal_approx(screen._tile_center_world(origin + Vector2i.DOWN)) and not screen._pounce_shadow.visible, "Adjacent enemy pounce must jump back to its retreat tile")
 	await create_timer(0.2).timeout
 	_check(is_equal_approx(screen._character_power_labels[GS.CharacterId.CAT].modulate.a, 1.0), "Power indicator must return after pounce")
-	screen._toggle_pounce_mode()
+	screen._toggle_pounce_mode(true)
 	var landing: Vector2i = screen._state.cat.position + Vector2i.RIGHT * 2
 	var zoom_before_jump := screen._board_camera.zoom
 	screen._handle_board_click(_screen_position(screen, landing))
@@ -191,21 +194,21 @@ func _run() -> void:
 	_check(screen._pounce_shadow.visible and screen._board_camera.zoom == zoom_before_jump,
 		"Movement-only Pounce must jump without a cinematic zoom")
 	await create_timer(0.7).timeout
-	_check(screen._state.cat.position == landing and screen._state.cat_pounces_remaining == 1, "Empty pounce must land through UI")
+	_check(screen._state.cat.position == landing and screen._state.cat_pounces_remaining == 2, "Jump must land through UI without spending a pounce")
 	screen._update_camera_target(true)
 	screen._board_camera.force_update_scroll()
 	await process_frame
-	_touch(screen._pounce_button.get_global_rect().get_center())
+	_touch(screen._jump_button.get_global_rect().get_center())
 	await process_frame
-	_check(screen._pounce_mode, "Touching the pounce button must enter targeting")
+	_check(screen._pounce_mode, "Touching the jump button must enter targeting")
 	var touch_target := landing + Vector2i(-2, 2)
 	_touch(_screen_position(screen, touch_target))
 	await process_frame
-	_check(screen._preview_target == touch_target and screen._state.cat_pounces_remaining == 1, "Touch must preview the pounce")
+	_check(screen._preview_target == touch_target and screen._state.cat_pounces_remaining == 2, "Touch must preview the jump")
 	_touch(_screen_position(screen, touch_target))
 	await create_timer(0.9).timeout
-	_check(screen._state.cat.position == touch_target and screen._state.cat_pounces_remaining == 0, "Touch must confirm and consume the final use")
-	_check(screen._pounce_button.disabled and screen._pounce_button.text == "Pounce 0/3", "Button must show depleted uses")
+	_check(screen._state.cat.position == touch_target and screen._state.cat_pounces_remaining == 2, "Touch must confirm the jump without spending a pounce")
+	_check(not screen._pounce_button.disabled and screen._pounce_button.text == "Pounce 2/3", "Button must show remaining pounces")
 	screen._state.player.position = screen._state.cat.position
 	screen._state.selected_character_id = GS.CharacterId.TORTOISE
 	screen._render_state()

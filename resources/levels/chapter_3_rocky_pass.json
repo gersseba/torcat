@@ -24,7 +24,7 @@
       "y": 10
     },
     "catPower": 5,
-    "catPounces": 5,
+    "catPounces": 3,
     "catStatus": "stranded"
   },
   "events": [
@@ -100,16 +100,16 @@
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "You saved me! I'm not good with spikes... but I can Pounce!",
-            "de": "Du hast mich gerettet! Mit Stacheln kann ich nicht ... aber ich kann springen!"
+            "en": "You saved me! I can Jump anywhere within two tiles, as often as I like. My Pounce is limited to three uses.",
+            "de": "Du hast mich gerettet! Ich kann beliebig oft bis zu zwei Felder weit springen. Meine Angriffssprünge sind auf drei begrenzt."
           }
         },
         {
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "I leap up to two tiles and knock the strength out of anyone—even across ledges.",
-            "de": "Ich springe bis zu zwei Felder weit und schwäche jeden – sogar über Felskanten."
+            "en": "A Jump takes me up ledges you can't climb. A Pounce knocks my strength off an enemy.",
+            "de": "Mit einem Sprung komme ich auf Felsen, auf die du nicht klettern kannst. Ein Angriffssprung nimmt einem Gegner meine Kraft."
           }
         },
         {
@@ -125,16 +125,16 @@
           "type": "say",
           "speaker": "tortoise",
           "text": {
-            "en": "A shell charm on that high ledge... I can never climb up there.",
-            "de": "Ein Panzer-Amulett auf dem hohen Felsvorsprung ... da komme ich nie hinauf."
+            "en": "There's a high ledge up there with food and little mice...",
+            "de": "Dort oben ist ein hoher Felsvorsprung mit Futter und kleinen Mäusen ..."
           }
         },
         {
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "But I can! Those mice up there look weak enough for me to beat.",
-            "de": "Aber ich schon! Die Mäuse dort oben sehen schwach genug für mich aus."
+            "en": "I'll Jump up and beat them to grow stronger. Then I'm worth a lot more as a Pounce!",
+            "de": "Ich springe hinauf und besiege sie, um stärker zu werden. Dann ist mein Angriffssprung viel mehr wert!"
           }
         },
         {
@@ -150,23 +150,23 @@
           "type": "say",
           "speaker": "tortoise",
           "text": {
-            "en": "And that giant goose blocks the way to the flag. I can't beat it alone.",
-            "de": "Und diese riesige Gans versperrt den Weg zur Fahne. Allein schaffe ich sie nicht."
+            "en": "That giant goose blocks the way to the flag. I can't beat it alone.",
+            "de": "Die riesige Gans versperrt den Weg zur Fahne. Allein schaffe ich sie nicht."
           }
         },
         {
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "Then it's a team job: I'll weaken it with Pounces, and you finish it!",
-            "de": "Dann ist es Teamarbeit: Ich schwäche sie mit Sprüngen und du erledigst sie!"
+            "en": "Get strong first, then Pounce the goose up to three times. After that you can finish it!",
+            "de": "Erst stark werden, dann die Gans bis zu dreimal anspringen. Danach kannst du sie erledigen!"
           }
         },
         {
           "type": "message",
           "text": {
-            "en": "Mission: level up the cat on the high ledge and carry its shell charm to the tortoise. Then Pounce the giant goose until the tortoise can defeat it, and reach the flag.",
-            "de": "Mission: Mache die Katze auf dem hohen Felsvorsprung stärker und bringe das Panzer-Amulett zur Schildkröte. Springe dann die riesige Gans an, bis die Schildkröte sie besiegen kann, und erreiche die Fahne."
+            "en": "Mission: Jump up to the ledge and level up the cat on the mice. Then Pounce the giant goose (3 uses) until the tortoise can defeat it, and reach the flag.",
+            "de": "Mission: Spring auf den Felsvorsprung und stärke die Katze an den Mäusen. Greife dann die riesige Gans an (3 Mal), bis die Schildkröte sie besiegen kann, und erreiche die Fahne."
           }
         },
         {
@@ -208,8 +208,8 @@
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "That ledge is too steep to climb. Time for a Pounce!",
-            "de": "Diese Kante ist zu steil zum Klettern. Zeit für einen Sprung!"
+            "en": "That ledge is too steep to climb. Time for a Jump!",
+            "de": "Der Felsvorsprung ist zu steil zum Klettern. Zeit für einen Sprung!"
           }
         },
         {
@@ -228,7 +228,7 @@
         },
         {
           "type": "press",
-          "button": "pounce"
+          "button": "jump"
         },
         {
           "type": "pounce",
@@ -246,15 +246,15 @@
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "Made it! A Pounce leaps up to two tiles, even up a ledge.",
-            "de": "Geschafft! Ein Sprung reicht bis zu zwei Felder weit, sogar eine Kante hinauf."
+            "en": "Made it! A Jump covers up to two tiles, even up a ledge, and it's free.",
+            "de": "Geschafft! Ein Sprung geht bis zu zwei Felder weit, auch auf einen Felsen, und kostet nichts."
           }
         },
         {
           "type": "message",
           "text": {
-            "en": "Tap Pounce, then tap a highlighted tile twice to leap. Pounces refill every level.",
-            "de": "Tippe auf Sprung und dann zweimal auf ein markiertes Feld, um zu springen. Sprünge füllen sich in jedem Level wieder auf."
+            "en": "Tap Jump, then tap a highlighted tile twice to leap. Jumps are unlimited.",
+            "de": "Tippe auf Sprung und dann zweimal auf ein markiertes Feld. Sprünge sind unbegrenzt."
           }
         },
         {
@@ -348,54 +348,8 @@
         {
           "type": "message",
           "text": {
-            "en": "Pounce on a strong enemy to cut its power by the cat's power, then attack to finish it.",
-            "de": "Springe einen starken Gegner an, um seine Kraft um die Kraft der Katze zu senken, und greife dann an, um ihn zu besiegen."
-          }
-        },
-        {
-          "type": "camera_reset",
-          "duration": 0.6
-        }
-      ]
-    },
-    {
-      "id": "ledge_shells_found",
-      "trigger": {
-        "type": "enter_tile",
-        "character": "cat",
-        "interrupt_walk": true,
-        "area": {
-          "x": 14,
-          "y": 1,
-          "w": 4,
-          "h": 3
-        }
-      },
-      "requires": {
-        "shell_items": [
-          "nook_shell"
-        ]
-      },
-      "actions": [
-        {
-          "type": "camera",
-          "zoom": 1.7,
-          "duration": 0.7,
-          "actor": "cat"
-        },
-        {
-          "type": "say",
-          "speaker": "cat",
-          "text": {
-            "en": "Got one! I can carry a shell charm and hand it over when I stand next to you.",
-            "de": "Hab eins! Ich kann ein Panzer-Amulett tragen und es dir geben, wenn ich neben dir stehe."
-          }
-        },
-        {
-          "type": "message",
-          "text": {
-            "en": "Pick up a shell charm with the cat, then pounce back and stand next to the tortoise.",
-            "de": "Hole ein Panzer-Amulett mit der Katze, springe zurück und stelle dich neben die Schildkröte."
+            "en": "Pounce on a strong enemy to cut its power by the cat's power, then attack to finish it. Pounces are limited.",
+            "de": "Springe einen starken Gegner an, um seine Kraft um die Kraft der Katze zu senken, und greife dann an. Angriffssprünge sind begrenzt."
           }
         },
         {
@@ -450,15 +404,15 @@
           "type": "say",
           "speaker": "cat",
           "text": {
-            "en": "Each Pounce chips away at its strength. Pounce it until you can win, then charge!",
-            "de": "Jeder Sprung zieht meine Kraft von ihrer Stärke ab. Spring sie an, bis du gewinnen kannst, und dann stürm los!"
+            "en": "Each Pounce chips away at its strength, so level up first! Then Pounce it until you can win.",
+            "de": "Jeder Angriffssprung schwächt sie, also werde erst stärker! Dann spring sie an, bis du gewinnen kannst."
           }
         },
         {
           "type": "message",
           "text": {
-            "en": "Pounce the goose with the cat, then Shell Charge it with the tortoise. Pounces are limited, so collect every power-up first.",
-            "de": "Springe die Gans mit der Katze an und greife sie dann mit der Schildkröte per Panzerstoß an. Sprünge sind begrenzt, sammle also zuerst alle Verstärkungen."
+            "en": "Pounce the goose with the cat (3 uses), then attack it with the tortoise. Collect every power-up first.",
+            "de": "Greife die Gans mit der Katze an (3 Mal) und dann mit der Schildkröte. Sammle vorher alle Power-ups."
           }
         },
         {

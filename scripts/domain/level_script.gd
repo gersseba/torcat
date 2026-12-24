@@ -24,7 +24,7 @@ const ACTION_TYPES := [
 ]
 ## Actions that run the real game rules; only valid inside tutorial events.
 const TUTORIAL_ACTION_TYPES := ["walk_to", "approach", "press", "attack", "pounce"]
-const TUTORIAL_BUTTONS := ["shell", "pounce"]
+const TUTORIAL_BUTTONS := ["shell", "pounce", "jump"]
 const REQUIREMENT_KEYS := ["enemies_alive", "shell_items", "events_not_fired"]
 ## Actions that only change the GameState; shared by the gameplay runner and headless solvers.
 const STATE_ACTION_TYPES := ["spawn_enemy", "remove_enemy", "set_tile", "join_party"]
