@@ -13,8 +13,8 @@
   },
   "initialState": {
     "tortoise": {
-      "x": 2,
-      "y": 4
+      "x": 1,
+      "y": 11
     },
     "tortoisePower": 3,
     "catStatus": "absent"
@@ -55,6 +55,64 @@
       ]
     },
     {
+      "id": "ridge_goose_too_strong",
+      "requires": {
+        "enemies_alive": [
+          "ridge_goose"
+        ],
+        "shell_items": [
+          "first_shell"
+        ]
+      },
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "area": {
+          "x": 13,
+          "y": 11,
+          "w": 1,
+          "h": 1
+        }
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.8,
+          "actor": "enemy:ridge_goose"
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "That goose is far too strong for me. Even after the little ones I can't get past it...",
+            "de": "Diese Gans ist viel zu stark für mich. Selbst nach den Kleinen komme ich nicht an ihm vorbei ..."
+          }
+        },
+        {
+          "type": "camera",
+          "zoom": 1.0,
+          "duration": 1.2,
+          "position": {
+            "x": 14,
+            "y": 15
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "But I saw a shell charm down in the glade. That might be my chance.",
+            "de": "Aber unten auf der Lichtung lag ein Panzer-Amulett. Das könnte meine Chance sein."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.8
+        }
+      ]
+    },
+    {
       "id": "shell_charge_tutorial",
       "tutorial": true,
       "trigger": {
@@ -62,15 +120,15 @@
         "character": "tortoise",
         "interrupt_walk": true,
         "area": {
-          "x": 11,
-          "y": 2,
-          "w": 5,
-          "h": 5
+          "x": 15,
+          "y": 11,
+          "w": 1,
+          "h": 1
         }
       },
       "requires": {
         "enemies_alive": [
-          "field_hedgehog"
+          "ridge_goose"
         ],
         "shell_items": [
           "first_shell"
@@ -79,7 +137,7 @@
       "actions": [
         {
           "type": "camera",
-          "actor": "enemy:field_hedgehog",
+          "actor": "enemy:ridge_goose",
           "zoom": 1.7,
           "duration": 0.9
         },
@@ -87,15 +145,15 @@
           "type": "say",
           "speaker": "tortoise",
           "text": {
-            "en": "That hedgehog is too strong for me. I need to think of something...",
-            "de": "Dieser Igel ist zu stark für mich. Ich muss mir etwas einfallen lassen ..."
+            "en": "That goose is too strong for me. I need to think of something...",
+            "de": "Diese Gans ist zu stark für mich. Ich muss mir etwas einfallen lassen ..."
           }
         },
         {
           "type": "camera",
           "position": {
-            "x": 4,
-            "y": 2
+            "x": 14,
+            "y": 15
           },
           "zoom": 1.5,
           "duration": 1.1
@@ -112,8 +170,8 @@
           "type": "walk_to",
           "actor": "tortoise",
           "position": {
-            "x": 4,
-            "y": 2
+            "x": 14,
+            "y": 15
           }
         },
         {
@@ -123,7 +181,7 @@
         {
           "type": "approach",
           "actor": "tortoise",
-          "target": "enemy:field_hedgehog"
+          "target": "enemy:ridge_goose"
         },
         {
           "type": "camera",
@@ -146,7 +204,7 @@
         {
           "type": "attack",
           "actor": "tortoise",
-          "target": "enemy:field_hedgehog"
+          "target": "enemy:ridge_goose"
         },
         {
           "type": "wait",
@@ -184,8 +242,8 @@
         "type": "enter_tile",
         "character": "tortoise",
         "position": {
-          "x": 4,
-          "y": 2
+          "x": 14,
+          "y": 15
         }
       },
       "actions": [
@@ -212,10 +270,10 @@
         "type": "enter_tile",
         "character": "tortoise",
         "area": {
-          "x": 11,
-          "y": 14,
-          "w": 4,
-          "h": 3
+          "x": 21,
+          "y": 8,
+          "w": 1,
+          "h": 2
         }
       },
       "actions": [
@@ -244,6 +302,64 @@
         {
           "type": "camera_reset",
           "duration": 0.6
+        }
+      ]
+    },
+    {
+      "id": "ridge_mouse_too_strong",
+      "requires": {
+        "enemies_alive": [
+          "ridge_mouse"
+        ],
+        "shell_items": [
+          "meadow_shell"
+        ]
+      },
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "area": {
+          "x": 19,
+          "y": 9,
+          "w": 1,
+          "h": 2
+        }
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.8,
+          "actor": "enemy:ridge_mouse"
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "That mouse is enormous. My bare shell won't do it.",
+            "de": "Diese Maus ist riesig. Mit meinem blanken Panzer schaffe ich sie nicht."
+          }
+        },
+        {
+          "type": "camera",
+          "zoom": 1.0,
+          "duration": 1.2,
+          "position": {
+            "x": 20,
+            "y": 2
+          }
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "There's another shell charm in that chamber. I'll fetch it first.",
+            "de": "In dieser Kammer liegt noch ein Panzer-Amulett. Das hole ich mir zuerst."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.8
         }
       ]
     },

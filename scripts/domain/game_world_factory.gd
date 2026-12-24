@@ -280,6 +280,11 @@ func _create_world_from_definition(source_definition: Dictionary):
 				)
 			"RESUPPLY":
 				state.resupply_points[position] = true
+			"GOAL":
+				if state.has_goal():
+					state.goal_cells.append(position)
+				else:
+					state.goal_pos = position
 			_:
 				pass
 

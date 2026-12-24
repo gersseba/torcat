@@ -192,6 +192,10 @@ var items_by_pos: Dictionary = {}
 var shell_items_by_pos: Dictionary = {}
 var lootables_by_pos: Dictionary = {}
 var resupply_points: Dictionary = {}
+## Reaching this tile with the tortoise wins; (-1, -1) means "defeat every enemy".
+var goal_pos := Vector2i(-1, -1)
+## Extra tiles that also end the level, besides goal_pos.
+var goal_cells: Array[Vector2i] = []
 var traversable_edges: Array = []
 var blockers_by_pos: Dictionary = {}
 var decorations_by_pos: Dictionary = {}
@@ -240,6 +244,14 @@ func with_character_state(character_id: CharacterId, next_state: PlayerState):
 	return next
 
 
+func has_goal() -> bool:
+	return goal_pos != Vector2i(-1, -1)
+
+
+func is_goal(position: Vector2i) -> bool:
+	return has_goal() and (position == goal_pos or goal_cells.has(position))
+
+
 func duplicate_state():
 	var next = self.get_script().new(width, height, player.copy_state(), cat.copy_state())
 	next.tile_cells = _copy_ref_dictionary(tile_cells)
@@ -249,6 +261,8 @@ func duplicate_state():
 	next.shell_items_by_pos = _copy_ref_dictionary(shell_items_by_pos)
 	next.lootables_by_pos = _copy_ref_dictionary(lootables_by_pos)
 	next.resupply_points = resupply_points.duplicate(true)
+	next.goal_pos = goal_pos
+	next.goal_cells = goal_cells.duplicate()
 	next.traversable_edges = _copy_ref_array(traversable_edges)
 	next.cat_pounces_remaining = cat_pounces_remaining
 	next.cat_pounces_max = cat_pounces_max

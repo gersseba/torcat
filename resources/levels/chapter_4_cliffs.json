@@ -209,6 +209,13 @@
           }
         },
         {
+          "type": "message",
+          "text": {
+            "en": "The snake guards the stairs to the flag. Collect every charm and snack, Pounce it down, then Shell Charge it!",
+            "de": "Die Schlange bewacht die Treppe zur Fahne. Sammle alle Amulette und Snacks, schwäche sie mit Sprüngen und stürme dann mit dem Panzer los!"
+          }
+        },
+        {
           "type": "camera_reset",
           "duration": 0.6
         }
@@ -239,47 +246,6 @@
           "text": {
             "en": "Those quills again... I can't beat it alone. A pounce first, then I'll finish it off!",
             "de": "Schon wieder Stacheln ... allein schaffe ich den nicht. Erst ein Sprung, dann erledige ich ihn!"
-          }
-        },
-        {
-          "type": "camera_reset",
-          "duration": 0.6
-        }
-      ]
-    },
-    {
-      "id": "champion_seen",
-      "trigger": {
-        "type": "enter_tile",
-        "character": "tortoise",
-        "area": {
-          "x": 37,
-          "y": 10,
-          "w": 3,
-          "h": 7
-        }
-      },
-      "actions": [
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.8,
-          "actor": "enemy:mouse_champion"
-        },
-        {
-          "type": "say",
-          "speaker": "enemy:mouse_champion",
-          "text": {
-            "en": "I am the champion of all mice! The badger himself gave me this sword!",
-            "de": "Ich bin der Champion aller Mäuse! Der Dachs persönlich gab mir dieses Schwert!"
-          }
-        },
-        {
-          "type": "say",
-          "speaker": "cat",
-          "text": {
-            "en": "Pounce first, shell second?",
-            "de": "Erst springen, dann Panzer?"
           }
         },
         {

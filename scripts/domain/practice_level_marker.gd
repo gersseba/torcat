@@ -1,7 +1,7 @@
 @tool
 extends Sprite2D
 
-@export_enum("TORTOISE", "CAT", "ENEMY", "ITEM", "SHELL_ITEM", "LOOT", "RESUPPLY", "STAIRS", "RAMP") var kind: String = "ENEMY":
+@export_enum("TORTOISE", "CAT", "ENEMY", "ITEM", "SHELL_ITEM", "LOOT", "RESUPPLY", "GOAL", "STAIRS", "RAMP") var kind: String = "ENEMY":
 	set(value):
 		kind = value
 		_refresh_preview()
@@ -62,8 +62,8 @@ func _draw() -> void:
 		return
 	if kind in ["STAIRS", "RAMP"]:
 		draw_line(Vector2.ZERO, Vector2(DIRECTIONS[edge_direction]) * 18.0, Color.GOLD, 3.0)
-	elif kind == "RESUPPLY":
-		draw_string(ThemeDB.fallback_font, Vector2(-30, 8), "Resupply")
+	elif kind in ["RESUPPLY", "GOAL"]:
+		draw_string(ThemeDB.fallback_font, Vector2(-30, 8), kind.capitalize())
 	else:
 		draw_string_outline(ThemeDB.fallback_font, Vector2(-12, -16), str(power), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 5, Color.BLACK)
 		draw_string(ThemeDB.fallback_font, Vector2(-12, -16), str(power), HORIZONTAL_ALIGNMENT_LEFT, -1, 18)

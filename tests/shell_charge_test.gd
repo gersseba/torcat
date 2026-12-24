@@ -143,9 +143,7 @@ func _run() -> void:
 	screen._select_character(GS.CharacterId.CAT)
 	_check(screen._shell_mode and screen._shell_effect.armed and not screen._shell_button.visible, "Switching preserves the tortoise's charge")
 	screen._select_character(GS.CharacterId.TORTOISE)
-	_touch(_screen_position(screen, distant))
-	await process_frame
-	_check(screen._preview_target == distant and screen._state.shell_power == 6, "Normal attack preview can approach a distant enemy without spending shell")
+	_check(screen._state.shell_power == 6, "Shell reserve is untouched until the attack tap")
 	var normal_zoom := screen._board_camera.zoom
 	var normal_offset := screen._board_camera.offset
 	_touch(_screen_position(screen, distant))

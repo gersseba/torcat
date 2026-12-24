@@ -126,8 +126,8 @@ func _test_chapter_content() -> void:
 	var ch2 = _factory.create_world("chapter_2_foothills")
 	_check(not ch2.cat_present and ch2.shell_charge_enabled and ch2.shell_power == 0, "Chapter 2 introduces shells without the cat")
 	var ch3 = _factory.create_world("chapter_3_rocky_pass")
-	_check(ch3.cat_present and not ch3.cat_in_party and ch3.pounce_enabled and not ch3.cat_can_carry, "Chapter 3 strands the cat until it is rescued")
-	var ledge_shell := _find_shell(ch3, "ledge_shell")
+	_check(ch3.cat_present and not ch3.cat_in_party and ch3.pounce_enabled and ch3.cat_can_carry, "Chapter 3 strands the cat until it is rescued and lets it carry shells")
+	var ledge_shell := _find_shell(ch3, "nook_shell")
 	_check(ledge_shell != Vector2i(-1, -1) and _engine.find_path(ch3, ch3.player.position, ledge_shell).is_empty(), "Chapter 3 hints at an unreachable shell")
 	var ch4 = _factory.create_world("chapter_4_cliffs")
 	_check(ch4.cat_in_party and ch4.cat_can_climb and ch4.cat_can_carry, "Chapter 4 teaches climbing and carrying")
@@ -182,6 +182,16 @@ func _test_engine_features() -> void:
 	_check(not _engine.can_pounce(state, Vector2i(3, 1)), "An absent cat cannot pounce")
 	LS.apply_state_action(state, {"type": "join_party", "character": "cat"})
 	_check(state.cat_present and state.cat_in_party and state.is_character_controllable(GS.CharacterId.CAT), "join_party makes the cat controllable")
+
+	var goal_state = _flat_state(4, 1)
+	goal_state.player.position = Vector2i(0, 0)
+	goal_state.cat.position = Vector2i(0, 0)
+	goal_state.goal_pos = Vector2i(3, 0)
+	goal_state.enemies_by_pos[Vector2i(1, 0)] = GS.Enemy.new("guard", Vector2i(1, 0), 1)
+	var cleared = _engine.move_along_path(goal_state, [Vector2i(0, 0), Vector2i(1, 0)])
+	_check(not cleared.victory and cleared.enemies_by_pos.is_empty(), "Defeating every enemy does not clear a stage that has a goal")
+	var arrived = _engine.move_along_path(cleared, _engine.find_path(cleared, cleared.player.position, Vector2i(3, 0)))
+	_check(arrived.victory, "Reaching the goal clears the stage")
 
 	var cliff = _flat_state(4, 1)
 	cliff.player.position = Vector2i(0, 0)
@@ -246,6 +256,19 @@ func _test_solvability() -> void:
 	for entry in required:
 		var result := _solve(entry[0], entry[1])
 		_check(not result["won"] and result["exhausted"], "%s must require %s (won=%s, nodes=%d)" % [entry[0], entry[2], str(result["won"]), result["nodes"]])
+	for food in ["dandelion", "daisy"]:
+		var skip_food := func(state) -> void:
+			for pos in state.items_by_pos.keys():
+				if state.items_by_pos[pos].asset_key == food:
+					state.items_by_pos.erase(pos)
+		var skipped := _solve("chapter_1_meadow", {}, true, skip_food)
+		_check(not skipped["won"] and skipped["exhausted"], "chapter_1_meadow must require the %s fields (won=%s)" % [food, str(skipped["won"])])
+	var skip_loot := func(state) -> void:
+		for pos in state.lootables_by_pos.keys():
+			if pos.x >= 20:
+				state.lootables_by_pos.erase(pos)
+	var skipped_loot := _solve("chapter_1_meadow", {}, true, skip_loot)
+	_check(not skipped_loot["won"] and skipped_loot["exhausted"], "chapter_1_meadow must require the hollow loot")
 
 
 func _test_level_select(app_state: Node) -> void:
@@ -445,6 +468,11 @@ func _greedy_closure(state, fired: Dictionary) -> Array:
 				break
 		if progressed:
 			continue
+		if state.has_goal() and parents.has(state.goal_pos):
+			var goal_result := _walk(state, fired, GS.CharacterId.TORTOISE, parents, state.goal_pos)
+			state = goal_result[0]
+			fired = goal_result[1]
+			break
 		for enemy_pos in state.enemies_by_pos:
 			if state.enemies_by_pos[enemy_pos].power > state.player.power:
 				continue
@@ -457,12 +485,37 @@ func _greedy_closure(state, fired: Dictionary) -> Array:
 				fired = result[1]
 				progressed = true
 				break
+		if progressed or not state.cat_in_party or not state.cat.alive:
+			continue
+		# Cat-only fights and food never compete with the tortoise, so taking them early is always safe.
+		var cat_parents := _reach(state, GS.CharacterId.CAT)
+		for target in _pickups(state, false) + state.enemies_by_pos.keys():
+			if target == state.cat.position or _stand_tile(state, parents, target, GS.CharacterId.TORTOISE) != Vector2i(-1, -1) or parents.has(target):
+				continue
+			if state.enemies_by_pos.has(target):
+				if state.enemies_by_pos[target].power > state.cat.power:
+					continue
+				var cat_stand := _stand_tile(state, cat_parents, target, GS.CharacterId.CAT)
+				if cat_stand != Vector2i(-1, -1):
+					var cat_fight := _attack(state, fired, GS.CharacterId.CAT, cat_parents, cat_stand, target)
+					state = cat_fight[0]
+					fired = cat_fight[1]
+					progressed = true
+					break
+			elif _pickup_reachable(state, cat_parents, target, GS.CharacterId.CAT):
+				var cat_walk := _walk(state, fired, GS.CharacterId.CAT, cat_parents, target)
+				state = cat_walk[0]
+				fired = cat_walk[1]
+				progressed = true
+				break
 	return [state, fired]
 
 
 func _branch_options(state, fired: Dictionary) -> Array:
 	var options: Array = []
 	var tortoise_parents := _reach(state, GS.CharacterId.TORTOISE)
+	if state.has_goal() and tortoise_parents.has(state.goal_pos):
+		return [_walk(state, fired, GS.CharacterId.TORTOISE, tortoise_parents, state.goal_pos)]
 	if not _greedy:
 		for target in _pickups(state, true):
 			if _pickup_reachable(state, tortoise_parents, target, GS.CharacterId.TORTOISE):
@@ -480,6 +533,13 @@ func _branch_options(state, fired: Dictionary) -> Array:
 				var walked := _walk(state, fired, GS.CharacterId.TORTOISE, tortoise_parents, stand)
 				if _engine.can_shell_charge(walked[0], enemy_pos):
 					options.append(_transition(walked[0], _engine.shell_charge(walked[0], enemy_pos), walked[1], {}))
+	if state.pounce_enabled and state.cat.alive and state.cat_pounces_remaining > 0:
+		for enemy_pos in state.enemies_by_pos:
+			var weakened = state.enemies_by_pos[enemy_pos]
+			if weakened.power > state.player.power and weakened.power <= state.player.power + state.shell_power + state.cat.power * state.cat_pounces_remaining:
+				var waiting_stand := _stand_tile(state, tortoise_parents, enemy_pos, GS.CharacterId.TORTOISE)
+				if waiting_stand != Vector2i(-1, -1) and waiting_stand != state.player.position:
+					options.append(_walk(state, fired, GS.CharacterId.TORTOISE, tortoise_parents, waiting_stand))
 	if state.cat_carried_shell > 0:
 		for neighbor in _engine._cardinal_neighbors(state.cat.position):
 			if tortoise_parents.has(neighbor):
@@ -494,6 +554,34 @@ func _branch_options(state, fired: Dictionary) -> Array:
 			if cat_parents.has(neighbor):
 				options.append(_walk(state, fired, GS.CharacterId.CAT, cat_parents, neighbor))
 				break
+	if state.pounce_enabled and state.cat_pounces_remaining > 0 and not _touches(tortoise_parents, state.cat.position):
+		# A cat that hopped onto an unreachable ledge pounces back down to the tortoise's side.
+		var returned := {}
+		for stand in cat_parents:
+			for direction in ENGINE.NAV.NEIGHBORS:
+				for distance in [1, 2]:
+					var landing: Vector2i = stand + direction * distance
+					if returned.has(landing) or not tortoise_parents.has(landing) or state.is_blocked(landing):
+						continue
+					var walked := _walk(state, fired, GS.CharacterId.CAT, cat_parents, stand)
+					if _engine.can_pounce(walked[0], landing):
+						returned[landing] = true
+						options.append(_transition(walked[0], _engine.pounce(walked[0], landing), walked[1], {GS.CharacterId.CAT: landing}))
+	if state.cat_can_carry and not state.shell_items_by_pos.is_empty() and state.pounce_enabled and state.cat_pounces_remaining > 0:
+		# A cat that carries shells walks to a launch tile and hops onto ledges the tortoise cannot reach.
+		var launched := {}
+		for stand in cat_parents:
+			for direction in ENGINE.NAV.NEIGHBORS:
+				for distance in [1, 2]:
+					var ledge: Vector2i = stand + direction * distance
+					if launched.has(ledge) or cat_parents.has(ledge) or tortoise_parents.has(ledge) or not state.tile_cells.has(ledge) or state.is_blocked(ledge):
+						continue
+					var walked := _walk(state, fired, GS.CharacterId.CAT, cat_parents, stand)
+					if _engine.can_pounce(walked[0], ledge):
+						launched[ledge] = true
+						var hopped = _engine.pounce(walked[0], ledge)
+						if _touches_any(_reach(hopped, GS.CharacterId.CAT), state.shell_items_by_pos.keys()):
+							options.append(_transition(walked[0], hopped, walked[1], {GS.CharacterId.CAT: ledge}))
 	for target in _pickups(state, false):
 		if _pickup_reachable(state, cat_parents, target, GS.CharacterId.CAT) and target != state.cat.position:
 			options.append(_walk(state, fired, GS.CharacterId.CAT, cat_parents, target))
@@ -526,9 +614,29 @@ func _branch_options(state, fired: Dictionary) -> Array:
 				var walked := _walk(state, fired, GS.CharacterId.CAT, cat_parents, stand)
 				if _engine.can_pounce(walked[0], target):
 					var arrived := {} if walked[0].enemies_by_pos.has(target) else {GS.CharacterId.CAT: target}
-					options.append(_transition(walked[0], _engine.pounce(walked[0], target), walked[1], arrived))
+					var pounced := _transition(walked[0], _engine.pounce(walked[0], target), walked[1], arrived)
+					var finishing_target = state.enemies_by_pos.get(target)
+					if finishing_target != null and finishing_target.power > state.player.power and finishing_target.power <= state.player.power + state.shell_power + state.cat.power * state.cat_pounces_remaining:
+						# Weakening an enemy the team can already overcome is the plan's goal; try it first.
+						options.push_front(pounced)
+					else:
+						options.append(pounced)
 					break
 	return options
+
+
+func _touches_any(parents: Dictionary, positions: Array) -> bool:
+	for position in positions:
+		if _touches(parents, position):
+			return true
+	return false
+
+
+func _touches(parents: Dictionary, position: Vector2i) -> bool:
+	for neighbor in _engine._cardinal_neighbors(position):
+		if parents.has(neighbor):
+			return true
+	return false
 
 
 func _pickups(state, include_shells: bool) -> Array:

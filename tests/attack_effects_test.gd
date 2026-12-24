@@ -192,11 +192,9 @@ func _test_shell_handoff() -> void:
 	var start := screen._tile_center_world(target)
 	var shell_click := screen._ground_layer.get_global_transform_with_canvas() * start
 	await screen._handle_board_click(shell_click)
-	_check(screen._state.shell_items_by_pos.has(target), "The first tap should only preview the pickup route")
-	await screen._handle_board_click(shell_click)
 	var cat := screen._character_sprites[hero] as AnimatedSprite2D
 	_check(screen._state.cat.position == Vector2i(2, 1) and screen._state.cat_carried_shell == 3
-		and not screen._state.shell_items_by_pos.has(target), "A confirmed pickup should stop beside the shell and collect it")
+		and not screen._state.shell_items_by_pos.has(target), "A single tap should stop beside the shell and collect it")
 	var pickup := rewards.get_node_or_null("ShellPickup") as Sprite2D
 	_check(pickup != null and pickup.position == start, "The pickup charm should start on its original tile")
 	if pickup != null:

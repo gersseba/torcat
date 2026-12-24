@@ -109,8 +109,8 @@
       },
       "duration": 8.0,
       "text": {
-        "en": "The cat stayed on the summit and guarded the nest in case a rat showed up or the badger came back.",
-        "de": "Die Katze blieb auf dem Gipfel und bewachte das Nest für den Fall, dass eine Ratte auftauchte oder der Dachs zurückkam."
+        "en": "The cat stayed on the summit and guarded the nest in case a mouse showed up or the badger came back.",
+        "de": "Die Katze blieb auf dem Gipfel und bewachte das Nest für den Fall, dass eine Maus auftauchte oder der Dachs zurückkam."
       },
       "image": "res://resources/assets/cutscenes/story_covered_nest.png"
     },

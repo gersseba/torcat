@@ -98,7 +98,7 @@ func pounce(state, target: Vector2i):
 		enemy.power = maxi(0, enemy.power - next.cat.power)
 		if enemy.power == 0:
 			next.enemies_by_pos.erase(target)
-			next.victory = next.enemies_by_pos.is_empty()
+			next.victory = not next.has_goal() and next.enemies_by_pos.is_empty()
 			next.last_event = "Cat pounced and defeated %s without gaining power." % enemy.id
 		else:
 			next.last_event = "Cat pounced on %s; enemy power is now %d." % [enemy.id, enemy.power]
@@ -241,6 +241,11 @@ func _apply_tile_rewards(state, position: Vector2i, character_id):
 		next.shell_items_by_pos.erase(position)
 		event_parts.append("Picked shell charm (+%d shell)." % item.power_bonus)
 
+	if character_id == GS.CharacterId.TORTOISE and next.is_goal(position) and next.player.alive and not next.victory:
+		next = next.duplicate_state()
+		next.victory = true
+		event_parts.append("Reached the goal. Stage cleared.")
+
 	if not event_parts.is_empty():
 		next.last_event = "%s %s" % [next.last_event, " ".join(event_parts)]
 	return next
@@ -349,7 +354,7 @@ func _apply_combat(state, position: Vector2i, character_id, attack_power: int = 
 			GS.PlayerState.new(actor.position, upgraded_power, actor.alive)
 		)
 		next.enemies_by_pos.erase(position)
-		next.victory = next.enemies_by_pos.is_empty()
+		next.victory = not next.has_goal() and next.enemies_by_pos.is_empty()
 		if next.victory:
 			next.last_event = "%s %s defeated %s; power is now %d. Stage cleared." % [state.last_event, _character_name(character_id), enemy.id, upgraded_power]
 		else:

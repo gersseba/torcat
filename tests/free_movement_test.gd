@@ -220,6 +220,16 @@ func _test_campaign_routes() -> void:
 				var cleared = state.duplicate_state()
 				cleared.enemies_by_pos.clear()
 				path = engine.find_attack_path(cleared, loot_pos)
+			if path.is_empty() and state.cat_present:
+				# Containers on a ledge are cat-only; the cat walks there once it has been rescued.
+				var rescued = state.duplicate_state()
+				rescued.enemies_by_pos.clear()
+				rescued.cat_in_party = true
+				for neighbor in engine._cardinal_neighbors(loot_pos):
+					rescued.cat.position = neighbor
+					path = engine.find_attack_path(rescued, loot_pos, GS.CharacterId.CAT)
+					if not path.is_empty():
+						break
 			_check(not path.is_empty(), "%s loot must have a reachable attack stand" % level_id)
 
 
@@ -486,22 +496,18 @@ func _test_screen() -> void:
 	screen._render_state()
 	var nearby := Vector2(1.6, 1.7)
 	_tap(screen, nearby, true)
-	_tap(screen, nearby, true)
 	await create_timer(0.3).timeout
-	_check(screen._state.player.world_position.is_equal_approx(nearby), "Two taps with minor finger movement must walk to the selected point")
+	_check(screen._state.player.world_position.is_equal_approx(nearby), "One tap must walk to the selected point")
 	var destination := Vector2(2.23, 2.77)
 	_tap(screen, destination)
-	_check(screen._free_preview[screen._free_preview.size() - 1].is_equal_approx(destination), "Touch preview must retain the exact point, not the tile center")
-	_tap(screen, destination + Vector2(0.1, -0.1))
 	await create_timer(0.1).timeout
 	_check(screen._character_sprites[GS.CharacterId.TORTOISE].animation == "walk_south-east", "Diagonal touch movement must play the matching diagonal animation")
 	await create_timer(1.5).timeout
-	_check(screen._state.player.world_position.is_equal_approx(destination), "Confirmed diagonal movement must end at the precise point")
+	_check(screen._state.player.world_position.is_equal_approx(destination), "Diagonal movement must end at the precise tapped point, not the tile center")
 	var sprite: AnimatedSprite2D = screen._character_sprites[GS.CharacterId.TORTOISE]
 	_check(sprite.position.is_equal_approx(destination * screen.TILE_SIZE), "Sprite and persistent position must agree")
 	screen._render_state()
 	_check(sprite.position.is_equal_approx(destination * screen.TILE_SIZE), "Rerender must not snap a free-positioned character")
-	_tap(screen, Vector2(4.4, 3.2))
 	_tap(screen, Vector2(4.4, 3.2))
 	await create_timer(0.25).timeout
 	_tap(screen, Vector2(4.4, 3.2))
@@ -517,17 +523,15 @@ func _test_screen() -> void:
 	screen._state.lootables_by_pos[loot_pos] = GS.LootableObject.new("cache", loot_pos, 2, "barrel")
 	screen._render_state()
 	_tap(screen, Vector2(3.5, 1.5))
-	_tap(screen, Vector2(3.5, 1.5))
 	await create_timer(0.2).timeout
 	_tap(screen, Vector2(3.5, 1.5))
 	await create_timer(0.1).timeout
 	_check(screen._state.lootables_by_pos.has(loot_pos) and screen._state.player.power == 5 and screen._moving_character_id == -1, "Stopping an attack approach must cancel the attack and preserve its loot")
 	_tap(screen, Vector2(3.5, 1.5))
-	_tap(screen, Vector2(3.5, 1.5))
 	await create_timer(0.8).timeout
 	_check(screen._state.lootables_by_pos.has(loot_pos) and sprite.position.is_equal_approx(Vector2(2.5, 1.5) * screen.TILE_SIZE), "Loot must remain until the adjacent attack animation completes")
 	await create_timer(1.8).timeout
-	_check(screen._state.lootables_by_pos.is_empty() and screen._state.player.power == 7, "Two taps must approach and attack loot through the real UI")
+	_check(screen._state.lootables_by_pos.is_empty() and screen._state.player.power == 7, "One tap must approach and attack loot through the real UI")
 	_check(screen._state.player.world_position == Vector2(2.5, 1.5), "Loot attacks finish at the adjacent center")
 
 	screen._state = _flat_state()

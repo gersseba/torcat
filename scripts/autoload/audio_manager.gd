@@ -27,7 +27,6 @@ const SFX := {
 	"move_step": "sfx_move_step.mp3",
 	"blocked": "sfx_blocked.mp3",
 	"pickup_resupply": "sfx_pickup_resupply.mp3",
-	"enemy_hit": "sfx_enemy_hit.mp3",
 	"level_complete": "sfx_level_complete.mp3",
 	"shell_windup": "sfx_shell_windup.wav",
 	"shell_impact": "sfx_shell_impact.wav",

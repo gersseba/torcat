@@ -14,11 +14,11 @@
   "initialState": {
     "tortoise": {
       "x": 1,
-      "y": 4
+      "y": 10
     },
     "tortoisePower": 2,
     "catStatus": "absent",
-    "lastEvent": "Tap a spot to preview a path, tap again to walk. Tap while walking to stop."
+    "lastEvent": "Tap a spot to walk there. Tap while walking to stop."
   },
   "events": [
     {
@@ -38,22 +38,60 @@
         {
           "type": "message",
           "text": {
-            "en": "Tap a spot to preview a path, tap again to walk. Tap while walking to stop. Tap a barrel twice to walk beside it and attack it for food.",
-            "de": "Tippe eine Stelle für eine Wegvorschau, erneut zum Laufen. Tippe unterwegs zum Anhalten. Tippe ein Fass zweimal an, um daneben zu laufen und es für Futter aufzubrechen."
+            "en": "Tap a spot to walk there. Tap while walking to stop. Tap a barrel to walk beside it and break it open for food. Reach the flag to clear the stage.",
+            "de": "Tippe eine Stelle an, um dorthin zu laufen. Tippe unterwegs zum Anhalten. Tippe ein Fass an, um daneben zu laufen und es für Futter aufzubrechen. Erreiche die Fahne, um die Stufe zu schaffen."
           }
         }
       ]
     },
     {
-      "id": "hedgehog_too_strong",
+      "id": "first_goose_too_strong",
       "trigger": {
         "type": "enter_tile",
         "character": "tortoise",
         "area": {
-          "x": 9,
-          "y": 8,
+          "x": 2,
+          "y": 9,
+          "w": 1,
+          "h": 3
+        }
+      },
+      "requires": {
+        "enemies_alive": [
+          "path_goose"
+        ]
+      },
+      "actions": [
+        {
+          "type": "camera",
+          "zoom": 1.6,
+          "duration": 0.8,
+          "actor": "enemy:path_goose"
+        },
+        {
+          "type": "say",
+          "speaker": "tortoise",
+          "text": {
+            "en": "That goose is far too strong for me. There must be a way around.",
+            "de": "Diese Gans ist viel zu stark für mich. Es muss einen Weg außen herum geben."
+          }
+        },
+        {
+          "type": "camera_reset",
+          "duration": 0.6
+        }
+      ]
+    },
+    {
+      "id": "goose_too_strong",
+      "trigger": {
+        "type": "enter_tile",
+        "character": "tortoise",
+        "area": {
+          "x": 16,
+          "y": 9,
           "w": 3,
-          "h": 5
+          "h": 3
         }
       },
       "actions": [
@@ -61,14 +99,14 @@
           "type": "camera",
           "zoom": 1.6,
           "duration": 0.8,
-          "actor": "enemy:crossing_hedgehog"
+          "actor": "enemy:crossing_goose"
         },
         {
           "type": "say",
           "speaker": "tortoise",
           "text": {
-            "en": "That hedgehog is far too strong for me. Not yet...",
-            "de": "Dieser Igel ist viel zu stark für mich. Noch nicht ..."
+            "en": "That goose is huge. I'm nowhere near strong enough yet...",
+            "de": "Diese Gans ist riesig. Ich bin noch lange nicht stark genug ..."
           }
         },
         {
@@ -92,7 +130,12 @@
           "type": "camera_reset",
           "duration": 0.8
         }
-      ]
+      ],
+      "requires": {
+        "enemies_alive": [
+          "crossing_goose"
+        ]
+      }
     },
     {
       "id": "den_seen",
@@ -209,52 +252,6 @@
           "text": {
             "en": "A whole guard post... I need to grow stronger first. There must be other paths through the meadow.",
             "de": "Ein ganzer Wachposten ... ich muss erst stärker werden. Es gibt bestimmt andere Wege über die Wiese."
-          }
-        },
-        {
-          "type": "camera_reset",
-          "duration": 0.6
-        }
-      ]
-    },
-    {
-      "id": "hill_mouse_seen",
-      "trigger": {
-        "type": "enter_tile",
-        "character": "tortoise",
-        "area": {
-          "x": 31,
-          "y": 8,
-          "w": 2,
-          "h": 5
-        }
-      },
-      "actions": [
-        {
-          "type": "camera",
-          "zoom": 1.6,
-          "duration": 0.8,
-          "actor": "enemy:hill_mouse"
-        },
-        {
-          "type": "face",
-          "actor": "enemy:hill_mouse",
-          "direction": "west"
-        },
-        {
-          "type": "say",
-          "speaker": "enemy:hill_mouse",
-          "text": {
-            "en": "Squeak! This hill belongs to the badger! Turn around, shell-head!",
-            "de": "Piep! Dieser Hügel gehört dem Dachs! Kehr um, Panzerkopf!"
-          }
-        },
-        {
-          "type": "say",
-          "speaker": "tortoise",
-          "text": {
-            "en": "A badger? Hmm. I'm not turning back now.",
-            "de": "Ein Dachs? Hm. Umkehren werde ich jetzt nicht."
           }
         },
         {

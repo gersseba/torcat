@@ -66,6 +66,9 @@ const ATTACK_IMPACT_FRAMES := {
 }
 const SCRIPT_CAMERA_MIN_ZOOM := 0.75
 const SCRIPT_CAMERA_MAX_ZOOM := 2.5
+const INTRO_ZOOM_OUT_FACTOR := 1.5
+const INTRO_CENTER_BIAS := 0.3
+const INTRO_ZOOM_DURATION := 0.5
 const SCRIPT_ENEMY_STEP_DURATION := 0.32
 const CAT_LEDGE_JUMP_HALF_SPAN := 0.5
 const SPEAKER_ANCHOR_HEIGHT := 58.0
@@ -172,6 +175,7 @@ var _shell_effect: SHELL_CHARGE_EFFECT
 var _combat_rewards: COMBAT_REWARDS
 var _victory_reveal: Tween
 var _pounce_shadow: Polygon2D
+var _goal_beacon: GoalBeacon
 var _level_events: Array = []
 var _fired_events: Dictionary = {}
 var _script_queue: Array = []
@@ -254,6 +258,9 @@ func _ready() -> void:
 	_pounce_shadow.z_index = 2
 	_pounce_shadow.visible = false
 	_board_root.add_child(_pounce_shadow)
+	_goal_beacon = GoalBeacon.new()
+	_goal_beacon.visible = false
+	_board_root.add_child(_goal_beacon)
 	for button in [_back_stay_button, _back_leave_button, _pounce_button, _shell_button]:
 		WOODLAND_UI.button(button)
 	_pounce_button.pressed.connect(_toggle_pounce_mode)
@@ -745,12 +752,20 @@ func prepare_level(payload: Dictionary) -> void:
 	_pounce_targets.clear()
 	_state.selected_character_id = GS.CharacterId.TORTOISE
 	_state.last_event = LEVEL_SCRIPT.localize({
-		"en": "Tap a spot to preview a path, then tap again to move.",
-		"de": "Tippe für eine Wegvorschau und erneut, um loszugehen.",
+		"en": "Tap a spot to walk there. Tap while walking to stop.",
+		"de": "Tippe auf eine Stelle, um dorthin zu gehen. Tippe unterwegs zum Anhalten.",
 	})
 	_objective_text = LEVEL_SCRIPT.localize({
+		"en": "Reach the flag", "de": "Erreiche die Fahne",
+	}) if _state.has_goal() else LEVEL_SCRIPT.localize({
 		"en": "Defeat all enemies", "de": "Alle Gegner besiegen",
 	})
+	_goal_beacon.visible = _state.has_goal()
+	if _state.has_goal():
+		_goal_beacon.position = _tile_center_world(_state.goal_pos)
+		_goal_beacon.extra_offsets = PackedVector2Array()
+		for cell in _state.goal_cells:
+			_goal_beacon.extra_offsets.append(_tile_center_world(cell) - _goal_beacon.position)
 	_pan_hint_visible = false
 	_pan_hint_started = false
 	_pan_hint_timer.stop()
@@ -802,7 +817,7 @@ func _dismiss_pan_hint() -> void:
 
 
 func _update_objective() -> void:
-	_meadow_goal.text = _objective_text if not _state.enemies_by_pos.is_empty() else ""
+	_meadow_goal.text = _objective_text if _state.has_goal() or not _state.enemies_by_pos.is_empty() else ""
 	if _pan_hint_visible:
 		var touch := _mobile_controls_enabled or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 		var hint := LEVEL_SCRIPT.localize({
@@ -854,18 +869,18 @@ func _show_chapter_overview() -> void:
 		_camera_tween.kill()
 	var normal_zoom := _board_camera.zoom.x
 	var board_size := Vector2(_state.width, _state.height) * TILE_SIZE
-	var zoom := minf(normal_zoom, CAMERA.overview_zoom(board_size, _camera_usable_rect()))
+	var focus: Vector2 = _state.player.world_position * TILE_SIZE
+	var zoom := normal_zoom / INTRO_ZOOM_OUT_FACTOR
 	_board_camera.zoom = Vector2.ONE * zoom
-	_board_camera.position = _camera_position_for(board_size * 0.5, zoom)
+	_board_camera.position = _camera_position_for(focus.lerp(board_size * 0.5, INTRO_CENTER_BIAS), zoom)
 	var chapter_index := CAMPAIGN.chapter_index(_level_id)
 	if chapter_index >= 0:
 		_state.last_event = LEVEL_SCRIPT.localize(CAMPAIGN.chapters()[chapter_index]["title"])
 	_render_state()
-	await get_tree().create_timer(0.55).timeout
-	var focus: Vector2 = _state.player.world_position * TILE_SIZE
+	await get_tree().create_timer(0.2).timeout
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(_board_camera, "zoom", Vector2.ONE * normal_zoom, 0.8)
-	tween.tween_property(_board_camera, "position", _camera_position_for(focus, normal_zoom), 0.8)
+	tween.tween_property(_board_camera, "zoom", Vector2.ONE * normal_zoom, INTRO_ZOOM_DURATION)
+	tween.tween_property(_board_camera, "position", _camera_position_for(focus, normal_zoom), INTRO_ZOOM_DURATION)
 	await tween.finished
 	_overview_running = false
 	_script_camera_active = false
@@ -1105,39 +1120,15 @@ func _handle_board_click(screen_pos: Vector2) -> void:
 		_render_state()
 		return
 
-	var preview_interacting: bool = _state.enemies_by_pos.has(_preview_target) or _state.lootables_by_pos.has(_preview_target) or _is_cat_shell_target(_preview_target)
-	var confirmed: bool = not _preview_path.is_empty() and interacting == preview_interacting and (
-		_preview_target == tile_pos if interacting else point.distance_to(_free_destination) <= FREE_CONFIRM_DISTANCE
-	)
-	if confirmed:
-		if _camera_manual_offset.length() > 1.0:
-			_camera_manual_offset = Vector2.ZERO
-			_update_camera_target(false)
-		var actor_id: int = _state.selected_character_id
-		var movement_path := _free_preview
-		_preview_path.clear()
-		_preview_target = Vector2i(-1, -1)
-		_render_state()
-		await _walk_freely(actor_id, movement_path, tile_pos if interacting else Vector2i(-1, -1))
-		return
-	else:
-		_free_preview = path
-		_free_destination = point
-		_preview_path = [actor.position]
-		for waypoint in path:
-			_preview_path.append(GAME_ENGINE_SCRIPT.NAV.cell_at(waypoint))
-		_preview_target = tile_pos
-		_state.last_event = LEVEL_SCRIPT.localize({
-			"en": "Tap again to pick up the shell charm.",
-			"de": "Tippe erneut, um den Muschelanhänger aufzuheben.",
-		}) if picking_up else LEVEL_SCRIPT.localize({
-			"en": "Tap again to attack.",
-			"de": "Tippe erneut, um anzugreifen.",
-		}) if attacking else LEVEL_SCRIPT.localize({
-			"en": "Tap again to walk to this spot. Tap while walking to stop.",
-			"de": "Tippe erneut, um dorthin zu gehen. Tippe unterwegs zum Anhalten.",
-		})
+	if _camera_manual_offset.length() > 1.0:
+		_camera_manual_offset = Vector2.ZERO
+		_update_camera_target(false)
+	var actor_id: int = _state.selected_character_id
+	_free_preview = path
+	_preview_path.clear()
+	_preview_target = Vector2i(-1, -1)
 	_render_state()
+	await _walk_freely(actor_id, path, tile_pos if interacting else Vector2i(-1, -1))
 
 
 func _is_cat_shell_target(tile: Vector2i) -> bool:
@@ -2296,7 +2287,7 @@ func _animate_attack(
 			var asset: String = _state.lootables_by_pos[target_pos].asset_key
 			_play_sfx("loot_stone" if asset == "cracked_stone" else "loot_rustle" if asset == "berries" else "loot_wood")
 		elif _state.enemies_by_pos.has(target_pos):
-			_play_sfx("enemy_hit")
+			_play_sfx("loot_wood")
 	var ordinary_hit: bool = not charged and not combat_pounce and _state.enemies_by_pos.has(target_pos)
 	var hold_impact := func() -> void:
 		if sprite.frame == ATTACK_IMPACT_FRAMES[character_id][direction]:
