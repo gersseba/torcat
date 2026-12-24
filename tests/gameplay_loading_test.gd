@@ -47,26 +47,6 @@ func _run() -> void:
 	_check(gameplay != null and gameplay.visible, "Gameplay should appear after setup completes")
 	if gameplay != null:
 		_check(gameplay._level_id == "chapter_5_summit", "The requested level should be the one rendered")
-		_check(not gameplay._meadow_goal.text.contains("Defeat all enemies") and gameplay._pan_hint_visible,
-			"Gameplay must show only a temporary camera gesture hint, no objective")
-		_check(is_equal_approx(gameplay._pan_hint_timer.wait_time, 8.0) and not gameplay._pan_hint_timer.is_stopped(),
-			"The camera hint must initially remain visible for eight seconds")
-		gameplay._pan_hint_timer.start(0.02)
-		await create_timer(0.05).timeout
-		_check(not gameplay._pan_hint_visible and gameplay._meadow_goal.text.is_empty(),
-			"The camera hint must expire")
-		gameplay.prepare_level({"level_id": "chapter_5_summit", "scripts": false, "overview": false})
-		gameplay.render_prepared_level()
-		_check(gameplay._pan_hint_visible, "A new level must restart its camera gesture hint")
-		gameplay._pan_camera(Vector2(1, 0))
-		_check(not gameplay._pan_hint_visible and gameplay._meadow_goal.text.is_empty(),
-			"Panning must dismiss the gesture hint")
-		var enemies: Dictionary = gameplay._state.enemies_by_pos
-		gameplay._state.enemies_by_pos = {}
-		gameplay._update_objective()
-		_check(not gameplay._meadow_goal.visible, "An empty practice board must not advertise an enemy objective")
-		gameplay._state.enemies_by_pos = enemies
-		gameplay._update_objective()
 		_check(gameplay._board_exterior != null and gameplay._board_exterior.is_visible_in_tree()
 			and gameplay._backdrop_rect.is_visible_in_tree(), "The summit should render its rim, scenery, and valley")
 		var start: Vector2i = gameplay._state.player.position
@@ -96,7 +76,6 @@ func _check_opening_dialogue() -> void:
 	if gameplay == null:
 		_check(false, "Gameplay must remain present during the opening dialogue")
 		return
-	_check(not gameplay._pan_hint_started, "The gesture hint must wait until the opening dialogue finishes")
 	var largest := Vector2.ZERO
 	for _frame in 8:
 		largest = largest.max(bubble.size)
@@ -105,8 +84,6 @@ func _check_opening_dialogue() -> void:
 		"The first dialogue must stay bubble-sized on every frame, got %s" % str(largest))
 	gameplay._script_advance_requested = true
 	await create_timer(0.8).timeout
-	_check(gameplay._pan_hint_started and gameplay._pan_hint_visible,
-		"The camera hint must appear after the opening dialogue")
 
 
 func _check_meadow_practice() -> void:
@@ -126,8 +103,6 @@ func _check_meadow_practice() -> void:
 		return
 	_check(meadow._level_id == "room_meadow" and not meadow._state.game_over and not meadow._state.cat_present,
 		"The Practice button must open a validated tortoise-only Meadow Rooms board")
-	_check(meadow._meadow_goal.is_visible_in_tree() and meadow._meadow_goal.text.contains(":"),
-		"The Meadow boss target should be readable in the HUD")
 	var first_state = meadow._state
 	meadow._retry_button.pressed.emit()
 	var retry := await _loaded_gameplay()

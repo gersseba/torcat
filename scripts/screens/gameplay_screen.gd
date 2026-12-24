@@ -103,9 +103,8 @@ const SPEAKER_NAMES := {
 @onready var _back_leave_button: Button = %LeaveButton
 @onready var _result_panel: PanelContainer = %ResultPanel
 @onready var _result_label: Label = %ResultLabel
-@onready var _meadow_goal: Label = %MeadowGoal
 @onready var _result_sub_label: Label = %ResultSubLabel
-@onready var _recenter_button: Button = %RecenterButton
+@onready var _restart_button: Button = %RestartButton
 @onready var _continue_button: Button = %ContinueButton
 @onready var _retry_button: Button = %RetryButton
 @onready var _ui_layer: CanvasLayer = $UiLayer
@@ -203,9 +202,7 @@ var _overview_running := false
 var _victory_reported := false
 var _overview_enabled := true
 var _board_load_failed := false
-var _pan_hint_visible := false
-var _pan_hint_started := false
-var _pan_hint_timer: Timer
+var _confirming_restart := false
 var _audio_pickups := -1
 var _audio_shell_pickups := -1
 var _result_sting_played := false
@@ -276,15 +273,14 @@ func _ready() -> void:
 	_jump_button.pressed.connect(_toggle_pounce_mode.bind(true))
 	_shell_button.pressed.connect(func() -> void: _toggle_shell_mode())
 	_setup_mobile_controls()
-	_pan_hint_timer = Timer.new()
-	_pan_hint_timer.one_shot = true
-	_pan_hint_timer.timeout.connect(_dismiss_pan_hint)
-	add_child(_pan_hint_timer)
 	_back_button.pressed.connect(_show_back_confirmation)
 	_back_stay_button.pressed.connect(_back_confirmation.hide)
 	_back_leave_button.pressed.connect(func() -> void:
 		_back_confirmation.hide()
-		back_to_menu_pressed.emit()
+		if _confirming_restart:
+			retry_requested.emit(_level_id)
+		else:
+			back_to_menu_pressed.emit()
 	)
 	_continue_button.set_meta(&"no_tap_sfx", true)
 	_continue_button.pressed.connect(func() -> void:
@@ -294,10 +290,7 @@ func _ready() -> void:
 	_retry_button.pressed.connect(func() -> void:
 		retry_requested.emit(_level_id)
 	)
-	_recenter_button.pressed.connect(func() -> void:
-		_camera_manual_offset = Vector2.ZERO
-		_update_camera_target(false)
-	)
+	_restart_button.pressed.connect(_show_restart_confirmation)
 	var ui_layer := _result_panel.get_parent()
 	_speech_bubble = SPEECH_BUBBLE_SCRIPT.new()
 	ui_layer.add_child(_speech_bubble)
@@ -431,7 +424,23 @@ func _round_control_style(color: Color, radius: int, border: Color) -> StyleBoxF
 	return style
 
 
+func _show_restart_confirmation() -> void:
+	_confirming_restart = true
+	_back_confirmation_title.text = LEVEL_SCRIPT.localize({
+		"en": "Restart this level?", "de": "Level neu starten?"
+	})
+	_back_confirmation_message.text = LEVEL_SCRIPT.localize({
+		"en": "Your progress in this level will be lost.",
+		"de": "Dein Fortschritt in diesem Level geht verloren.",
+	})
+	_back_stay_button.text = LEVEL_SCRIPT.localize({"en": "Keep playing", "de": "Weiterspielen"})
+	_back_leave_button.text = LEVEL_SCRIPT.localize({"en": "Restart", "de": "Neu starten"})
+	_back_confirmation.visible = true
+	_back_stay_button.grab_focus()
+
+
 func _show_back_confirmation() -> void:
+	_confirming_restart = false
 	_back_confirmation_title.text = LEVEL_SCRIPT.localize({
 		"en": "Leave this trail?", "de": "Diesen Pfad verlassen?"
 	})
@@ -790,9 +799,6 @@ func prepare_level(payload: Dictionary) -> void:
 		_goal_beacon.extra_offsets = PackedVector2Array()
 		for cell in _state.goal_cells:
 			_goal_beacon.extra_offsets.append(_tile_center_world(cell) - _goal_beacon.position)
-	_pan_hint_visible = false
-	_pan_hint_started = false
-	_pan_hint_timer.stop()
 	_set_character_mode(GS.CharacterId.TORTOISE, "selected")
 	_set_character_mode(GS.CharacterId.CAT, "passive")
 	_result_panel.visible = false
@@ -812,37 +818,6 @@ func render_prepared_level() -> void:
 		call_deferred("_show_chapter_overview")
 	elif not _level_events.is_empty():
 		call_deferred("_start_level_script")
-	else:
-		_show_pan_hint()
-
-
-func _show_pan_hint() -> void:
-	if _pan_hint_started or _state.game_over or _state.victory:
-		return
-	_pan_hint_started = true
-	_pan_hint_visible = true
-	_update_objective()
-	_pan_hint_timer.start(8.0)
-
-
-func _dismiss_pan_hint() -> void:
-	_pan_hint_timer.stop()
-	if _pan_hint_visible:
-		_pan_hint_visible = false
-		_update_objective()
-
-
-func _update_objective() -> void:
-	_meadow_goal.text = ""
-	if _pan_hint_visible:
-		var touch := _mobile_controls_enabled or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
-		var hint := LEVEL_SCRIPT.localize({
-			"en": "Drag to look around", "de": "Ziehen: Karte bewegen",
-		}) if touch else LEVEL_SCRIPT.localize({
-			"en": "Right-drag to look around", "de": "Rechts ziehen: Karte bewegen",
-		})
-		_meadow_goal.text += ("\n" if not _meadow_goal.text.is_empty() else "") + hint
-	_meadow_goal.visible = not _meadow_goal.text.is_empty() and not _state.game_over and not _state.victory
 
 
 func _on_view_resized() -> void:
@@ -1658,8 +1633,6 @@ func _update_camera_target(immediate: bool) -> void:
 func _pan_camera(delta: Vector2) -> void:
 	if _special_camera_active:
 		return
-	if _pan_hint_visible:
-		_dismiss_pan_hint()
 	var framing_offset := (_camera_usable_rect().get_center() - get_viewport_rect().size * 0.5) / _board_camera.zoom.x
 	var focus := _board_camera.position - _camera_shake_offset + framing_offset + delta
 	var bounded_focus := _camera_position_for(focus, _board_camera.zoom.x) + framing_offset
@@ -1783,10 +1756,9 @@ func _restore_special_camera() -> void:
 
 func _render_state() -> void:
 	_back_button.text = LEVEL_SCRIPT.localize({"en": "Back", "de": "Zurück"})
-	_recenter_button.text = LEVEL_SCRIPT.localize({"en": "Center", "de": "Zentrieren"})
+	_restart_button.text = LEVEL_SCRIPT.localize({"en": "Restart", "de": "Neustart"})
 	_continue_button.text = LEVEL_SCRIPT.localize({"en": "Continue", "de": "Weiter"})
 	_retry_button.text = LEVEL_SCRIPT.localize({"en": "Retry", "de": "Erneut versuchen"})
-	_update_objective()
 	_free_path_line.clear_points()
 	if _state.shell_power <= 0 or not _state.player.alive or not _state.shell_charge_enabled or _state.game_over or _state.victory:
 		_shell_mode = false
@@ -2547,8 +2519,6 @@ func _start_level_script() -> void:
 		return
 	_queue_events(LEVEL_SCRIPT.events_for(_level_events, _fired_events, "level_start"))
 	await _run_script_queue()
-	if is_inside_tree():
-		_show_pan_hint()
 
 
 func _commit_state(next_state, actor_id: int, path: Array, grants_enemy_power := true, picked_shell := Vector2i(-1, -1)) -> void:

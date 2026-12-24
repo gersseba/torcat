@@ -27,6 +27,7 @@ func _run() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SAVE))
 	_test_progress(state)
 	_test_camera_math()
+	await _test_fresh_start(state)
 	await _test_menu(state)
 	await _test_map(state)
 	await _test_gameplay_camera()
@@ -80,6 +81,29 @@ func _test_camera_math() -> void:
 			_check(projected.is_equal_approx(usable.get_center()), "Follow framing must use the playable area, not full-screen center")
 		var overview: float = CAMERA.overview_zoom(board, usable)
 		_check((board * overview).x <= usable.size.x and (board * overview).y <= usable.size.y, "Overview must fit the whole board inside usable space")
+
+
+func _test_fresh_start(state: Node) -> void:
+	state.unlocked_chapters = 1
+	state.completed_levels.clear()
+	state.opening_story_seen = false
+	var screen: Node = load("res://scenes/screens/level_select.tscn").instantiate()
+	root.add_child(screen)
+	await create_timer(1.0).timeout
+	_check(screen._story_map.selected_index == 0, "A fresh save must open level select on the first cutscene")
+	_check(screen._story_map.destinations[0]["kind"] == "cutscene" and not screen._start_button.disabled, "The first cutscene must be started by pressing the enabled start button")
+	_check(screen._story_map.markers[1].disabled, "The first level must stay locked until the opening cutscene is watched")
+	screen.queue_free()
+	state.mark_opening_story_seen()
+	screen = load("res://scenes/screens/level_select.tscn").instantiate()
+	root.add_child(screen)
+	await process_frame
+	_check(not screen._story_map.markers[1].disabled, "Watching the opening cutscene must unlock the first level")
+	screen.queue_free()
+	state.opening_story_seen = false
+	var app_root: GDScript = load("res://scripts/app/app_root.gd")
+	_check(app_root._intro_level("story_1_meadow") == "chapter_1_meadow", "The first cutscene must lead into the first level")
+	await process_frame
 
 
 func _test_map(state: Node) -> void:

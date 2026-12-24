@@ -57,6 +57,8 @@ func _ready() -> void:
 	add_child(_walker)
 	resized.connect(_layout_map)
 	_layout_map()
+	if AppState.is_opening_story_pending():
+		select_destination(0)
 
 
 func _build_destinations() -> void:
@@ -77,6 +79,8 @@ func _build_destinations() -> void:
 func _unlocked(destination: Dictionary) -> bool:
 	if int(destination["chapter"]) == CAMPAIGN.chapters().size():
 		return AppState.is_level_complete(CAMPAIGN.chapter_levels().back())
+	if destination["kind"] == "level" and int(destination["chapter"]) == 0 and AppState.is_opening_story_pending():
+		return false
 	return AppState.is_chapter_unlocked(int(destination["chapter"]))
 
 

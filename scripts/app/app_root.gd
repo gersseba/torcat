@@ -153,6 +153,13 @@ static func cutscene_destination(level_id: String, kind: String, next_route: Str
 	}
 
 
+static func _intro_level(cutscene_id: String) -> String:
+	for level_id in CAMPAIGN.chapter_levels():
+		if LEVEL_SCRIPT.level_cutscene(level_id, "intro") == cutscene_id:
+			return level_id
+	return ""
+
+
 ## Handles a won level: unlocks the next campaign chapter and chains
 ## outro cutscene -> next chapter intro -> next chapter, or returns to level select.
 static func complete_level(level_id: String) -> void:
@@ -196,14 +203,21 @@ func _build_screen(route: String, payload: Variant) -> Node:
 			)
 			screen.level_selected.connect(func(level_id: String) -> void:
 				var index := CAMPAIGN.chapter_index(level_id)
-				if index != -1 and not AppState.is_chapter_unlocked(index):
+				if index != -1 and (not AppState.is_chapter_unlocked(index) or (index == 0 and AppState.is_opening_story_pending())):
 					push_error("Cannot start locked chapter: %s" % level_id)
 					return
 				AppRouter.navigate(ROUTE_GAMEPLAY, {"level_id": level_id})
 			)
 			screen.cutscene_selected.connect(func(cutscene_id: String) -> void:
+				var next_route := ROUTE_LEVEL_SELECT
+				var next_payload: Variant = null
+				# An unplayed chapter's intro leads straight into that chapter.
+				var level_id := _intro_level(cutscene_id)
+				if not level_id.is_empty() and not AppState.is_level_complete(level_id):
+					next_route = ROUTE_GAMEPLAY
+					next_payload = {"level_id": level_id}
 				AppRouter.navigate(ROUTE_CUTSCENE, {
-					"cutscene_id": cutscene_id, "next_route": ROUTE_LEVEL_SELECT,
+					"cutscene_id": cutscene_id, "next_route": next_route, "next_payload": next_payload,
 				})
 			)
 			return screen
@@ -231,7 +245,11 @@ func _build_screen(route: String, payload: Variant) -> Node:
 			return screen
 		ROUTE_CUTSCENE:
 			var screen: Node = CUTSCENE_SCREEN_SCRIPT.new()
+			var opening_cutscene: bool = payload is Dictionary \
+					and _intro_level(str(payload.get("cutscene_id", ""))) == CAMPAIGN.chapter_levels()[0]
 			screen.finished.connect(func(next_route: String, next_payload: Variant) -> void:
+				if opening_cutscene:
+					AppState.mark_opening_story_seen()
 				AppRouter.navigate(next_route, next_payload)
 			)
 			return screen

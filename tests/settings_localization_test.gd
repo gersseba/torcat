@@ -78,7 +78,7 @@ func _run() -> void:
 	_check(screen != null, "Gameplay screen must load")
 	if screen != null:
 		_check(screen._back_button.text == "Zurück", "Back control must be localized")
-		_check(screen._recenter_button.text == "Zentrieren", "Camera control must be localized")
+		_check(screen._restart_button.text == "Neustart", "Restart control must be localized")
 		_check(screen._mobile_attack_button.text == "Angriff", "Touch attack control must be localized")
 		screen._state.shell_items_by_pos[Vector2i(0, 0)] = GS.Item.new("shell", Vector2i(0, 0), 6)
 		screen._render_power_labels()
@@ -86,9 +86,9 @@ func _run() -> void:
 			"Shell pickups must show a German power label")
 		screen._select_character(GS.CharacterId.CAT)
 		_check(screen._selected_character_name() == "Katze", "Character names must be localized")
-		_check(screen._mobile_special_button.text == "Sprung %d/%d" % [screen._state.cat_pounces_remaining, screen._state.cat_pounces_max],
+		_check(screen._mobile_special_button.text == "Angriff %d/%d" % [screen._state.cat_pounces_remaining, screen._state.cat_pounces_max],
 			"Cat special control and remaining uses must be localized")
-		screen._toggle_pounce_mode()
+		screen._toggle_pounce_mode(true)
 		_check(
 			screen._state.last_event == "Wähle ein markiertes Feld. Tippe erneut zum Springen.",
 			"Gameplay action prompts must be localized"

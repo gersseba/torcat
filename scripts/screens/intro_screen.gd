@@ -10,8 +10,8 @@ const UI := preload("res://scripts/ui/woodland_ui.gd")
 const LS := preload("res://scripts/domain/level_script.gd")
 const SCENE_TEXTURE := preload("res://resources/assets/cutscenes/story_hill_view.png")
 const DEDICATION := {
-	"en": "For my beloved wife Sandra,\nin loving memory of our tortoises Speedy and Emmi and our cats Easy and Loki",
-	"de": "Für meine geliebte Ehefrau Sandra,\nin liebevoller Erinnerung an unsere Schildkröten Speedy und Emmi und unsere Katzen Easy und Loki",
+	"en": "For my beloved wife Sandra,\n\n and in loving memory of our tortoises Speedy and Emmi and our cats Easy and Loki",
+	"de": "Für meine geliebte Ehefrau Sandra \n\n und in liebevoller Erinnerung an unsere Schildkröten Speedy und Emmi und unsere Katzen Easy und Loki",
 }
 const PROMPT := {"en": "Tap to continue", "de": "Zum Fortfahren tippen"}
 const TEXT_DELAY := 0.8

@@ -215,6 +215,15 @@ func _run() -> void:
 	escape.pressed = true
 	root.push_input(escape)
 	_check(not back_pressed[0] and not screen._back_confirmation.visible, "Escape should dismiss the themed confirmation")
+	for connection in screen.retry_requested.get_connections():
+		screen.retry_requested.disconnect(connection["callable"])
+	var restarts: Array = []
+	screen.retry_requested.connect(func(id: String) -> void: restarts.append(id))
+	screen._restart_button.pressed.emit()
+	_check(restarts.is_empty() and screen._back_confirmation.visible, "Restart must ask for confirmation first")
+	screen._back_leave_button.pressed.emit()
+	_check(restarts.size() == 1 and not screen._back_confirmation.visible and not back_pressed[0],
+		"Confirming restart must request the level again without leaving it")
 	app_state.language = 1
 	screen._show_back_confirmation()
 	_check(
